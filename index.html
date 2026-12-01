@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能体日报 · Agent Daily</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div class="brand-text">
+          <h1>智能体日报</h1>
+          <p>Agent Daily · 每天十条国内外 AI 智能体前沿动态</p>
+        </div>
+      </div>
+      <div class="issue">
+        <span class="issue-date" id="issueDate">—</span>
+        <span class="issue-time" id="updateTime">加载中…</span>
+      </div>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat">
+        <b id="statTotal">0</b>
+        <span>当日总条数</span>
+      </div>
+      <div class="stat">
+        <b id="statDomestic">0</b>
+        <span>国内动态</span>
+      </div>
+      <div class="stat">
+        <b id="statOverseas">0</b>
+        <span>海外动态</span>
+      </div>
+      <div class="stat">
+        <b id="statDays">0</b>
+        <span>已归档天数</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <nav class="tabs" id="tabs">
+        <button class="tab is-active" data-filter="all">全部</button>
+        <button class="tab" data-filter="domestic">国内</button>
+        <button class="tab" data-filter="overseas">海外</button>
+      </nav>
+      <button class="cal-toggle" id="calToggle" type="button" aria-expanded="false" aria-controls="calPanel">
+        <span class="cal-dot" aria-hidden="true"></span>
+        <span id="calToggleText">往期日历</span>
+      </button>
+    </div>
+
+    <section class="cal-panel" id="calPanel" hidden>
+      <div class="cal-head">
+        <button class="cal-nav" id="calPrev" type="button" aria-label="上个月">‹</button>
+        <span class="cal-title" id="calTitle">—</span>
+        <button class="cal-nav" id="calNext" type="button" aria-label="下个月">›</button>
+      </div>
+      <div class="cal-week">
+        <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <p class="cal-hint">带圆点的日期有归档内容，点击即可切换查看。</p>
+    </section>
+
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="view-banner" id="viewBanner" hidden>
+    <span id="bannerText"></span>
+    <button class="banner-btn" id="backToday" type="button">回到今天</button>
+  </div>
+  <div id="content"></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>数据每日自动更新 · 内容聚合自公开媒体报道，标题与摘要供快速浏览，详情请点击原文核对。</p>
+    <p class="footer-fresh" id="footerFresh"></p>
+  </div>
+</footer>
+
+<script src="data/archive.js"></script>
+<script src="data/news.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

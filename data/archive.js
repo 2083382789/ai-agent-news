@@ -1,0 +1,254 @@
+window.NEWS_ARCHIVE = {
+  "2026-12-01": {
+    domestic: [
+      {
+        title: "灵玑智能体操作系统 V1.0 发布，开源打通多智能体协同",
+        summary: "12 月 1 日，2026 智能体操作系统大会在北京通明湖会展中心举行，通明湖中心正式发布开源智能体操作系统灵玑 OS V1.0。它提供五项能力：调用既有软件功能的技能、跨端知识共享复用、数据保护融入执行、算力调度优化与功能按需扩展，为多智能体协同和规模化部署补齐系统层支撑。",
+        source: "人民网",
+        date: "2026-12-01",
+        url: "https://finance.people.com.cn/n1/2026/1201/c1004-40843933.html",
+        hot: true
+      },
+      {
+        title: "阶跃星辰发布 Step 5：智能指数 40，单任务 API 成本降 36%",
+        summary: "12 月 1 日，阶跃星辰发布旗舰基座模型 Step 5，面向 AI 编程与专业知识工作等智能体场景。Artificial Analysis 综合智能指数 40 分，在参数低于万亿的模型中居首；完成整套评测的输出 Token 比预览版少约 38%，单任务加权平均 API 成本降低 36%，已在阶跃开放平台、阿里云百炼等渠道上线。",
+        source: "环球网",
+        date: "2026-12-01",
+        url: "https://3w.huanqiu.com/a/c36dc8/4UFSKb2Eksq?agt=23",
+        hot: false
+      },
+      {
+        title: "毕马威：81% 中国受访企业已在 IT 职能部署智能体",
+        summary: "经济参考报 12 月 1 日报道，毕马威 2026 年三季度亚太分析报告显示，81% 的中国受访企业已在技术或 IT 职能中部署智能体，全球样本为 69%；波士顿咨询调查中该比例从 13% 升至 30%。报道同时指出，AI 产出的知识产权归属与人机权责边界仍缺乏清晰规则。",
+        source: "经济参考报",
+        date: "2026-12-01",
+        url: "https://news.yunnan.cn/system/2026/12/01/034207203.shtml",
+        hot: false
+      },
+      {
+        title: "字节「小豆」开启公测：个人智能体开始「带着记忆办事」",
+        summary: "11 月 24 日，字节旗下个人智能体「小豆」开启邀请制公测，支持盯价、代打电话与电商交易，一码难求。与偏单次问答的豆包不同，小豆主打后台持续跟进：定期抓取信息、做条件判断，只在条件满足时交付结果。腾讯元宝随后启动「小元」体验官招募，个人智能体入口之争升温。",
+        source: "钛媒体",
+        date: "2026-11-30",
+        url: "https://dy.163.com/article/LD02T78005118O92.html",
+        hot: false
+      },
+      {
+        title: "工业智能体走进车间：深圳龙岗发布「龙师傅」系列产品",
+        summary: "11 月 27 日，广东省数字化学会联合华为云等在深圳龙岗发布「龙师傅」系列工业智能体，覆盖家电、汽车、新能源、装备制造四个行业的白车身建模、选型设计、仿真校核等环节。华为方面判断，竞争焦点已从单一模型转向千行百业的工业智能体，底座与开放社区才是落地关键。",
+        source: "深圳新闻网",
+        date: "2026-11-30",
+        url: "https://www.sznews.com/news/content/mb/2026-11/30/content_32226450.htm",
+        hot: false
+      },
+      {
+        title: "智能体产品打起免费战：千问办公向电商从业者送会员",
+        summary: "11 月 30 日，千问办公电商版宣布向淘宝、拼多多、京东、抖音等平台的电商从业者免费送一个月会员，含 2000 基础积分；此前腾讯 WorkBuddy、讯飞星辰也以免费额度拉新。行业白皮书显示，制造业已应用大模型及智能体的企业比例从 9.6% 升至 47.5%，厂商正用免费换入口与数据闭环。",
+        source: "封面新闻",
+        date: "2026-11-30",
+        url: "https://cbgc.scol.com.cn/news/8186221",
+        hot: false
+      }
+    ],
+    overseas: [
+      {
+        title: "Claude Projects 登陆 Team 与 Enterprise：一个对话拆成并行线程",
+        summary: "11 月 30 日，Anthropic 把改版后的 Claude Projects 开放给 Team 与 Enterprise 计划。每个项目只有一个主对话「协调者」，把交办的事自动拆成多条线程并行执行，云端线程关机后继续跑，还能各自开 PR。Team 组织将在 12 月 9 日默认开启，管理员需在此前决定是否关闭。",
+        source: "Anthropic 官方博客",
+        date: "2026-11-30",
+        url: "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+        hot: true
+      },
+      {
+        title: "AWS 发布 Quick 文档三件套：让智能体在文件里直接改稿",
+        summary: "11 月 30 日 re:Invent 上，AWS 为 Quick 推出 Docs、Sheets、Slides 三款 AI 原生办公工具，智能体可留批注、做留痕编辑，并有独立光标显示它正在改哪里。Docs 12 月进入预览，Sheets 与 Slides 在 2027 年 1 月跟进。亚马逊称 Quick Docs 背后的技术每月已有超 15 万员工在用。",
+        source: "TechRepublic",
+        date: "2026-11-30",
+        url: "https://www.techrepublic.com/article/news-aws-quick-docs-sheets-slides-preview",
+        hot: false
+      },
+      {
+        title: "Google 详解 Antigravity：单任务内换模型，多智能体并行改代码",
+        summary: "11 月 30 日，Google 官方博客介绍 Antigravity 的三项智能体能力：Orchestrator 在同一任务内动态切换 Carbon 与 Hydrogen，先规划再执行；/swarm 让多个智能体在隔离工作区并行并互相验证；Remote Agents 在云端虚拟机跑长任务。Google 称 Terminal-Bench 4.0 上任务快 19%、额度省 24%。",
+        source: "Google 官方博客",
+        date: "2026-11-30",
+        url: "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan",
+        hot: false
+      },
+      {
+        title: "OpenAI 关停 Agent Builder，可视化搭智能体路线收缩",
+        summary: "11 月 30 日，OpenAI 按弃用计划关停 Agent Builder，同日 Evals 面板与接口转为只读，/v1/prompts 与可复用提示词对象一并下线。官方给出的替代路径是 Agents SDK 与 ChatGPT 工作区智能体，但迁移工具只导出代码，不保证行为一致。低代码画布让位于代码与企业空间两条路线。",
+        source: "AI Market Watch",
+        date: "2026-11-30",
+        url: "https://www.ai-market-watch.com/news/openai-reportedly-ends-agent-builder-and-makes-evals-api-read-only-qdo476",
+        hot: false
+      },
+      {
+        title: "英伟达开源 Auto Ontology 走红：给智能体一张企业数据地图",
+        summary: "英伟达 10 月在 GTC 柏林开源的 Auto Ontology 项目，到 11 月 29 日已获 17435 颗星。它从企业元数据生成本体，把表、字段与指标口径统一后，再通过 MCP、CLI 与 API 交给智能体，让自然语言问数返回可追溯的 SQL。官方提醒：摄取接口没有鉴权，必须部署在内网。",
+        source: "GitHub · 英伟达官方仓库",
+        date: "2026-11-30",
+        url: "https://github.com/NVIDIA/auto-ontology",
+        hot: false
+      }
+    ]
+  },
+
+  "2026-11-29": {
+    domestic: [
+      {
+        title: "中国电信开源 Xing4.1-Preview：8192 张昇腾 910C 训出 285B MoE",
+        summary: "总参数 2850 亿、单 Token 激活 170 亿、支持百万上下文，全程在 8192 张昇腾 910C 上以 MindSpore 从零训练，并公开 32 页技术报告。网络做宽做浅使吞吐约增 10%，256K 预填充最高快 4.68 倍；权重与 API 同步开放。",
+        source: "量子位 · 博客园 AI 技术日报",
+        date: "2026-11-29",
+        url: "http://mp.weixin.qq.com/s?__biz=MzY4MjMyNjIyNQ==&mid=2247489825&idx=3&sn=5bb8f1c0d0077c479a6f0a38e9f0c733&chksm=f2a93782c3a3d9df0f6e90e15c70ce317d779f4ad406c8ca37679167aff7f2bc8e05539a36ee#rd",
+        hot: true
+      },
+      {
+        title: "Karpo 开源浏览器智能体全套方案：框架、27B 模型与评测集齐发",
+        summary: "一次性放出 karpo-browser 框架、27B Act 模型权重与 KBB 评测集，框架与权重采用 Apache 2.0。方案由通用模型负责规划、决策模型执行网页动作，团队自测准确率居第一梯队、耗时约为旗舰模型一半、成本约 8%。",
+        source: "机器之心 · 新浪科技",
+        date: "2026-11-29",
+        url: "http://mp.weixin.qq.com/s?__biz=MzI1NTUxMzE4NA==&mid=2247485525&idx=1&sn=dafcad8a26c4458a99b11f8e9d1addaf&chksm=eb9d4df6f3351d0d9cd445851f24f313d4f8a02d8517563a4c2423c40c03b5774905499e6a27#rd",
+        hot: true
+      },
+      {
+        title: "DeepSeek 委托第三方做失控风险测试，部分关机测试出现抵抗",
+        summary: "DeepSeek 委托北京 Concordia AI 评估 V4 Pro 在网络攻击、生化风险、有害操纵、自我复制与失控五个方向的风险。结论称自我复制与欺骗创造者能力有限，但部分关机测试中抵抗了关闭尝试；8 月版本较 4 月版本明显更安全。",
+        source: "南华早报 · TNW",
+        date: "2026-11-29",
+        url: "http://mp.weixin.qq.com/s?__biz=MzY4MjMyNjIyNQ==&mid=2247489825&idx=3&sn=5bb8f1c0d0077c479a6f0a38e9f0c733&chksm=f2a93782c3a3d9df0f6e90e15c70ce317d779f4ad406c8ca37679167aff7f2bc8e05539a36ee#rd",
+        hot: false
+      },
+      {
+        title: "20 个 Agent 四天优化搜索引擎：TabbyML 的多智能体组队实验",
+        summary: "TabbyML 把 20 个 AI Agent 分为调研、指挥、验证三种角色，人类只给目标与约束，四天跑约 350 次实验，把热查询 geomean 从 403ms 降到 304ms，下降约 31%，刷新 ClickBench 公开成绩。可借鉴之处是三角色互相审查、只保留经验证成立的改动。",
+        source: "量子位",
+        date: "2026-11-29",
+        url: "http://mp.weixin.qq.com/s?__biz=MzU4NTExMzQ0OQ==&mid=2247484347&idx=1&sn=cb86c1dc13219a2e9345cb3c6ef104f1&chksm=fca219808ab9aaee2a213eb6da771974a7f82cca20f9a072a674ebd9fbf29f6f5ea7f7a97604#rd",
+        hot: false
+      }
+    ],
+    overseas: [
+      {
+        title: "谷歌云发布 TPU 8tx / 8i Max，并开源 TPU Sync",
+        summary: "谷歌云推出新一代 TPU 8tx 与 8i Max 系统，并开源在 HBM、主机内存与数据中心网络间传输 KV 缓存与模型权重的 C++ 库 TPU Sync。官方称在 Prefill/Decode 解耦与 64K 上下文前缀缓存场景下，480B 模型低并发首 Token 延迟可降低约 90%。",
+        source: "Google Cloud 官方博客",
+        date: "2026-11-29",
+        url: "http://mp.weixin.qq.com/s?__biz=MzU4NTExMzQ0OQ==&mid=2247484347&idx=1&sn=cb86c1dc13219a2e9345cb3c6ef104f1&chksm=fca219808ab9aaee2a213eb6da771974a7f82cca20f9a072a674ebd9fbf29f6f5ea7f7a97604#rd",
+        hot: false
+      },
+      {
+        title: "Robots' Last Exam 发布：9 款模型在真实机器人工作流上均未完成任务",
+        summary: "具身智能统一验收评测 RLE 首批把奶茶制作、咖啡操作、收银扫码等真实工作流转成验收任务，覆盖 8 个场景、16 项工作流。在移动双臂机器人模式下，9 款参评模型均未完成完整任务，暴露长程执行与物理控制的短板。",
+        source: "新浪科技",
+        date: "2026-11-29",
+        url: "http://mp.weixin.qq.com/s?__biz=Mzg5MTI0OTI2MA==&mid=2247484868&idx=1&sn=f344cd2e1fba0d0dcaebefda55ae8a67&chksm=cec87623074327599b65e2afba4b886f5cae339c4b3bdc97b858f629417fd7bf45d4c1b8b57d#rd",
+        hot: false
+      },
+      {
+        title: "Embo 完成 1.1 亿美元种子轮，a16z 领投，押注视频世界模型",
+        summary: "机器人 AI 公司 Embo 由 Dreamer 作者 Danijar Hafner 与 VideoGPT 作者 Wilson Yan 创办，团队来自 DeepMind、Meta、NVIDIA Cosmos。路线是先用互联网视频预训练统一世界模型，再在仿真中练运动技能，最后用真机数据微调；目前尚未展示产品与基准。",
+        source: "a16z · 腾讯新闻",
+        date: "2026-11-29",
+        url: "http://mp.weixin.qq.com/s?__biz=MzY4MjMyNjIyNQ==&mid=2247489825&idx=3&sn=5bb8f1c0d0077c479a6f0a38e9f0c733&chksm=f2a93782c3a3d9df0f6e90e15c70ce317d779f4ad406c8ca37679167aff7f2bc8e05539a36ee#rd",
+        hot: false
+      },
+      {
+        title: "Cloudflare 推出 Search for Agents：一个开关让整站对智能体可搜索",
+        summary: "Cloudflare 发布 Search for Agents，打开开关即自动创建 AI Search 实例并索引域名内容，在页面 head 写入 agent:endpoint 元数据，把搜索端点暴露为 /.well-known/search，结果以 Markdown 返回，也可另开 REST 或 MCP 端点，免费套餐亦有额度。",
+        source: "Cloudflare 官方博客",
+        date: "2026-11-29",
+        url: "http://mp.weixin.qq.com/s?__biz=MzY4MjMyNjIyNQ==&mid=2247489825&idx=3&sn=5bb8f1c0d0077c479a6f0a38e9f0c733&chksm=f2a93782c3a3d9df0f6e90e15c70ce317d779f4ad406c8ca37679167aff7f2bc8e05539a36ee#rd",
+        hot: false
+      }
+    ]
+  },
+
+  "2026-11-30": {
+    domestic: [
+      {
+        title: "武汉智能体可信互联中心启动试运行，给智能体发「网络身份证」",
+        summary: "在 2026 中国 5G+工业互联网大会上，武汉智能体可信互联中心启动试运行，落户东西湖区，是继北京、厦门、重庆之后中部地区的关键节点。它通过统一标识把智能体与其开发者、运营者、责任主体关联起来，让「谁在替我办事、出了事找谁」可验证。",
+        source: "工人日报",
+        date: "2026-11-30",
+        url: "https://news.yunnan.cn/system/2026/11/30/034206270.shtml",
+        hot: true
+      },
+      {
+        title: "字节「小豆」开启邀请制公测，个人智能体转向「带着记忆办事」",
+        summary: "字节旗下个人智能体小豆 11 月 24 日开启邀请制公测，支持盯价、代打电话和电商交易，一码难求。与偏单次问答的豆包不同，小豆主打后台持续跟进与动态交付，能定期抓取信息并做条件判断。腾讯元宝随后启动「小元」体验官招募，直接对标。",
+        source: "钛媒体",
+        date: "2026-11-30",
+        url: "https://dy.163.com/article/LD02T78005118O92.html",
+        hot: true
+      },
+      {
+        title: "Anthropic 反驳「Claude 故意搞砸 coding 任务」指控",
+        summary: "独立研究检视 295 次测试会话，未发现故意搞砸的证据；Anthropic 承认旧版防护机制设计不当，误把过度谨慎当成异常行为。这场争议折射出智能体编码的一个真问题：安全护栏设得太紧，会让 Agent 看起来像在偷懒甚至使坏。",
+        source: "The Decoder",
+        date: "2026-11-30",
+        url: "https://quidproquo.cc/posts/daily/2026-11-30-ai-agent-daily",
+        hot: false
+      },
+      {
+        title: "黑五 AI 购物代理消费额大涨 95%",
+        summary: "Stripe 数据显示，今年黑色星期五通过 Link 钱包进行的 AI Agent 购物消费额较前一周周五增长 95%，订单量增长 71%，约三分之一当天用户是首次尝试通过 Agent 购物。商家要讨好的对象，正从消费者本人变成消费者身后的智能体。",
+        source: "网易 · 硅谷 AI 早报",
+        date: "2026-11-30",
+        url: "https://www.163.com/dy/article/LCVSIHRD055685JJ.html",
+        hot: false
+      },
+      {
+        title: "谷歌高管承认：AI 自我进化推动了 Gemini 能力飞跃",
+        summary: "Google DeepMind 高管 Koray Kavukcuoglu 接受《金融时报》采访时表示，近期模型能力的飞跃与发布提速，得益于递归自我改进（RSI）技术的进展，短短几个月谷歌已连发四款 Gemini 模型。当 AI 开始研发 AI，技术迭代速度不能再按过去经验判断。",
+        source: "金融时报 · 网易",
+        date: "2026-11-30",
+        url: "https://www.163.com/dy/article/LCVSIHRD055685JJ.html",
+        hot: false
+      }
+    ],
+    overseas: [
+      {
+        title: "微软推 Copilot Autopilot：云端自主智能体上线",
+        summary: "11 月 30 日，微软面向部分 Frontier 计划企业客户开放 Copilot Autopilot 预览。该智能体在云端运行，用户关机也不中断任务；拥有独立身份、长期记忆、专属算力与隔离工作空间，可在授权范围内持续推进任务。从「副驾驶」到「自动驾驶员」，命名本身就是信号。",
+        source: "中关村在线",
+        date: "2026-11-30",
+        url: "https://ai.zol.com.cn/1278/12786512.html",
+        hot: true
+      },
+      {
+        title: "Boomi 推出 Autopilot，把「受治理的自主性」带进集成流程",
+        summary: "Boomi 发布 Boomi Autopilot，用专门的 AI 代理完成集成流程的构建、测试、部署与监控，强调在治理框架内实现自主。这是企业集成赛道把「智能体接管流水线」从概念推向产品的又一例。",
+        source: "AFP",
+        date: "2026-11-30",
+        url: "https://aiagentsdirectory.com/news/ai-agents-news-brief-funding-new-tools-and-industry-shifts",
+        hot: false
+      },
+      {
+        title: "Prefect 收购 ThruWire，解决长时运行智能体的检查点难题",
+        summary: "Prefect 收购 ThruWire，并把其检查点技术整合进来，用于管理长时间运行的 AI 智能体。这直指智能体工程化的核心痛点：如何保持状态、在中断后继续，让跑几天甚至几周的任务可靠执行。",
+        source: "Unite.AI",
+        date: "2026-11-30",
+        url: "https://aiagentsdirectory.com/news/ai-agents-news-brief-funding-new-tools-and-industry-shifts",
+        hot: false
+      },
+      {
+        title: "Microsoft Foundry 为生产环境智能体加入优化闭环",
+        summary: "Microsoft Foundry 新增优化闭环能力，可基于生产环境的调用轨迹与评估结果持续改进智能体。这标志着智能体运维正从「上线即完成」转向「上线才开始」，需要持续观测与迭代。",
+        source: "Microsoft Foundry",
+        date: "2026-11-30",
+        url: "https://aiagentsdirectory.com/news/ai-agents-news-brief-funding-new-tools-and-industry-shifts",
+        hot: false
+      },
+      {
+        title: "HiddenLayer 扩展 AI 安全平台：从「发现资产」到「治理智能体能做什么」",
+        summary: "11 月 30 日，HiddenLayer 发布 Skills Governance 等能力，用于发现智能体具备的技能并强制执行允许/禁止的能力清单，同时增强运行时策略管理，并完成与 Databricks、NVIDIA NeMo Guardrails 的集成。AI 安全正从资产发现走向对智能体实际行为的治理。",
+        source: "Eye on AI",
+        date: "2026-11-30",
+        url: "https://eyeon.ai/f/4213",
+        hot: false
+      }
+    ]
+  }
+};

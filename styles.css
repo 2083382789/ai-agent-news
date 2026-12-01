@@ -1,0 +1,505 @@
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --ink: #1a1a18;
+  --ink-2: #4a4a46;
+  --ink-3: #8a8a82;
+  --line: #e4e2db;
+  --accent: #c0392b;
+  --accent-soft: #fdf1ef;
+  --gray-soft: #f0efe9;
+  --radius: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- 报头 ---------- */
+
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 32px 0 0;
+}
+
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.brand { display: flex; gap: 14px; align-items: center; }
+
+.brand-mark {
+  width: 44px; height: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.brand-text h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.brand-text p {
+  font-size: 13px;
+  color: var(--ink-3);
+  letter-spacing: 0.3px;
+  margin-top: 3px;
+}
+
+.issue {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.issue-date {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.issue-time {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* ---------- 统计 ---------- */
+
+.stats {
+  display: flex;
+  gap: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-right: 32px;
+  margin-right: 32px;
+  border-right: 1px solid var(--line);
+}
+
+.stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+
+.stat b {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.stat span {
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: 0.5px;
+}
+
+/* ---------- 筛选 ---------- */
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 14px 0;
+}
+
+.tab {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.tab:hover { border-color: var(--ink-3); color: var(--ink); }
+
+.tab.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ---------- 栏目 ---------- */
+
+.section {
+  padding: 30px 0 6px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.section-cn {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.section-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.section-count {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 卡片 ---------- */
+
+.list { display: grid; gap: 12px; }
+
+.card {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  transition: border-color .18s ease, transform .18s ease;
+}
+
+.card:hover {
+  border-color: #c9c6bc;
+  transform: translateY(-1px);
+}
+
+.card-no {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--line);
+  padding-top: 2px;
+}
+
+.card:hover .card-no { color: var(--accent); }
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.2px;
+}
+
+.card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-title a:hover { color: var(--accent); }
+
+.card-summary {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--gray-soft);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  letter-spacing: 0.3px;
+}
+
+.tag.hot {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line); }
+
+/* ---------- 空态 / 加载 ---------- */
+
+.loading, .empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.empty b { display: block; color: var(--ink-2); margin-bottom: 6px; }
+
+/* ---------- 页脚 ---------- */
+
+.footer {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  padding: 24px 0 40px;
+}
+
+.footer-inner p {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.8;
+}
+
+.footer-fresh { margin-top: 4px; }
+
+/* ---------- 移动端 ---------- */
+
+/* ---------- 工具栏 ---------- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+}
+
+.toolbar .tabs { padding: 0; }
+
+.cal-toggle {
+  font: inherit;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.cal-toggle:hover { border-color: var(--ink-3); color: var(--ink); }
+
+.cal-toggle.is-open {
+  background: var(--gray-soft);
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+.cal-toggle .cal-dot {
+  position: static;
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  background: var(--accent);
+}
+
+/* ---------- 日历面板 ---------- */
+
+.cal-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px 12px;
+  margin-bottom: 8px;
+  max-width: 368px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cal-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.cal-nav {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink-2);
+  cursor: pointer;
+  padding: 0;
+}
+
+.cal-nav:hover:not(:disabled) { border-color: var(--ink-3); color: var(--ink); }
+
+.cal-nav.is-disabled { opacity: 0.3; cursor: default; }
+
+.cal-week,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cal-week { margin-bottom: 6px; }
+
+.cal-week span {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.cal-grid { gap: 2px; }
+
+.cal-cell {
+  position: relative;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  border-radius: 6px;
+  color: var(--ink-3);
+}
+
+.cal-cell.is-other { opacity: 0.32; }
+
+.cal-cell.has-data {
+  color: var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cal-cell.has-data:hover { background: var(--gray-soft); }
+
+.cal-cell.is-today { box-shadow: inset 0 0 0 1px var(--ink-3); }
+
+.cal-cell.is-selected { background: var(--ink); color: #fff; }
+
+.cal-cell.is-selected .cal-dot { background: #fff; }
+
+.cal-cell .cal-dot {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  margin-left: -1.5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cal-hint {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+
+/* ---------- 往期提示条 ---------- */
+
+.view-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 10px 14px;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.banner-btn {
+  font: inherit;
+  font-size: 12.5px;
+  padding: 4px 12px;
+  border: 1px solid #e2b9b3;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s ease;
+}
+
+.banner-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .masthead { padding-top: 22px; }
+  .brand-text h1 { font-size: 21px; letter-spacing: 1px; }
+  .brand-text p { font-size: 11.5px; }
+  .brand-mark { width: 36px; height: 36px; flex-basis: 36px; font-size: 20px; }
+  .issue { text-align: left; }
+  .stats { gap: 0; overflow-x: auto; }
+  .stat { padding-right: 18px; margin-right: 18px; }
+  .stat b { font-size: 18px; }
+  .stat span { font-size: 11px; }
+  .card { grid-template-columns: 1fr; gap: 6px; padding: 16px 16px; }
+  .card-no { font-size: 14px; color: var(--accent); }
+  .card-title { font-size: 15px; }
+  .toolbar { padding: 12px 0; }
+  .cal-panel { max-width: none; padding: 14px 14px 10px; }
+  .cal-cell { height: 36px; }
+}
