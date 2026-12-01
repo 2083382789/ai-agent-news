@@ -1,4 +1,9 @@
 .workbuddy/
+
+# 生成图标/分享图时的浏览器临时配置与中间产物
+assets/.edge-tmp/
+assets/_*
+
 .DS_Store
 Thumbs.db
 desktop.ini

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { height: 630px; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    background: #f7f6f3;
+    color: #1a1a18;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px 72px 46px;
+    position: relative;
+  }
+  /* 报纸质感：细竖纹底 */
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(90deg, rgba(26,26,24,.028) 0 1px, transparent 1px 7px);
+    pointer-events: none;
+  }
+  body::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+    background: #1a1a18;
+  }
+  .top { display: flex; align-items: center; gap: 16px; position: relative; }
+  .mark {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #1a1a18; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -1px;
+    padding-bottom: 3px;
+  }
+  .kicker {
+    font-size: 15px; letter-spacing: 5px; color: #8a8a82;
+    text-transform: uppercase; font-weight: 600;
+  }
+  .main { position: relative; }
+  h1 {
+    font-family: Georgia, "Songti SC", "SimSun", serif;
+    font-size: 92px; line-height: 1.1;
+    font-weight: 700; letter-spacing: 10px;
+    margin-bottom: 20px;
+  }
+  .rule { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .rule i { display: block; height: 4px; background: #c0392b; width: 74px; }
+  .rule s { display: block; height: 1px; background: #d8d6ce; flex: 1; }
+  .sub { font-size: 26px; color: #4a4a46; letter-spacing: 2px; }
+  .sub b { color: #c0392b; font-weight: 700; }
+  .foot {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    position: relative; padding-top: 20px; border-top: 1px solid #e4e2db;
+  }
+  .tags { display: flex; gap: 10px; }
+  .tag {
+    font-size: 17px; padding: 6px 14px; border-radius: 4px;
+    background: #1a1a18; color: #f7f6f3; letter-spacing: 1px;
+  }
+  .tag.alt { background: transparent; color: #4a4a46; border: 1px solid #d8d6ce; }
+  .url { font-size: 17px; color: #8a8a82; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="mark">A</div>
+    <div class="kicker">Agent Daily</div>
+  </div>
+
+  <div class="main">
+    <h1>智能体日报</h1>
+    <div class="rule"><i></i><s></s></div>
+    <p class="sub">每天 <b>十条</b> 国内外 AI 智能体前沿动态</p>
+  </div>
+
+  <div class="foot">
+    <div class="tags">
+      <span class="tag">国内动态</span>
+      <span class="tag">海外动态</span>
+      <span class="tag alt">往期归档</span>
+    </div>
+    <div class="url">2083382789.github.io/ai-agent-news</div>
+  </div>
+</body>
+</html>
