@@ -1,94 +1,94 @@
 window.NEWS_DATA = {
-  updatedAt: "2026-12-01T21:15:00+08:00",
+  updatedAt: "2026-12-02T19:05:00+08:00",
   domestic: [
     {
-      title: "灵玑智能体操作系统 V1.0 发布，开源打通多智能体协同",
-      summary: "12 月 1 日，2026 智能体操作系统大会在北京通明湖会展中心举行，通明湖中心正式发布开源智能体操作系统灵玑 OS V1.0。它提供五项能力：调用既有软件功能的技能、跨端知识共享复用、数据保护融入执行、算力调度优化与功能按需扩展，为多智能体协同和规模化部署补齐系统层支撑。",
-      source: "人民网",
-      date: "2026-12-01",
-      url: "https://finance.people.com.cn/n1/2026/1201/c1004-40843933.html",
+      title: "阿里云升级 AgentCore：Agent 可 7×24 跑，交付耗时降 75%",
+      summary: "12 月 2 日，阿里云升级企业级 Agent 平台 AgentCore，新增托管 Harness 与跨会话追踪，并推出上下文数据湖 Context Lake 和开源研发平台 AutoWonder。官方称每单交付耗时降约 75%，孩子王已用它支撑 300 多个业务 Agent。",
+      source: "新浪财经",
+      date: "2026-12-02",
+      url: "https://cj.sina.com.cn/articles/view/1826017320/6cd6d028020020308",
       hot: true
     },
     {
-      title: "阶跃星辰发布 Step 5：智能指数 40，单任务 API 成本降 36%",
-      summary: "12 月 1 日，阶跃星辰发布旗舰基座模型 Step 5，面向 AI 编程与专业知识工作等智能体场景。Artificial Analysis 综合智能指数 40 分，在参数低于万亿的模型中居首；完成整套评测的输出 Token 比预览版少约 38%，单任务加权平均 API 成本降低 36%，已在阶跃开放平台、阿里云百炼等渠道上线。",
-      source: "环球网",
+      title: "Qoder 上线 QBot：一句话拉起多个 Bot 组成 7×24 AI 团队",
+      summary: "12 月 2 日，Qoder 发布 QBot。用户一句话设定目标，主 Bot 拆解任务并派给不同角色的专业 Bot，在云端连续执行，关机也不停；发消息、合并代码等动作需人工确认。Qoder 称已服务超 800 万用户，中国移动、东方航空、吉利等已接入。",
+      source: "国际金融报",
+      date: "2026-12-02",
+      url: "https://www.ifnews.com/news.html?aid=890966&cid=43",
+      hot: false
+    },
+    {
+      title: "智能体技术要求国家标准获批：统一感知、认知、执行五大功能",
+      summary: "新华网 12 月 1 日报道，国家标准《人工智能 智能体技术要求》（GB/Z 242-2026）获批发布。标准确立基于大模型的智能体框架，围绕感知、认知、执行、记忆、学习五大功能提出统一要求，为开发选型与能力评估提供依据。中国移动杭州研发中心参与编制。",
+      source: "新华网",
       date: "2026-12-01",
-      url: "https://3w.huanqiu.com/a/c36dc8/4UFSKb2Eksq?agt=23",
+      url: "https://www.zj.xinhuanet.com/20261201/5bdfdd12a7c6495286a67c7954d6a7d0/c.html",
       hot: false
     },
     {
-      title: "毕马威：81% 中国受访企业已在 IT 职能部署智能体",
-      summary: "经济参考报 12 月 1 日报道，毕马威 2026 年三季度亚太分析报告显示，81% 的中国受访企业已在技术或 IT 职能中部署智能体，全球样本为 69%；波士顿咨询调查中该比例从 13% 升至 30%。报道同时指出，AI 产出的知识产权归属与人机权责边界仍缺乏清晰规则。",
-      source: "经济参考报",
+      title: "495 万个智能体已「上岗」：A2A 协作与责任归属成新焦点",
+      summary: "12 月 2 日报道，我国已有 495 万个智能体投入实际岗位。香港科技大学（广州）校长倪明选称角色已反转：过去人做事、AI 帮忙，现在 AI 执行、人做监管。业内预计未来一两年或出现淘汰潮，开发者、部署者、使用者三方责任需先厘清。",
+      source: "腾讯新闻",
+      date: "2026-12-02",
+      url: "https://news.qq.com/rain/a/20261202A07Z6200",
+      hot: false
+    },
+    {
+      title: "腾讯发布 Chatterfly：语音助手从「输入」走向「执行」",
+      summary: "12 月 1 日，腾讯发布 AI 原生语音助手 Chatterfly，已上线 Windows、macOS、iOS、Android 四端。产品把听写、整理、执行收进同一入口，首期提供会议纪要、项目推进等 6 项 Skills，说完即出稿。团队称它不止是输入法，目标是从输入走到执行。",
+      source: "中华网科技",
       date: "2026-12-01",
-      url: "https://news.yunnan.cn/system/2026/12/01/034207203.shtml",
+      url: "https://tech.china.com/article/20261201/202612011988156.html",
       hot: false
     },
     {
-      title: "字节「小豆」开启公测：个人智能体开始「带着记忆办事」",
-      summary: "11 月 24 日，字节旗下个人智能体「小豆」开启邀请制公测，支持盯价、代打电话与电商交易，一码难求。与偏单次问答的豆包不同，小豆主打后台持续跟进：定期抓取信息、做条件判断，只在条件满足时交付结果。腾讯元宝随后启动「小元」体验官招募，个人智能体入口之争升温。",
-      source: "钛媒体",
-      date: "2026-11-30",
-      url: "https://dy.163.com/article/LD02T78005118O92.html",
-      hot: false
-    },
-    {
-      title: "工业智能体走进车间：深圳龙岗发布「龙师傅」系列产品",
-      summary: "11 月 27 日，广东省数字化学会联合华为云等在深圳龙岗发布「龙师傅」系列工业智能体，覆盖家电、汽车、新能源、装备制造四个行业的白车身建模、选型设计、仿真校核等环节。华为方面判断，竞争焦点已从单一模型转向千行百业的工业智能体，底座与开放社区才是落地关键。",
-      source: "深圳新闻网",
-      date: "2026-11-30",
-      url: "https://www.sznews.com/news/content/mb/2026-11/30/content_32226450.htm",
-      hot: false
-    },
-    {
-      title: "智能体产品打起免费战：千问办公向电商从业者送会员",
-      summary: "11 月 30 日，千问办公电商版宣布向淘宝、拼多多、京东、抖音等平台的电商从业者免费送一个月会员，含 2000 基础积分；此前腾讯 WorkBuddy、讯飞星辰也以免费额度拉新。行业白皮书显示，制造业已应用大模型及智能体的企业比例从 9.6% 升至 47.5%，厂商正用免费换入口与数据闭环。",
-      source: "封面新闻",
-      date: "2026-11-30",
-      url: "https://cbgc.scol.com.cn/news/8186221",
+      title: "《智能机器人研发伦理指引》发布：必须亮明机器身份",
+      summary: "科技部 11 月 30 日发布《智能机器人研发伦理指引》。指引要求智能机器人设置易识别标识，不得隐瞒非人类属性或刻意模仿人类；系统须处于人类有效监督与可中止控制之下。面向儿童、老人等脆弱群体及高自主性具身智能，还须做专项风险评估。",
+      source: "央视新闻",
+      date: "2026-12-01",
+      url: "https://news.yunnan.cn/system/2026/12/01/034207034.shtml",
       hot: false
     }
   ],
   overseas: [
     {
-      title: "Claude Projects 登陆 Team 与 Enterprise：一个对话拆成并行线程",
-      summary: "11 月 30 日，Anthropic 把改版后的 Claude Projects 开放给 Team 与 Enterprise 计划。每个项目只有一个主对话「协调者」，把交办的事自动拆成多条线程并行执行，云端线程关机后继续跑，还能各自开 PR。Team 组织将在 12 月 9 日默认开启，管理员需在此前决定是否关闭。",
-      source: "Anthropic 官方博客",
-      date: "2026-11-30",
-      url: "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+      title: "亚马逊发布开放权重模型 Ergo：1.1 万亿参数主攻智能体",
+      summary: "12 月 2 日 re:Invent 上，亚马逊发布首款开放权重模型 Ergo，总参数 1.1 万亿，支持百万 token 上下文，专为企业智能体与软件开发优化。官方称 DeepSWE 得分 74.2%，单任务 1.41 美元，比 Kimi K3.1 Pro 快 50%。",
+      source: "美通社",
+      date: "2026-12-02",
+      url: "https://www.prnasia.com/story/558916-1.shtml",
       hot: true
     },
     {
-      title: "AWS 发布 Quick 文档三件套：让智能体在文件里直接改稿",
-      summary: "11 月 30 日 re:Invent 上，AWS 为 Quick 推出 Docs、Sheets、Slides 三款 AI 原生办公工具，智能体可留批注、做留痕编辑，并有独立光标显示它正在改哪里。Docs 12 月进入预览，Sheets 与 Slides 在 2027 年 1 月跟进。亚马逊称 Quick Docs 背后的技术每月已有超 15 万员工在用。",
-      source: "TechRepublic",
-      date: "2026-11-30",
-      url: "https://www.techrepublic.com/article/news-aws-quick-docs-sheets-slides-preview",
+      title: "英伟达发布 Nemotron 4：吞吐量最高 5 倍，另推 8B 决策模型",
+      summary: "英伟达在 GTC 华盛顿大会发布 Nemotron 4 开放模型系列，分 Ultra、Super、Lightning 三档。首款 Super 面向长时编程智能体，2027 年初推出，吞吐量最高提升 5 倍；另发 80 亿参数决策模型 Nemotron 3.5 Decision。",
+      source: "英伟达官方博客",
+      date: "2026-12-02",
+      url: "https://blogs.nvidia.cn/blog/nvidia-open-models-advance-frontier-for-enterprises-and-industries/",
       hot: false
     },
     {
-      title: "Google 详解 Antigravity：单任务内换模型，多智能体并行改代码",
-      summary: "11 月 30 日，Google 官方博客介绍 Antigravity 的三项智能体能力：Orchestrator 在同一任务内动态切换 Carbon 与 Hydrogen，先规划再执行；/swarm 让多个智能体在隔离工作区并行并互相验证；Remote Agents 在云端虚拟机跑长任务。Google 称 Terminal-Bench 4.0 上任务快 19%、额度省 24%。",
-      source: "Google 官方博客",
-      date: "2026-11-30",
-      url: "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan",
+      title: "Anthropic 推迟下一代模型训练：给自我改进设 14 天等待期",
+      summary: "Anthropic CEO Dario Amodei 11 月 30 日宣布，下一代模型预训练从 11 月推迟到明年 1 月，并试行 14 天等待期：每次训完前沿模型后，两周内不得用于提升下一代模型。他强调延期与安全事件无关，并呼吁立法设定 60 至 90 天等待要求。",
+      source: "环球网",
+      date: "2026-12-01",
+      url: "https://news.qq.com/rain/a/20261201A0C0M500",
       hot: false
     },
     {
-      title: "OpenAI 关停 Agent Builder，可视化搭智能体路线收缩",
-      summary: "11 月 30 日，OpenAI 按弃用计划关停 Agent Builder，同日 Evals 面板与接口转为只读，/v1/prompts 与可复用提示词对象一并下线。官方给出的替代路径是 Agents SDK 与 ChatGPT 工作区智能体，但迁移工具只导出代码，不保证行为一致。低代码画布让位于代码与企业空间两条路线。",
-      source: "AI Market Watch",
-      date: "2026-11-30",
-      url: "https://www.ai-market-watch.com/news/openai-reportedly-ends-agent-builder-and-makes-evals-api-read-only-qdo476",
+      title: "AI2 开源 4B 深度研究智能体 DR Tulu 2：十项基准赢九项",
+      summary: "艾伦人工智能研究所 12 月 1 日开源 DR Tulu 2，4B 参数、未做蒸馏，十项深度研究基准中九项领先同类开源智能体，平均分 49.3。同步开源的 DR-Anything 把训练环境搬到本地模拟，单次训练搜索成本从 4548 美元降到 17.52 美元。",
+      source: "Allen AI 官方博客",
+      date: "2026-12-01",
+      url: "https://allenai.org/blog/dr-tulu2",
       hot: false
     },
     {
-      title: "英伟达开源 Auto Ontology 走红：给智能体一张企业数据地图",
-      summary: "英伟达 10 月在 GTC 柏林开源的 Auto Ontology 项目，到 11 月 29 日已获 17435 颗星。它从企业元数据生成本体，把表、字段与指标口径统一后，再通过 MCP、CLI 与 API 交给智能体，让自然语言问数返回可追溯的 SQL。官方提醒：摄取接口没有鉴权，必须部署在内网。",
-      source: "GitHub · 英伟达官方仓库",
-      date: "2026-11-30",
-      url: "https://github.com/NVIDIA/auto-ontology",
+      title: "Spectro Cloud 发布 Agent Launchpad：管住智能体身份",
+      summary: "12 月 1 日，Spectro Cloud 发布 PaletteAI Agent Launchpad，把普通服务器变成受治理的智能体平台：每个智能体有独立身份、权限边界、Token 配额与审计记录，支持气隙环境。它实现英伟达 OpenShell 架构，密钥不交给智能体。",
+      source: "Business Wire",
+      date: "2026-12-01",
+      url: "https://finance.yahoo.com/technology/ai/articles/spectro-cloud-brings-governed-ai-110000031.html",
       hot: false
     }
   ]
