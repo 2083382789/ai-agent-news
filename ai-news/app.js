@@ -76,6 +76,212 @@
     return (entry.domestic || []).length + (entry.overseas || []).length;
   }
 
+  /* ---------- 有用 / 没用 ---------- */
+
+  var VOTE_NS = "ai-agent-news-2083382789";
+  var VOTE_STORE = "agentdaily.votes.v1";
+  var VOTE_TIMEOUT = 4000;
+  var voteState = readVotes();
+  var voteQueue = Promise.resolve();
+  var voteObserver = null;
+
+  function readVotes() {
+    try {
+      var raw = window.localStorage.getItem(VOTE_STORE);
+      var obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === "object" ? obj : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveVotes() {
+    try {
+      window.localStorage.setItem(VOTE_STORE, JSON.stringify(voteState));
+    } catch (e) {}
+  }
+
+  function hashId(str) {
+    var h = 2166136261;
+    str = String(str);
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+  }
+
+  /* 用原文链接做指纹：改标题、调整顺序都不会让票数串位 */
+  function voteId(item) {
+    var seed = item.url || ((item.date || "") + "|" + (item.title || ""));
+    var day = (item.date || "").replace(/-/g, "");
+    return day + "-" + hashId(seed);
+  }
+
+  function counter(kind, dir, id) {
+    return new Promise(function (resolve, reject) {
+      var url = "https://abacus.jasoncameron.dev/" + kind + "/" + VOTE_NS + "/" + id + "-" + dir;
+      var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (ctrl) ctrl.abort();
+      }, VOTE_TIMEOUT);
+      fetch(url, ctrl ? { signal: ctrl.signal } : {})
+        .then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          clearTimeout(timer);
+          resolve(Number(data && data.value) || 0);
+        })
+        .catch(function (err) {
+          clearTimeout(timer);
+          reject(err);
+        });
+    });
+  }
+
+  /* 串行排队，避免一次滚动打出几十个并发请求被限流 */
+  function queued(task) {
+    voteQueue = voteQueue
+      .then(function () {
+        return new Promise(function (r) {
+          setTimeout(r, 240);
+        });
+      })
+      .then(task)
+      .catch(function () {});
+    return voteQueue;
+  }
+
+  function makeVoteBtn(dir, label) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "vote-btn";
+    btn.dataset.vote = dir;
+    btn.setAttribute("aria-pressed", "false");
+
+    var txt = document.createElement("span");
+    txt.textContent = label;
+
+    var cnt = document.createElement("span");
+    cnt.className = "vote-count";
+    cnt.hidden = true;
+
+    btn.appendChild(txt);
+    btn.appendChild(cnt);
+
+    return { btn: btn, count: cnt };
+  }
+
+  function paintCount(v, n) {
+    if (typeof n === "number" && isFinite(n) && n > 0) {
+      v.count.textContent = String(n);
+      v.count.hidden = false;
+    } else {
+      v.count.hidden = true;
+    }
+  }
+
+  function applyVoted(up, down, choice, counts) {
+    [up, down].forEach(function (v) {
+      v.btn.setAttribute("aria-pressed", v.btn.dataset.vote === choice ? "true" : "false");
+      v.btn.disabled = true;
+    });
+    paintCount(up, counts.up);
+    paintCount(down, counts.down);
+  }
+
+  function loadCounts(id, up, down) {
+    var rec = voteState[id];
+    if (rec && rec.counts) {
+      paintCount(up, rec.counts.up);
+      paintCount(down, rec.counts.down);
+      return;
+    }
+    queued(function () {
+      return Promise.all([counter("get", "up", id), counter("get", "down", id)])
+        .then(function (vals) {
+          paintCount(up, vals[0]);
+          paintCount(down, vals[1]);
+        })
+        .catch(function () {});
+    });
+  }
+
+  function castVote(id, dir, up, down) {
+    if (voteState[id]) return;
+    voteState[id] = { choice: dir, counts: {} };
+    saveVotes();
+    applyVoted(up, down, dir, {});
+
+    // 用户主动点击不再排队：先读票数（几乎瞬时）与写票并行不值得，直接写入
+    counter("hit", dir, id)
+      .then(function (n) {
+        var rec = voteState[id];
+        if (!rec) return;
+        rec.counts = rec.counts || {};
+        rec.counts[dir] = n;
+        saveVotes();
+        paintCount(dir === "up" ? up : down, n);
+      })
+      .catch(function () {
+        var v = dir === "up" ? up : down;
+        v.btn.title = "网络未同步，这一票只记在本机";
+      });
+  }
+
+  function buildVote(item) {
+    var id = voteId(item);
+    var wrap = document.createElement("div");
+    wrap.className = "vote";
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", "这条新闻对你有用吗");
+
+    var up = makeVoteBtn("up", "有用");
+    var down = makeVoteBtn("down", "没用");
+    wrap.appendChild(up.btn);
+    wrap.appendChild(down.btn);
+
+    var rec = voteState[id];
+    if (rec) {
+      applyVoted(up, down, rec.choice, rec.counts || {});
+      return wrap;
+    }
+
+    up.btn.addEventListener("click", function () {
+      castVote(id, "up", up, down);
+    });
+    down.btn.addEventListener("click", function () {
+      castVote(id, "down", up, down);
+    });
+
+    var load = function () {
+      loadCounts(id, up, down);
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      load();
+      return wrap;
+    }
+    if (!voteObserver) {
+      voteObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            voteObserver.unobserve(en.target);
+            if (typeof en.target.__loadVote === "function") en.target.__loadVote();
+          });
+        },
+        { rootMargin: "200px 0px" }
+      );
+    }
+    wrap.__loadVote = load;
+    voteObserver.observe(wrap);
+
+    return wrap;
+  }
+
   /* ---------- 初始化数据 ---------- */
 
   function initData() {
@@ -174,6 +380,7 @@
     body.appendChild(h3);
     if (item.summary) body.appendChild(p);
     body.appendChild(meta);
+    body.appendChild(buildVote(item));
 
     card.appendChild(no);
     card.appendChild(body);
