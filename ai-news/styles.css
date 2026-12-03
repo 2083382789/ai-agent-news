@@ -13,6 +13,9 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* hidden 属性必须永远生效：组件自身写的 display 会盖掉浏览器的 [hidden] 默认样式 */
+[hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; }
 
 body {

@@ -336,6 +336,7 @@
   function renderBanner() {
     if (selectedKey === todayKey) {
       el.viewBanner.hidden = true;
+      el.bannerText.textContent = "";
       return;
     }
     var d = keyToDate(selectedKey);
