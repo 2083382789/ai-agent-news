@@ -2,7 +2,7 @@
 
 每天自动更新十条国内外 **AI 智能体（AI Agent）** 前沿动态的静态新闻站。纯静态实现，无构建、无依赖、无后端。
 
-**线上地址：<https://2083382789.github.io/ai-agent-news/>**
+**线上地址：<https://2083382789.github.io/ai-agent-news/ai-news/>**
 
 ## 特性
 
@@ -18,7 +18,7 @@
 ## 目录结构
 
 ```
-ai-agent-news/
+ai-news/
 ├── index.html          页面骨架
 ├── styles.css          样式
 ├── app.js              渲染逻辑（读取数据、渲染栏目、日历交互）
@@ -88,7 +88,7 @@ python -m http.server 8000
 ## 技术说明
 
 - 原生 HTML / CSS / JavaScript，无框架、无 npm、无构建步骤、无第三方 CDN。
-- 托管：GitHub Pages（源为 `main` 分支根目录）。
+- 托管：GitHub Pages（源为 `main` 分支根目录，本站位于 `ai-news/` 子路径）。
 
 ## 版权与免责
 
