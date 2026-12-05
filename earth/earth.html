@@ -39,6 +39,44 @@
   .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
     color: #b3aa96; font-size: 13px; background: #0c1120; transition: opacity .8s; z-index: 10; }
   .loading.hide { opacity: 0; pointer-events: none; }
+
+  /* ---- 城市标记：HTML 标签跟着 3D 点走，文字清晰、可点 ---- */
+  #markers { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+
+  .marker { position: absolute; left: 0; top: 0; width: 0; height: 0;
+    will-change: transform, opacity; opacity: 0; visibility: hidden;
+    transition: opacity .18s linear; }
+
+  .marker .dot { position: absolute; left: -4.5px; top: -4.5px; width: 9px; height: 9px;
+    border-radius: 50%; cursor: pointer; pointer-events: auto;
+    background: radial-gradient(circle, #fff8ea 0%, #ffd28c 42%, rgba(255, 178, 88, 0) 74%);
+    box-shadow: 0 0 9px rgba(255, 190, 110, 0.8), 0 0 2px rgba(255, 244, 220, 0.95); }
+  .marker .dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%;
+    border: 1px solid rgba(255, 208, 150, 0.45); transition: inset .2s, border-color .2s; }
+  .marker:hover .dot::after { inset: -8px; border-color: rgba(255, 220, 170, 0.85); }
+
+  .marker .name { position: absolute; left: 0; top: 7px; transform: translateX(-50%);
+    font-size: 12px; letter-spacing: 0.9px; color: #f7edda; white-space: nowrap;
+    cursor: pointer; pointer-events: auto;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.65); }
+  .marker.is-active .name { color: #ffd79a; }
+
+  /* ---- 城市信息卡 ---- */
+  .city-card { position: absolute; right: 24px; top: 22px; width: 216px;
+    padding: 14px 16px 13px; border-radius: 14px; z-index: 7;
+    background: rgba(18, 20, 28, 0.78); border: 1px solid rgba(220, 200, 170, 0.18);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    color: #ece2d0; opacity: 0; transform: translateY(-6px); pointer-events: none;
+    transition: opacity .22s, transform .22s; }
+  .city-card.show { opacity: 1; transform: none; pointer-events: auto; }
+
+  .city-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .city-card-head b { font-size: 16px; font-weight: 600; letter-spacing: 1px; color: #ffdca8; }
+  .city-card-head span { font-size: 12px; color: #a9a28f; font-variant-numeric: tabular-nums; }
+  .city-meta { margin-top: 7px; font-size: 11.5px; color: #8f8878; letter-spacing: 0.3px; }
+  .city-card p { margin-top: 9px; font-size: 12px; line-height: 1.6; color: #bdb4a2; }
+
+  @media (max-width: 560px) { .city-card { right: 12px; top: 12px; width: 180px; } }
 </style>
 </head>
 <body>
@@ -62,12 +100,27 @@
       <input id="cloudRange" type="range" min="0" max="1.4" step="0.05" value="0.85">
       <span id="cloudVal">0.85</span>
     </label>
+    <label class="speed">
+      潮汐
+      <input id="tideRange" type="range" min="0" max="2.5" step="0.05" value="1">
+      <span id="tideVal">1.0×</span>
+    </label>
     <button id="resetBtn" type="button">重置视角</button>
+  </div>
+
+  <div id="markers"></div>
+
+  <div class="city-card" id="cityCard">
+    <div class="city-card-head">
+      <b id="cityName">北京</b>
+      <span id="cityClock">--:--</span>
+    </div>
+    <div class="city-meta" id="cityMeta"></div>
+    <p id="cityDesc"></p>
   </div>
 
   <div class="loading" id="loading">正在加载地球贴图…</div>
 </div>
-
 <script type="importmap">
 {
   "imports": {
@@ -115,8 +168,11 @@ const texLoader = new THREE.TextureLoader();
 let loadedCount = 0;
 function markLoaded() { loadedCount++; if (loadedCount >= 3) loadingEl.classList.add('hide'); }
 
-const dayTex   = texLoader.load(DAY_URL,   markLoaded);
-const nightTex = texLoader.load(NIGHT_URL, markLoaded);
+// 兜底：网络慢或某张贴图挂了，最多等 12 秒也放行，别让人一直盯着"正在加载"
+setTimeout(() => loadingEl.classList.add('hide'), 12000);
+
+const dayTex   = texLoader.load(DAY_URL,   markLoaded, undefined, markLoaded);
+const nightTex = texLoader.load(NIGHT_URL, markLoaded, undefined, markLoaded);
 dayTex.colorSpace = THREE.SRGBColorSpace;
 nightTex.colorSpace = THREE.SRGBColorSpace;
 const maxAniso = renderer.capabilities.getMaxAnisotropy();
@@ -149,6 +205,8 @@ const earthMat = new THREE.ShaderMaterial({
     elevTexture:  { value: elevFallback },
     elevTexel:    { value: new THREE.Vector2(1 / 2048, 1 / 1024) },
     uRelief:      { value: 1.0 },
+    uTide:        { value: 1.0 },
+    uTideDir:     { value: new THREE.Vector3(1, 0, 0) },
     sunDirection: { value: sunDirection }
   },
   vertexShader: `
@@ -158,9 +216,12 @@ const earthMat = new THREE.ShaderMaterial({
     uniform sampler2D elevTexture;
     uniform vec2 elevTexel;
     uniform float uRelief;
+    uniform float uTide;
+    uniform vec3 uTideDir;      // 世界空间：地球中心指向月球
     varying vec2 vUv;
     varying vec3 vNormalW;
     varying vec3 vWorldPos;
+    varying float vTide;
     void main() {
       vUv = uv;
 
@@ -178,11 +239,20 @@ const earthMat = new THREE.ShaderMaterial({
       float disp = mix(-0.020, (h - 0.14) * 0.060, landMask) * uRelief;
 
       vec3 nrm = normalize(normal);
-      vec3 displaced = position + nrm * disp;
+      vec3 nrmW = normalize(mat3(modelMatrix) * nrm);
+
+      // ---- 潮汐：水体被月球拉成椭球，正对月球和背对月球两侧都隆起 ----
+      // cos²-1/3：正向 +2/3、侧向 -1/3，自然形成"两头鼓、腰身收"的潮汐椭球
+      float tc = dot(nrmW, uTideDir);
+      vTide = (tc * tc - 0.3333) * uTide;
+      // 海水最容易变形，陆地只跟一部分（固体潮），整体仍是一个椭球而不是"海面鼓包"
+      float tideDisp = vTide * (0.55 + 0.45 * (1.0 - landMask)) * 0.062;
+
+      vec3 displaced = position + nrm * (disp + tideDisp);
 
       vec4 wp = modelMatrix * vec4(displaced, 1.0);
       vWorldPos = wp.xyz;
-      vNormalW = normalize(mat3(modelMatrix) * nrm);
+      vNormalW = nrmW;
       gl_Position = projectionMatrix * viewMatrix * wp;
     }
   `,
@@ -196,6 +266,7 @@ const earthMat = new THREE.ShaderMaterial({
     varying vec2 vUv;
     varying vec3 vNormalW;
     varying vec3 vWorldPos;
+    varying float vTide;
 
     vec3 linearToSRGB(vec3 c) {
       return mix(1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, 12.92 * c, step(c, vec3(0.0031308)));
@@ -276,8 +347,22 @@ const earthMat = new THREE.ShaderMaterial({
 
       // 海面：偏冷的深海蓝 + 阳光反光（收窄、减弱，别在中圈糊成一片白）
       color = mix(color, color * vec3(0.90, 0.96, 1.10), seaMask * 0.45);
+
+      // ---- 潮汐可见化：涨潮处水层被拉厚、反光强 → 亮；落潮处水浅 → 暗 ----
+      float highTide = max(vTide, 0.0);
+      float lowTide  = max(-vTide, 0.0);
+      color += vec3(0.075, 0.128, 0.190) * highTide * seaMask * t;
+      color *= 1.0 - lowTide * 0.28 * seaMask;
+
+      // 夜面：涨潮的海面会映出一点冷白月光——月亮和潮汐在这里直接对上
+      color += vec3(0.032, 0.044, 0.065) * highTide * seaMask * (1.0 - t);
+
+      // 涨潮时水刚漫上的那条海岸窄带会亮一点——潮汐在岸上最看得出来
+      float shore = seaMask * landMask * 4.0;
+      color += vec3(0.085, 0.135, 0.185) * shore * highTide * mix(0.30, 1.0, t);
+
       vec3 Hv = normalize(sunDir + V);
-      color += vec3(0.50, 0.62, 0.84) * pow(max(dot(N, Hv), 0.0), 36.0) * seaMask * t * 0.62;
+      color += vec3(0.50, 0.62, 0.84) * pow(max(dot(N, Hv), 0.0), 36.0) * seaMask * t * 0.62 * (1.0 + highTide * 0.85);
 
       // 大气边缘散射：蓝白大气 + 向光侧暖色逆光（用几何法线，保住球体轮廓）
       float fres = pow(1.0 - max(dot(normalize(vNormalW), V), 0.0), 3.2);
@@ -293,14 +378,142 @@ const earthMat = new THREE.ShaderMaterial({
 const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 384, 192), earthMat);
 scene.add(earth);
 
+// ---------- 城市标记：经纬度 → 球面点，用 HTML 标签跟随（文字清晰、可点击） ----------
+const CITIES = [
+  { name: '北京', lat: 39.9042, lon: 116.4074, tz: 8,
+    desc: '东八区 · 华北平原北缘，中国政治与文化的中心。' },
+  { name: '纽约', lat: 40.7128, lon: -74.0060, tz: -5,
+    desc: '西五区 · 哈德逊河口，美国东岸最大的都市圈。' },
+  { name: '伦敦', lat: 51.5074, lon: -0.1278, tz: 0,
+    desc: '零时区 · 泰晤士河畔，本初子午线的起点。' }
+];
+
+// 经纬度 → 球面坐标（对应 three 的 SphereGeometry UV：u=0.5 是经度 0，落在 +X 轴）
+function latLonToVec3(lat, lon, radius) {
+  const phi = (lon + 180) * Math.PI / 180;
+  const theta = (90 - lat) * Math.PI / 180;
+  const s = Math.sin(theta);
+  return new THREE.Vector3(
+    -radius * Math.cos(phi) * s,
+    radius * Math.cos(theta),
+    radius * Math.sin(phi) * s
+  );
+}
+
+const markersEl  = document.getElementById('markers');
+const cityCard   = document.getElementById('cityCard');
+const cityNameEl = document.getElementById('cityName');
+const cityClockEl = document.getElementById('cityClock');
+const cityMetaEl = document.getElementById('cityMeta');
+const cityDescEl = document.getElementById('cityDesc');
+
+// 按当前 UTC 偏移算当地钟点
+function localTimeText(tz) {
+  const now = new Date();
+  const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+  const d = new Date(utcMs + tz * 3600000);
+  return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
+}
+
+const markerList = CITIES.map((city) => {
+  const el = document.createElement('div');
+  el.className = 'marker';
+  el.innerHTML = '<span class="dot"></span><span class="name">' + city.name + '</span>';
+
+  const anchor = new THREE.Object3D();
+  anchor.position.copy(latLonToVec3(city.lat, city.lon, 1.055));   // 略高于地表，避开山脉
+  earth.add(anchor);                                               // 挂到地球上，自动跟着转
+
+  markersEl.appendChild(el);
+  el.querySelector('.dot').addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    openCity(city);
+  });
+  el.querySelector('.name').addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    openCity(city);
+  });
+  return { city, el, anchor };
+});
+
+let activeCity = null;
+let clockTimer = null;
+
+function openCity(city) {
+  activeCity = city;
+  cityNameEl.textContent = city.name;
+  cityMetaEl.textContent =
+    (city.lat >= 0 ? city.lat.toFixed(2) + '°N' : Math.abs(city.lat).toFixed(2) + '°S') + '  ·  ' +
+    (city.lon >= 0 ? city.lon.toFixed(2) + '°E' : Math.abs(city.lon).toFixed(2) + '°W') +
+    '  ·  UTC' + (city.tz >= 0 ? '+' + city.tz : city.tz);
+  cityDescEl.textContent = city.desc || '';
+  cityClockEl.textContent = localTimeText(city.tz);
+  cityCard.classList.add('show');
+  markerList.forEach((m) => m.el.classList.toggle('is-active', m.city === city));
+
+  if (clockTimer) clearInterval(clockTimer);
+  clockTimer = setInterval(() => { cityClockEl.textContent = localTimeText(city.tz); }, 10000);
+}
+
+function closeCity() {
+  activeCity = null;
+  cityCard.classList.remove('show');
+  markerList.forEach((m) => m.el.classList.remove('is-active'));
+  if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+}
+
+// 点空白处关闭信息卡（拖动时不触发）
+let downX = 0, downY = 0;
+renderer.domElement.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (Math.hypot(e.clientX - downX, e.clientY - downY) < 4 && activeCity) closeCity();
+});
+
+// 每帧把 3D 点投影到屏幕，贴着球面走；转到背面自动消失
+const _wp = new THREE.Vector3();
+const _n = new THREE.Vector3();
+const _toCam = new THREE.Vector3();
+const _ndc = new THREE.Vector3();
+
+function updateMarkers() {
+  const w = innerWidth, h = innerHeight;
+  for (const m of markerList) {
+    m.anchor.getWorldPosition(_wp);
+    _n.copy(_wp).normalize();
+    _toCam.subVectors(camera.position, _wp).normalize();
+    const facing = _n.dot(_toCam);              // 1 = 正对镜头，<0 = 转到了背面
+
+    if (facing <= 0.03) { m.el.style.opacity = '0'; m.el.style.visibility = 'hidden'; continue; }
+
+    _ndc.copy(_wp).project(camera);
+    const x = (_ndc.x * 0.5 + 0.5) * w;
+    const y = (-_ndc.y * 0.5 + 0.5) * h;
+    m.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    m.el.style.opacity = Math.min(1, (facing - 0.03) / 0.20).toFixed(3);   // 靠近边缘淡出，避免跳变
+    m.el.style.visibility = 'visible';
+  }
+}
+
 // ---------- 柔和大气光晕 ----------
 const glowMat = new THREE.ShaderMaterial({
-  uniforms: { glowColor: { value: new THREE.Color(0x8fb4e0) } },
+  uniforms: {
+    glowColor: { value: new THREE.Color(0x8fb4e0) },
+    uTide:     { value: 1.0 },
+    uTideDir:  { value: new THREE.Vector3(1, 0, 0) }
+  },
   vertexShader: `
+    uniform float uTide;
+    uniform vec3 uTideDir;
     varying vec3 vNormal;
     void main() {
       vNormal = normalize(normalMatrix * normal);
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      // 光晕跟着潮汐一起胀缩，否则地球被拉长了、外壳还是个正圆
+      vec3 nrm = normalize(normal);
+      vec3 nrmW = normalize(mat3(modelMatrix) * nrm);
+      float tc = dot(nrmW, uTideDir);
+      float tdv = (tc * tc - 0.3333) * uTide;
+      vec3 p = position + nrm * tdv * 0.075;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
     }
   `,
   fragmentShader: `
@@ -499,6 +712,157 @@ function updateCloudSizeScale() {
 }
 updateCloudSizeScale();
 
+// ---------- 月球：程序化月面 + 绕地公转 + 潮汐锁定 ----------
+function makeMoonTexture(w, h) {
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+
+  // 月壤基础灰（真实月球反照率很低，只有 0.12 左右，不能太亮）
+  ctx.fillStyle = '#8d8a84';
+  ctx.fillRect(0, 0, w, h);
+
+  let seed = 20260705;
+  const rnd = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+
+  // 大坑：远看月球主要靠这几块，坑缘亮环要清楚一点
+  for (let i = 0; i < 34; i++) {
+    const cx = rnd() * w;
+    const cy = rnd() * h;
+    const r = 5 + Math.pow(rnd(), 1.7) * 17;
+    const g = ctx.createRadialGradient(cx, cy, r * 0.05, cx, cy, r);
+    g.addColorStop(0.00, 'rgba(70, 68, 66, 0.52)');
+    g.addColorStop(0.48, 'rgba(96, 94, 91, 0.34)');
+    g.addColorStop(0.80, 'rgba(158, 155, 149, 0.30)');
+    g.addColorStop(0.94, 'rgba(186, 183, 176, 0.34)');
+    g.addColorStop(1.00, 'rgba(180, 177, 170, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 小坑：只做表面颗粒感，不抢戏
+  for (let i = 0; i < 260; i++) {
+    const cx = rnd() * w;
+    const cy = rnd() * h;
+    const r = 1.2 + Math.pow(rnd(), 2.8) * 5.2;
+    const g = ctx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r);
+    g.addColorStop(0.00, 'rgba(84, 82, 79, 0.26)');
+    g.addColorStop(0.62, 'rgba(112, 110, 106, 0.10)');
+    g.addColorStop(0.88, 'rgba(160, 157, 151, 0.16)');
+    g.addColorStop(1.00, 'rgba(160, 157, 151, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 再压月海：几块边缘化开的暗斑，顺带盖掉一部分坑（真实月海就很平）
+  const maria = [
+    [0.28, 0.32, 0.20], [0.50, 0.24, 0.16], [0.71, 0.38, 0.13],
+    [0.16, 0.55, 0.12], [0.58, 0.62, 0.11], [0.37, 0.70, 0.14],
+    [0.85, 0.60, 0.09]
+  ];
+  for (const [ux, uy, ur] of maria) {
+    const cx = ux * w, cy = uy * h, r = ur * w;
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0.00, 'rgba(76, 74, 72, 0.55)');
+    g.addColorStop(0.55, 'rgba(96, 94, 91, 0.32)');
+    g.addColorStop(1.00, 'rgba(96, 94, 91, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 细颗粒：不加这层，月面会像一块塑料
+  const img = ctx.getImageData(0, 0, w, h);
+  const px = img.data;
+  for (let i = 0; i < px.length; i += 4) {
+    const n = (rnd() - 0.5) * 14;
+    px[i]     = Math.min(255, Math.max(0, px[i]     + n));
+    px[i + 1] = Math.min(255, Math.max(0, px[i + 1] + n));
+    px[i + 2] = Math.min(255, Math.max(0, px[i + 2] + n));
+  }
+  ctx.putImageData(img, 0, 0);
+
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.anisotropy = maxAniso;
+  return tex;
+}
+
+const moonMat = new THREE.ShaderMaterial({
+  uniforms: {
+    moonTexture:  { value: makeMoonTexture(512, 256) },
+    sunDirection: { value: sunDirection }
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    varying vec3 vN;
+    varying vec3 vW;
+    void main() {
+      vUv = uv;
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      vW = wp.xyz;
+      vN = normalize(mat3(modelMatrix) * normal);
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    #if __VERSION__ >= 300
+      #define texture2D texture
+    #endif
+    uniform sampler2D moonTexture;
+    uniform vec3 sunDirection;
+    varying vec2 vUv;
+    varying vec3 vN;
+    varying vec3 vW;
+
+    vec3 linearToSRGB(vec3 c) {
+      return mix(1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, 12.92 * c, step(c, vec3(0.0031308)));
+    }
+
+    void main() {
+      vec3 tex = texture2D(moonTexture, vUv).rgb;
+      vec3 N = normalize(vN);
+
+      vec3 sunDir = normalize(sunDirection);
+      float ndl = dot(N, sunDir);
+      // 月球没有大气，晨昏线比地球干脆得多
+      float lit = smoothstep(-0.05, 0.22, ndl);
+      vec3 col = tex * mix(0.030, 1.0, lit) * 0.94;
+
+      // 边缘稍微压暗，轮廓更实、不会糊成一层灰雾
+      vec3 V = normalize(cameraPosition - vW);
+      col *= 1.0 - pow(1.0 - max(dot(N, V), 0.0), 2.0) * 0.20;
+
+      gl_FragColor = vec4(linearToSRGB(col), 1.0);
+    }
+  `
+});
+
+const MOON_ORBIT_R = 1.62;    // 轨道半径（世界单位）
+const MOON_RADIUS  = 0.145;   // 真实月地半径比 0.273，这里缩小一点，画面才不挤
+
+const moonOrbit = new THREE.Group();
+moonOrbit.rotation.z = 0.09;          // 轨道倾角，月球不会永远躺在一水平线上
+moonOrbit.rotation.y = -0.18;         // 起始放在右前方偏侧：潮汐轴横过画面，一打开就看得出鼓起
+scene.add(moonOrbit);
+
+const moon = new THREE.Mesh(new THREE.SphereGeometry(MOON_RADIUS, 64, 48), moonMat);
+moon.position.set(MOON_ORBIT_R, 0, 0);
+moonOrbit.add(moon);
+
+// 每帧把月球位置转成"地球→月球"方向，喂给地球着色器做潮汐
+const _moonWorld = new THREE.Vector3();
+function updateMoon(dt) {
+  if (!paused) moonOrbit.rotation.y += BASE_SPEED * speedMul * 0.22 * dt;
+  moon.lookAt(0, 0, 0);           // 潮汐锁定：永远同一面朝向地球
+  moon.getWorldPosition(_moonWorld);
+  earthMat.uniforms.uTideDir.value.copy(_moonWorld).normalize();
+  glowMat.uniforms.uTideDir.value.copy(earthMat.uniforms.uTideDir.value);
+}
+
 // ---------- 星空 ----------
 function createStars() {
   const count = 4200;
@@ -646,6 +1010,8 @@ const reliefRange = document.getElementById('reliefRange');
 const reliefVal = document.getElementById('reliefVal');
 const cloudRange = document.getElementById('cloudRange');
 const cloudVal = document.getElementById('cloudVal');
+const tideRange = document.getElementById('tideRange');
+const tideVal = document.getElementById('tideVal');
 const resetBtn = document.getElementById('resetBtn');
 
 let paused = false;
@@ -675,6 +1041,13 @@ cloudRange.addEventListener('input', (e) => {
   cloudVal.textContent = v.toFixed(2);
 });
 
+tideRange.addEventListener('input', (e) => {
+  const v = parseFloat(e.target.value);
+  earthMat.uniforms.uTide.value = v;
+  glowMat.uniforms.uTide.value = v;
+  tideVal.textContent = v.toFixed(1) + '×';
+});
+
 resetBtn.addEventListener('click', () => {
   camera.position.set(0, 0.45, 3.3);
   controls.target.set(0, 0, 0);
@@ -700,7 +1073,9 @@ function animate() {
     cloudMat.uniforms.uTime.value += dt;                          // 粒子自己也在微微流动
   }
   controls.update();
+  updateMoon(dt);
   updateMeteors(dt);
+  updateMarkers();
   renderer.render(scene, camera);
 }
 animate();
