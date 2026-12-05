@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜灯方案对比</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07090f; color: #eee6d6;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    overflow: hidden; }
+  #app { position: fixed; inset: 0; }
+
+  .divider { position: absolute; background: rgba(255, 240, 210, 0.08); pointer-events: none; z-index: 4; }
+  .divider.v { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .divider.h { top: 50%; left: 0; right: 0; height: 1px; }
+
+  .label { position: absolute; padding: 12px 16px; z-index: 5; pointer-events: none; }
+  .label b { display: block; font-size: 14px; letter-spacing: 0.6px; color: #ffd8a0; font-weight: 600; }
+  .label span { display: block; margin-top: 4px; font-size: 11.5px; color: #8d8678; line-height: 1.5; max-width: 220px; }
+
+  .c0 { left: 0; top: 0; }
+  .c1 { left: 50%; top: 0; }
+  .c2 { left: 0; top: 50%; }
+  .c3 { left: 50%; top: 50%; }
+
+  .tip { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    font-size: 12px; color: #9a927f; z-index: 6; pointer-events: none; white-space: nowrap;
+    background: rgba(10, 12, 20, 0.75); padding: 7px 16px; border-radius: 999px;
+    border: 1px solid rgba(220, 200, 170, 0.12); }
+
+  .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: #07090f; color: #a89d88; font-size: 13px; z-index: 20; transition: opacity 0.6s; }
+  .loading.hide { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="divider v"></div>
+<div class="divider h"></div>
+
+<div class="label c0"><b>A · 实拍夜光</b><span>不加任何灯，只用真实卫星夜光图。最克制、最像 NASA 实拍。</span></div>
+<div class="label c1"><b>B · 暖橙烛火</b><span>少量大光晕，橙色柔和成片。像大陆在暗暗燃烧。</span></div>
+<div class="label c2"><b>C · 冷白都市</b><span>密集小核心，冷白灯芯 + 暖橙外圈。现代电网感。</span></div>
+<div class="label c3"><b>D · 极简都市圈</b><span>只保留最亮的几十个都市圈，其余全黑。干净、有呼吸感。</span></div>
+
+<div class="tip">拖动可以转动四个地球 · 选好后告诉我选哪个</div>
+
+<div class="loading" id="loading">正在生成四种灯光方案…</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const DAY_URL   = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg';
+const NIGHT_URL = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg';
+const ELEV_URL  = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png';
+
+// ---------- 渲染器：一屏切四格，每格一台相机 ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.getElementById('app').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+// 太阳放到球体背后、偏右：正面大半是夜面，右缘留一道受光弧——看得清灯，又不至于全黑
+const sunDirection = new THREE.Vector3(0.62, 0.26, -0.74).normalize();
+const globe = new THREE.Group();
+scene.add(globe);
+
+const baseMat = (dayTex, nightTex, cityTex, cityStrength) => new THREE.ShaderMaterial({
+  uniforms: {
+    dayTexture:   { value: dayTex },
+    nightTexture: { value: nightTex },
+    cityTexture:  { value: cityTex },
+    uCity:        { value: cityStrength },
+    sunDirection: { value: sunDirection }
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    varying vec3 vNormalW;
+    varying vec3 vWorldPos;
+    void main() {
+      vUv = uv;
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      vWorldPos = wp.xyz;
+      vNormalW = normalize(mat3(modelMatrix) * normal);
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    uniform sampler2D dayTexture;
+    uniform sampler2D nightTexture;
+    uniform sampler2D cityTexture;
+    uniform float uCity;
+    uniform vec3 sunDirection;
+    varying vec2 vUv;
+    varying vec3 vNormalW;
+    varying vec3 vWorldPos;
+
+    vec3 linearToSRGB(vec3 c) {
+      return mix(1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, 12.92 * c, step(c, vec3(0.0031308)));
+    }
+
+    void main() {
+      vec3 day   = texture2D(dayTexture,   vUv).rgb * 0.84;
+      vec3 night = texture2D(nightTexture, vUv).rgb;
+
+      vec3 cityLights = texture2D(cityTexture, vUv).rgb * uCity;
+      vec3 nightColor = night * vec3(1.95, 1.65, 1.18) + vec3(0.005, 0.011, 0.026) + cityLights;
+
+      vec3 N = normalize(vNormalW);
+      float ndl = dot(N, normalize(sunDirection));
+      float t = smoothstep(-0.10, 0.20, ndl);
+      vec3 color = mix(nightColor, day, t);
+
+      float lam = clamp(ndl, 0.0, 1.0);
+      color *= mix(1.0, mix(0.44, 0.86, pow(lam, 0.78)), t);
+
+      gl_FragColor = vec4(linearToSRGB(color), 1.0);
+    }
+  `
+});
+
+// 1×1 纯黑贴图：给"不加灯"的方案占位
+const blackTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
+blackTex.needsUpdate = true;
+
+// ---------- 噪声 ----------
+const hash3 = (i, j, k) => {
+  let n = Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(k, 1442695041);
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  n ^= n >>> 16;
+  return (n >>> 0) / 4294967295;
+};
+const fadeIn = (t) => t * t * (3 - 2 * t);
+const mixf = (a, b, t) => a + (b - a) * t;
+function noise3(x, y, z) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+  const u = fadeIn(x - xi), v = fadeIn(y - yi), ww = fadeIn(z - zi);
+  const c000 = hash3(xi, yi, zi),         c100 = hash3(xi + 1, yi, zi);
+  const c010 = hash3(xi, yi + 1, zi),     c110 = hash3(xi + 1, yi + 1, zi);
+  const c001 = hash3(xi, yi, zi + 1),     c101 = hash3(xi + 1, yi, zi + 1);
+  const c011 = hash3(xi, yi + 1, zi + 1), c111 = hash3(xi + 1, yi + 1, zi + 1);
+  const x00 = mixf(c000, c100, u), x10 = mixf(c010, c110, u);
+  const x01 = mixf(c001, c101, u), x11 = mixf(c011, c111, u);
+  return mixf(mixf(x00, x10, v), mixf(x01, x11, v), ww);
+}
+function fbm3(x, y, z, oct) {
+  let sum = 0, amp = 0.5, norm = 0, f = 1;
+  for (let o = 0; o < oct; o++) { sum += noise3(x * f, y * f, z * f) * amp; norm += amp; amp *= 0.5; f *= 2; }
+  return sum / norm;
+}
+
+// ---------- 读像素 ----------
+function loadPixels(url, w, h) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const g = cv.getContext('2d', { willReadFrequently: true });
+        g.drawImage(img, 0, 0, w, h);
+        resolve(g.getImageData(0, 0, w, h).data);
+      } catch (e) { console.warn('[pixels] 跨域不可读', e); resolve(null); }
+    };
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+
+function blurWrap(arr, w, h, r) {
+  const tmp = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let s = 0;
+      for (let k = -r; k <= r; k++) s += arr[y * w + ((x + k + w) % w)];
+      tmp[y * w + x] = s / (r * 2 + 1);
+    }
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let s = 0, c = 0;
+      for (let k = -r; k <= r; k++) {
+        const yy = y + k;
+        if (yy < 0 || yy >= h) continue;
+        s += tmp[yy * w + x]; c++;
+      }
+      arr[y * w + x] = s / c;
+    }
+  }
+}
+
+function makeGlowSprite(size, rgb, alpha) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  const r = size / 2;
+  const grd = g.createRadialGradient(r, r, 0, r, r, r);
+  grd.addColorStop(0.00, `rgba(${rgb},${alpha})`);
+  grd.addColorStop(0.22, `rgba(${rgb},${alpha * 0.62})`);
+  grd.addColorStop(0.52, `rgba(${rgb},${alpha * 0.18})`);
+  grd.addColorStop(1.00, `rgba(${rgb},0)`);
+  g.fillStyle = grd;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
+
+// ---------- 四种方案 ----------
+const STYLES = [
+  { key: 'A', cityCount: 0,     speckCount: 0 },                                     // 实拍夜光：不加灯
+  { key: 'B', cityCount: 16000, sizeMin: 4, sizeMax: 16, devGate: 0.05, powD: 1.05,
+    coreRGB: '255,168,88',  coreAlpha: 0.38, haloScale: 2.0, haloAlpha: 0.07,
+    speckCount: 6000,  speckRGB: '255,190,130', speckAlpha: 0.12 },
+  { key: 'C', cityCount: 22000, sizeMin: 2, sizeMax: 8,  devGate: 0.06, powD: 1.40,
+    coreRGB: '214,232,255', coreAlpha: 0.55, haloScale: 2.6, haloAlpha: 0.09,
+    speckCount: 26000, speckRGB: '190,215,255', speckAlpha: 0.22 },
+  { key: 'D', cityCount: 900,   sizeMin: 6, sizeMax: 22, devGate: 0.70, powD: 2.40,
+    coreRGB: '255,206,140', coreAlpha: 0.60, haloScale: 2.2, haloAlpha: 0.12,
+    speckCount: 0 }
+];
+
+const SW = 512, SH = 256, TW = 2048, TH = 1024;
+
+function buildTexture(st, land, dev) {
+  const cv = document.createElement('canvas');
+  cv.width = TW; cv.height = TH;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, TW, TH);
+  ctx.globalCompositeOperation = 'lighter';
+
+  const core  = makeGlowSprite(64, st.coreRGB, st.coreAlpha || 0.8);
+  const halo  = makeGlowSprite(64, st.coreRGB, st.haloAlpha || 0.12);
+  const speck = st.speckCount ? makeGlowSprite(32, st.speckRGB, st.speckAlpha) : null;
+
+  const drawWrapped = (sprite, x, y, size, alpha) => {
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size);
+    if (x < size / 2) ctx.drawImage(sprite, x + TW - size / 2, y - size / 2, size, size);
+    if (x > TW - size / 2) ctx.drawImage(sprite, x - TW - size / 2, y - size / 2, size, size);
+  };
+
+  const pick = () => {
+    const i = (Math.random() * SW) | 0;
+    const j = (Math.random() * SH) | 0;
+    const theta = Math.PI * (j + 0.5) / SH;
+    if (theta < 0.21 || theta > 2.62) return null;
+    if (Math.random() > Math.sin(theta)) return null;
+    const idx = j * SW + i;
+    if (land[idx] < 0.3) return null;
+    return { i, j, D: dev[idx], theta };
+  };
+  const dir = (s) => {
+    const phi = (s.i + 0.5) / SW * Math.PI * 2, stn = Math.sin(s.theta);
+    return [stn * Math.cos(phi), Math.cos(s.theta), stn * Math.sin(phi)];
+  };
+  const px = (i) => (i + Math.random()) / SW * TW;
+  const py = (j) => (j + Math.random()) / SH * TH;
+
+  let n = 0, guard = 0;
+  while (n < st.cityCount && guard < 4000000) {
+    guard++;
+    const s = pick();
+    if (!s) continue;
+    if (s.D < st.devGate) continue;
+    const [dx, dy, dz] = dir(s);
+    const cluster = 0.35 + fbm3(dx * 4, dy * 4, dz * 4, 2) * 1.1;
+    if (Math.random() > Math.pow(s.D, st.powD) * cluster) continue;
+
+    const x = px(s.i), y = py(s.j);
+    const size = (st.sizeMin + Math.pow(s.D, 0.8) * (st.sizeMax - st.sizeMin)) * (0.6 + Math.random() * 0.8);
+    drawWrapped(core, x, y, size, 0.55 + Math.random() * 0.45);
+    if (st.haloScale && s.D > 0.4) drawWrapped(halo, x, y, size * st.haloScale, st.haloAlpha);
+    n++;
+  }
+
+  let m = 0; guard = 0;
+  while (m < st.speckCount && guard < 5000000) {
+    guard++;
+    const s = pick();
+    if (!s) continue;
+    if (s.D > 0.55) continue;
+    const [dx, dy, dz] = dir(s);
+    const sparse = fbm3(dx * 9 + 11.3, dy * 9 + 4.1, dz * 9 + 8.5, 2);
+    const w = (1.0 - Math.min(1, s.D * 1.6)) * (0.10 + sparse * 0.55);
+    if (Math.random() > w) continue;
+    const size = 2.2 + Math.random() * 4.2;
+    drawWrapped(speck, px(s.i), py(s.j), size, 0.09 + Math.random() * 0.24);
+    m++;
+  }
+
+  ctx.globalAlpha = 1;
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.generateMipmaps = false;          // 对比页关掉 mipmap：光点保持清晰，方便看清风格差别
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  return tex;
+}
+
+// ---------- 启动 ----------
+const texLoader = new THREE.TextureLoader();
+const dayTex = texLoader.load(DAY_URL);
+const nightTex = texLoader.load(NIGHT_URL);
+dayTex.colorSpace = THREE.SRGBColorSpace;
+nightTex.colorSpace = THREE.SRGBColorSpace;
+
+const cameras = [0, 1, 2, 3].map(() => {
+  const c = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  c.position.set(0, 0, 3.5);
+  c.lookAt(0, 0, 0);
+  return c;
+});
+
+async function start() {
+  const [nightPx, elevPx] = await Promise.all([
+    loadPixels(NIGHT_URL, SW, SH),
+    loadPixels(ELEV_URL, SW, SH)
+  ]);
+
+  let land, dev;
+  if (nightPx && elevPx) {
+    land = new Float32Array(SW * SH);
+    for (let i = 0; i < SW * SH; i++) {
+      let h = elevPx[i * 4] / 255;
+      h = Math.min(1, Math.max(0, (h - 0.08) / 0.28));
+      land[i] = h * h * (3 - 2 * h);
+    }
+    dev = new Float32Array(SW * SH);
+    for (let i = 0; i < SW * SH; i++) {
+      const p = i * 4;
+      dev[i] = (nightPx[p] * 0.34 + nightPx[p + 1] * 0.52 + nightPx[p + 2] * 0.14) / 255;
+    }
+    blurWrap(dev, SW, SH, 2);
+    blurWrap(dev, SW, SH, 2);
+    let dmax = 0.0001;
+    for (let i = 0; i < SW * SH; i++) if (dev[i] > dmax) dmax = dev[i];
+    for (let i = 0; i < SW * SH; i++) dev[i] = Math.pow(Math.min(1, dev[i] / dmax), 0.8);
+  } else {
+    // 兜底：读不到就按厚度均匀分布，仍能看出四种画的差别
+    land = new Float32Array(SW * SH).fill(1);
+    dev = new Float32Array(SW * SH);
+    for (let i = 0; i < SW * SH; i++) dev[i] = Math.random() * 0.5;
+  }
+
+  STYLES.forEach((st, i) => {
+    const cityTex = st.cityCount ? buildTexture(st, land, dev) : blackTex;
+    const mat = baseMat(dayTex, nightTex, cityTex, st.key === 'A' ? 0 : 0.75);
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), mat);
+    mesh.layers.set(i + 1);
+    globe.add(mesh);
+    cameras[i].layers.set(i + 1);
+  });
+
+  document.getElementById('loading').classList.add('hide');
+  animate();
+}
+
+// ---------- 拖动旋转 ----------
+let dragging = false, lastX = 0, lastY = 0, rotY = 0.15, rotX = 0.06;
+const el = renderer.domElement;
+el.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+addEventListener('pointerup', () => { dragging = false; });
+addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  rotY += (e.clientX - lastX) * 0.004;
+  rotX += (e.clientY - lastY) * 0.004;
+  rotX = Math.max(-0.6, Math.min(0.6, rotX));
+  lastX = e.clientX; lastY = e.clientY;
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  globe.rotation.y = rotY;
+  globe.rotation.x = rotX;
+
+  const W = innerWidth, H = innerHeight, w = W / 2, h = H / 2;
+  renderer.setScissorTest(true);
+  for (let i = 0; i < 4; i++) {
+    const cx = i % 2, cy = (i / 2) | 0;
+    renderer.setViewport(cx * w, H - (cy + 1) * h, w, h);
+    renderer.setScissor(cx * w, H - (cy + 1) * h, w, h);
+    cameras[i].aspect = w / h;
+    cameras[i].updateProjectionMatrix();
+    renderer.render(scene, cameras[i]);
+  }
+}
+
+addEventListener('resize', () => {
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+start();
+</script>
+</body>
+</html>

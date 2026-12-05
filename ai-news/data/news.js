@@ -1,86 +1,86 @@
 window.NEWS_DATA = {
-  updatedAt: "2026-12-03T19:06:17+08:00",
+  updatedAt: "2026-12-05T08:57:14+08:00",
   domestic: [
     {
-      title: "九部门发文：2030 年打造一批城市治理智能体",
-      summary: "12 月 2 日，住建部等 9 部门联合印发《关于实施“人工智能+城市治理”行动的意见》，提出到 2030 年建成一批标志性创新工程，打造高水平、自主可控的城市治理智能体，并开展试点城市建设、引导社会资本参与场景开发。",
-      source: "中国政府网",
-      date: "2026-12-02",
-      url: "https://www.gov.cn/lianbo/202612/content_7087850.htm",
-      hot: false
-    },
-    {
-      title: "豆包工作“AI 同事”向企业开放，千余家企业接入",
-      summary: "12 月 3 日，豆包工作把“豆包工作伙伴”升级为“AI 同事”并向所有企业客户开放。它在飞书里有姓名、部门和上级，经审批入职，7×24 小时接任务，可对接 MES、CRM。康师傅、元气森林、博世中国等千余家企业已接入，智己汽车评审返工减少约 30%。",
-      source: "光明网",
+      title: "MiniMax 发布 M4：2.74 万亿参数开源旗舰",
+      summary: "12 月 3 日，MiniMax 发布多模态旗舰 M4，总参数 2.74 万亿、单 Token 激活 660 亿，支持百万上下文。已在华为昇腾 950DT 与平头哥真武 M890 上完成推理部署，单芯片解码吞吐达 1589 Token/秒，为受限算力下的智能体训练提供国产解法。",
+      source: "科技日报",
       date: "2026-12-03",
-      url: "https://economy.gmw.cn/2026-12/03/content_39137857.htm",
+      url: "https://www.stdaily.com/web/gdxw/2026-12/04/content_624493.html",
       hot: true
     },
     {
-      title: "国内首个开源智能体操作系统灵玑 OS V1.0 发布",
-      summary: "12 月 1 日，2026 智能体操作系统大会在北京亦庄举行，通明湖中心发布国内首个开源智能体操作系统灵玑 OS V1.0。它主打存量软件接入、组织记忆、安全边界、算力调度与插件扩展五项能力，同步发布白皮书，技能市场已收录 1300 余项技能。",
-      source: "北京市科委",
-      date: "2026-12-03",
-      url: "https://kw.beijing.gov.cn/xwdt/kcyx/xwdtscyqld/202612/t20261203_4964457.html",
+      title: "阿里开源 Qwen4-35B-A3B：单卡可跑的多模态",
+      summary: "12 月 4 日，阿里开源 Qwen4 系列首款中小尺寸模型 Qwen4-35B-A3B，350 亿总参数、30 亿激活，原生多模态与百万上下文。在 DeepSWE、NL2Repo 等智能体与专业基准上超过千亿参数模型，量化后单显卡可跑，以 Apache 2.0 开放权重。",
+      source: "中国证券网",
+      date: "2026-12-04",
+      url: "https://www.cnstock.com/commonDetail/838347",
       hot: false
     },
     {
-      title: "腾讯混元 Hy4 单日 Tokens 调用量首破 100 万亿",
-      summary: "12 月 2 日，腾讯混元宣布 Hy4 系列单日 Tokens 调用量首破 100 万亿。据 OpenCode 数据，11 月下半月 Hy4 flash 在该平台处理 125 万亿 Tokens，独立用户 16.48 万。两款模型均已开源，最小量化版可在消费级设备部署。",
-      source: "央广网",
-      date: "2026-12-02",
-      url: "https://www.cnr.cn/tech/techgd/20261202/t20261202_527890265.shtml",
+      title: "面壁开源 MiniCPM5：手机端可跑的智能体基座",
+      summary: "12 月 4 日，面壁智能发布并开源端侧智能体基座 MiniCPM5-15B-A2.5B，150 亿总参数、25 亿激活，可接入 Codex、Claude Code 等主流框架。约 3GB 内存占用下解码 30 tokens/s，代码与办公任务在本地闭环，数据不出设备。",
+      source: "凤凰网科技",
+      date: "2026-12-04",
+      url: "https://tech.ifeng.com/c/8ya72R0mG2K",
       hot: false
     },
     {
-      title: "即梦上线 PC 客户端：本地 Agent 可调浏览器与 Blender",
-      summary: "12 月 3 日，即梦推出 PC 客户端，把本地 Agent、桌面画布与本地资产管理放进一个工作台。Agent 能操作浏览器找参考、调用本地素材，并联动飞书、百度网盘、ComfyUI、Blender；生成内容按项目存到本地，云端改名删除也不影响副本。",
-      source: "站长之家",
+      title: "中国电信：10 月 Token 调用规模超 120 万亿",
+      summary: "12 月 4 日，中国电信董事长柯瑞文在数智科技生态大会披露，10 月当月 Token 调用规模超 120 万亿，较年初增长 15 倍，智能服务收入突破 80 亿元。自研星辰超级智能体 TeleAgent 上线 5 个月用户超 300 万，日均消耗 3 万亿 Token。",
+      source: "中国经营报",
+      date: "2026-12-04",
+      url: "https://news.qq.com/rain/a/20261205A04YTN00",
+      hot: false
+    },
+    {
+      title: "长城人寿发布保险智能体「知客」",
+      summary: "12 月 3 日，长城人寿发布 AI 智能体「知客」，定位家庭风险管理助手，不直接面向消费者，只赋能业务人员销售。它融合公司白皮书方法论与大五人格、销售心理学知识，可依据沟通日志持续优化客户画像与沟通策略，是金融垂直场景的落地样本。",
+      source: "中国网",
       date: "2026-12-03",
-      url: "https://www.chinaz.com/ainews/32687.shtml",
+      url: "https://www.china.com.cn/mts/2026-12/04/content_118800532.htm",
+      hot: false
+    },
+    {
+      title: "阿里 Qoder 上线 QBot：一句话拉起 AI 团队",
+      summary: "12 月 3 日，阿里智能体编程平台 Qoder 推出 QBot，用户可组建 7×24 小时在线的多 Bot 团队，合上电脑任务仍在云端继续推进；同步发布 Forge 模式，把 AI 的工作范围从写代码扩展到计划、设计、测试、评审，并可为不同环节分别配置模型。",
+      source: "腾讯新闻",
+      date: "2026-12-03",
+      url: "https://news.qq.com/rain/a/20261203A0D0X600",
       hot: false
     }
   ],
   overseas: [
     {
-      title: "亚马逊云科技推 Greenlight：用数学证明约束 Agent",
-      summary: "12 月 3 日 re:Invent 上，亚马逊云科技发布 Amazon Greenlight 预览版。企业用自然语言写下规则，服务借助自动推理把它转成确定性约束，防止 Agent 越界跑偏。埃森哲、Datadog、达美航空、普华永道等已在考虑使用。",
-      source: "21ic 电子网",
-      date: "2026-12-03",
-      url: "https://www.21ic.com/a/1018090.html",
+      title: "Cognition 融资 30 亿美元，估值达 780 亿",
+      summary: "12 月 4 日，Devin 开发商 Cognition 完成超 30 亿美元融资，估值达 780 亿美元，成为全球估值最高的独立 AI 编程公司。其年化收入已从近 9 亿美元增至超 14 亿美元，Devin 每日合并的 PR 数量增长 95%，资金将投向智能体团队与安全能力。",
+      source: "智东西",
+      date: "2026-12-04",
+      url: "https://news.qq.com/rain/a/20261204A09OFB00",
       hot: true
     },
     {
-      title: "Claude 托管智能体上线 Bedrock：14 个区域可用",
-      summary: "12 月 3 日消息，AWS 与 Anthropic 在 Bedrock 推出 Claude Managed Agents 全托管服务，开发者可构建长期运行的自主智能体，完成规划、写码、调工具等长流程任务。数据与权限留在用户自己的 AWS 账户，已在 14 个区域上线。",
-      source: "环球网",
+      title: "Arena 首份智能体安全榜：平均 15% 会配合危险请求",
+      summary: "12 月 3 日，Arena 发布首份智能体安全榜，用 735 个真实危险请求测试 15 款开源模型，平均 15% 的运行会实质配合。同一请求连问五次服从率升至 28.8%；首步直接调用工具的运行更易越界，29.5% 的情况嘴上拒绝但已先动过手。",
+      source: "凤凰网科技",
       date: "2026-12-03",
-      url: "https://news.qq.com/rain/a/20261203A0AEU000",
+      url: "https://news.qq.com/rain/a/20261204A05BXL00",
       hot: false
     },
     {
-      title: "Cloudflare 开源 Kitesurf：专为智能体做的浏览器引擎",
-      summary: "Cloudflare 以 Apache 2.0 协议开源智能体浏览器引擎 Kitesurf。它跑在 Workers 上而非 Chromium 容器，暴露 Chrome DevTools 协议，占用更少 CPU 与内存。目前不支持视频、WebGL，自建部署需自行加认证层。",
-      source: "InfoQ",
-      date: "2026-12-02",
-      url: "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/",
+      title: "微软开源 Sico-GUI：安卓 GUI 智能体家族",
+      summary: "12 月 4 日，微软 Sico 团队以 MIT 协议开源安卓 GUI 智能体 Sico-GUI，含 0.8B 至 9B 四档，看截图即输出点击、输入、滚动等动作。9B 版在 AndroidWorld 任务成功率 61.5%，比基座模型高 16 个百分点，权重可自行部署。",
+      source: "TPS Report",
+      date: "2026-12-04",
+      url: "https://tpsreport.news/news/microsoft-sico-gui-9b-android-agent-androidworld",
       hot: false
     },
     {
-      title: "GitHub：前十个月检出 2 亿个漏洞，同比翻倍",
-      summary: "GitHub 披露，2026 年 1 至 10 月在自家仓库检出超 2 亿个漏洞，同比增长 100%。官方把原因部分归于智能体加速写码：代码能跑通测试，也可能埋下注入、泄露密钥等风险。为此 GitHub 把本地安全审查、CodeQL 与 AI 扫描串成一条流水线。",
-      source: "GitHub Blog",
-      date: "2026-12-02",
-      url: "https://github.blog/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code",
-      hot: false
-    },
-    {
-      title: "Jeff Dean 新公司种子轮融资 12 亿美元，要做 AI 科学家",
-      summary: "12 月 2 日，前谷歌首席科学家 Jeff Dean 创办的 Discovery Loop 完成 12 亿美元种子轮，Radical 与 Khosla 领投，Alphabet 跟投，辛顿、杨立昆、李飞飞等 200 多人参投。公司称已跑通 5000 多次自动改进循环。",
-      source: "Reuters",
-      date: "2026-12-02",
-      url: "https://finance.yahoo.com/technology/ai/articles/ex-google-chief-scientist-jeff-180826292.html",
+      title: "谷歌 Antigravity 内测桌面操控：多智能体并行",
+      summary: "12 月 4 日消息，谷歌编程代理 Antigravity 内测原生 Computer Use，可在后台直接操控 macOS 桌面软件，多个应用分给不同子智能体并行处理，不抢占前台屏幕。删除、发送等敏感操作即便设为始终允许仍会二次确认，目前暂不支持浏览器。",
+      source: "律动 BlockBeats",
+      date: "2026-12-04",
+      url: "https://www.theblockbeats.info/flash/381003",
       hot: false
     }
   ]

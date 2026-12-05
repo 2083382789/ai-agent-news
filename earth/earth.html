@@ -15,10 +15,6 @@
   .vignette { position: absolute; inset: 0; pointer-events: none; z-index: 3;
     background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.55) 100%); }
 
-  .hud { position: absolute; left: 24px; top: 22px; color: #f3ebde; pointer-events: none; user-select: none; z-index: 5; }
-  .hud h1 { font-size: 16px; font-weight: 500; letter-spacing: 1px; }
-  .hud p { margin-top: 6px; font-size: 12px; color: #a9a28f; }
-
   .panel {
     position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%);
     display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center;
@@ -48,11 +44,6 @@
 <body>
 <div id="app">
   <div class="vignette"></div>
-
-  <div class="hud">
-    <h1>地球 · 时之笛 重制版</h1>
-    <p>怀旧写实奇幻 · 山地隆起 · 海面下陷</p>
-  </div>
 
   <div class="panel">
     <button id="pauseBtn" type="button">暂停</button>
@@ -220,9 +211,10 @@ const earthMat = new THREE.ShaderMaterial({
       float dl = dot(day, vec3(0.299, 0.587, 0.114));
       day = mix(vec3(dl), day, 1.06);
       day *= vec3(1.03, 1.00, 0.965);
+      day *= 0.84;   // 整体压一档曝光：太阳正对处不再发白
 
-      // 夜景：暖黄城市灯 + 深蓝环境
-      vec3 nightColor = night * vec3(1.55, 1.32, 0.98) + vec3(0.015, 0.025, 0.05);
+      // 夜景：只用真实卫星夜光图，克制、像实拍
+      vec3 nightColor = night * vec3(1.95, 1.65, 1.18) + vec3(0.005, 0.011, 0.026);
 
       // ---- 地形：同一个模糊高度场，起伏柔和不扎眼 ----
       vec2 d = elevTexel * 4.0;
@@ -254,23 +246,43 @@ const earthMat = new THREE.ShaderMaterial({
 
       vec3 sunDir = normalize(sunDirection);
       float ndl = dot(N, sunDir);
-      float t = smoothstep(-0.24, 0.40, ndl);   // 更宽更柔的晨昏过渡
+      float t = smoothstep(-0.10, 0.20, ndl);   // 晨昏线收窄：昼夜对比更明确
       vec3 color = mix(nightColor, day, t);
+
+      // ---- 光影 1：亮面也有球面渐变，不然白天是一整块平光 ----
+      float lam = clamp(ndl, 0.0, 1.0);
+      color *= mix(1.0, mix(0.44, 0.86, pow(lam, 0.78)), t);
+
+      // ---- 光影 2：山体投影（朝太阳走几步，看有没有更高的地形挡光） ----
+      float shadow = 1.0;
+      vec2 sunUV = vec2(dot(sunDir, T), dot(sunDir, B));
+      float horizon = length(sunUV);
+      if (horizon > 0.02 && landMask > 0.05) {
+        sunUV /= horizon;
+        vec2 stp = sunUV * elevTexel * 7.0;
+        float hMax = 0.0;
+        for (int i = 1; i <= 4; i++) {
+          hMax = max(hMax, heightAt(vUv + stp * float(i)));
+        }
+        float occ = smoothstep(0.004, 0.055, hMax - h);
+        shadow = 1.0 - occ * 0.62 * landMask;
+      }
+      color *= mix(1.0, shadow, t);
 
       // 谷底只做很轻的压暗
       color *= mix(0.93, 1.0, smoothstep(0.12, 0.58, h));
 
       vec3 V = normalize(cameraPosition - vWorldPos);
 
-      // 海面：偏冷的深海蓝 + 柔和高光
+      // 海面：偏冷的深海蓝 + 阳光反光（收窄、减弱，别在中圈糊成一片白）
       color = mix(color, color * vec3(0.90, 0.96, 1.10), seaMask * 0.45);
       vec3 Hv = normalize(sunDir + V);
-      color += vec3(0.30, 0.42, 0.60) * pow(max(dot(N, Hv), 0.0), 36.0) * seaMask * t;
+      color += vec3(0.50, 0.62, 0.84) * pow(max(dot(N, Hv), 0.0), 36.0) * seaMask * t * 0.62;
 
       // 大气边缘散射：蓝白大气 + 向光侧暖色逆光（用几何法线，保住球体轮廓）
       float fres = pow(1.0 - max(dot(normalize(vNormalW), V), 0.0), 3.2);
-      color += fres * vec3(0.22, 0.30, 0.42);
-      color += fres * vec3(0.30, 0.22, 0.12) * t * 0.6;
+      color += fres * vec3(0.15, 0.21, 0.33);          // 压低，免得把夜面洗白
+      color += fres * vec3(0.34, 0.24, 0.12) * t * 0.7;
 
       gl_FragColor = vec4(linearToSRGB(color), 1.0);
     }
@@ -312,154 +324,180 @@ const EARTH_SCALE = 0.66;
 earth.scale.setScalar(EARTH_SCALE);
 glow.scale.setScalar(EARTH_SCALE);
 
-// ---------- 云层贴图：程序化生成（无需下载、经度无缝、无极点挤压） ----------
-const CLOUD_W = 512, CLOUD_H = 256;
+// ---------- 云的密度场：3D 值噪声，按球面方向取样（经度天然无缝） ----------
+const hash3 = (i, j, k) => {
+  let n = Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(k, 1442695041);
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  n ^= n >>> 16;
+  return (n >>> 0) / 4294967295;
+};
+const fadeIn = (t) => t * t * (3 - 2 * t);
+const mixf = (a, b, t) => a + (b - a) * t;
 
-function makeCloudTexture(w, h) {
-  const data = new Uint8Array(w * h * 4);
-
-  // 3D 值噪声：按球面方向取样，所以经度接缝天然连续
-  const hash = (i, j, k) => {
-    let n = Math.imul(i, 374761393) + Math.imul(j, 668265263) + Math.imul(k, 1442695041);
-    n = Math.imul(n ^ (n >>> 13), 1274126177);
-    n ^= n >>> 16;
-    return (n >>> 0) / 4294967295;
-  };
-  const fade = (t) => t * t * (3 - 2 * t);
-  const mix = (a, b, t) => a + (b - a) * t;
-
-  function noise3(x, y, z) {
-    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
-    const u = fade(x - xi), v = fade(y - yi), ww = fade(z - zi);
-    const c000 = hash(xi, yi, zi),         c100 = hash(xi + 1, yi, zi);
-    const c010 = hash(xi, yi + 1, zi),     c110 = hash(xi + 1, yi + 1, zi);
-    const c001 = hash(xi, yi, zi + 1),     c101 = hash(xi + 1, yi, zi + 1);
-    const c011 = hash(xi, yi + 1, zi + 1), c111 = hash(xi + 1, yi + 1, zi + 1);
-    const x00 = mix(c000, c100, u), x10 = mix(c010, c110, u);
-    const x01 = mix(c001, c101, u), x11 = mix(c011, c111, u);
-    return mix(mix(x00, x10, v), mix(x01, x11, v), ww);
-  }
-
-  function fbm(x, y, z, oct) {
-    let sum = 0, amp = 0.5, norm = 0, f = 1;
-    for (let o = 0; o < oct; o++) {
-      sum += noise3(x * f, y * f, z * f) * amp;
-      norm += amp; amp *= 0.5; f *= 2;
-    }
-    return sum / norm;
-  }
-
-  let p = 0;
-  for (let j = 0; j < h; j++) {
-    const theta = (j + 0.5) / h * Math.PI;
-    const st = Math.sin(theta), ct = Math.cos(theta);
-    for (let i = 0; i < w; i++) {
-      const phi = (i + 0.5) / w * Math.PI * 2;
-      const dx = st * Math.cos(phi), dy = ct, dz = st * Math.sin(phi);
-
-      // 域扭曲：把噪点拧成云丝，而不是一团麻子
-      const warpX = fbm(dx * 2.0 + 5.1, dy * 2.0 + 1.3, dz * 2.0 + 7.7, 2) - 0.5;
-      const warpY = fbm(dx * 2.0 - 3.4, dy * 2.0 + 9.2, dz * 2.0 - 2.8, 2) - 0.5;
-      const d = fbm(dx * 3.4 + warpX * 1.3, dy * 3.4 + warpY * 1.3, dz * 3.4 + warpX * 0.8, 4);
-
-      // 压成云团：边缘缓慢归零，所以没有硬边
-      let a = (d - 0.47) / 0.27;
-      a = Math.max(0, Math.min(1, a));
-      a = a * a * (3 - 2 * a);
-
-      const v = a * 255;
-      data[p++] = v; data[p++] = v; data[p++] = v; data[p++] = 255;
-    }
-  }
-
-  const tex = new THREE.DataTexture(data, w, h, THREE.RGBAFormat);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.minFilter = THREE.LinearFilter;
-  tex.magFilter = THREE.LinearFilter;
-  tex.generateMipmaps = false;
-  tex.needsUpdate = true;
-  return tex;
+function noise3(x, y, z) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+  const u = fadeIn(x - xi), v = fadeIn(y - yi), ww = fadeIn(z - zi);
+  const c000 = hash3(xi, yi, zi),         c100 = hash3(xi + 1, yi, zi);
+  const c010 = hash3(xi, yi + 1, zi),     c110 = hash3(xi + 1, yi + 1, zi);
+  const c001 = hash3(xi, yi, zi + 1),     c101 = hash3(xi + 1, yi, zi + 1);
+  const c011 = hash3(xi, yi + 1, zi + 1), c111 = hash3(xi + 1, yi + 1, zi + 1);
+  const x00 = mixf(c000, c100, u), x10 = mixf(c010, c110, u);
+  const x01 = mixf(c001, c101, u), x11 = mixf(c011, c111, u);
+  return mixf(mixf(x00, x10, v), mixf(x01, x11, v), ww);
 }
 
-const cloudTex = makeCloudTexture(CLOUD_W, CLOUD_H);
+function fbm3(x, y, z, oct) {
+  let sum = 0, amp = 0.5, norm = 0, f = 1;
+  for (let o = 0; o < oct; o++) {
+    sum += noise3(x * f, y * f, z * f) * amp;
+    norm += amp; amp *= 0.5; f *= 2;
+  }
+  return sum / norm;
+}
 
-// ---------- 云层：一层很薄的壳，独立缓慢自转 ----------
+// 返回 0~1：0 = 晴空，1 = 厚云
+function cloudDensity(dx, dy, dz) {
+  const warpX = fbm3(dx * 2.0 + 5.1, dy * 2.0 + 1.3, dz * 2.0 + 7.7, 2) - 0.5;
+  const warpY = fbm3(dx * 2.0 - 3.4, dy * 2.0 + 9.2, dz * 2.0 - 2.8, 2) - 0.5;
+  const d = fbm3(dx * 3.4 + warpX * 1.3, dy * 3.4 + warpY * 1.3, dz * 3.4 + warpX * 0.8, 4);
+  let a = (d - 0.42) / 0.28;   // 阈值压低 → 云覆盖范围更大
+  a = Math.max(0, Math.min(1, a));
+  return a * a * (3 - 2 * a);
+}
+
+// ---------- 云：粒子雾（不是贴图层，是几千个朝向镜头的柔光点） ----------
+const CLOUD_COUNT = 8000;
+
+function makeCloudParticles(count) {
+  const positions = new Float32Array(count * 3);
+  const sizes = new Float32Array(count);
+  const phases = new Float32Array(count);
+
+  let n = 0, guard = 0;
+  while (n < count && guard < count * 40) {
+    guard++;
+    // 球面均匀取方向
+    const z = Math.random() * 2 - 1;
+    const rr = Math.sqrt(Math.max(0, 1 - z * z));
+    const phi = Math.random() * Math.PI * 2;
+    const dx = rr * Math.cos(phi), dy = z, dz = rr * Math.sin(phi);
+
+    const dens = cloudDensity(dx, dy, dz);
+    if (dens <= 0.01) continue;                        // 晴空区不放粒子
+    if (Math.random() > 0.35 + dens * 1.20) continue;  // 云厚的地方粒子多
+
+    // 云层有厚度：半径在 1.025 ~ 1.10 之间分层
+    const rad = 1.025 + Math.pow(Math.random(), 0.65) * 0.075;
+
+    positions[n * 3]     = dx * rad;
+    positions[n * 3 + 1] = dy * rad;
+    positions[n * 3 + 2] = dz * rad;
+
+    // 少量大柔光 + 大量小颗粒 = 雾的体积感
+    const big = Math.pow(Math.random(), 3.0);
+    sizes[n] = (0.030 + big * 0.090) * (0.55 + dens * 0.75);
+    phases[n] = Math.random() * Math.PI * 2;
+    n++;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions.subarray(0, n * 3), 3));
+  geo.setAttribute('aSize', new THREE.BufferAttribute(sizes.subarray(0, n), 1));
+  geo.setAttribute('aPhase', new THREE.BufferAttribute(phases.subarray(0, n), 1));
+  geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1.4);
+  return geo;
+}
+
 const cloudMat = new THREE.ShaderMaterial({
   uniforms: {
-    cloudTexture: { value: cloudTex },
     sunDirection: { value: sunDirection },
-    uCloud:       { value: 0.85 }
+    uCloud:       { value: 0.85 },
+    uTime:        { value: 0 },
+    uSizeScale:   { value: 1 },
+    uDayColor:    { value: new THREE.Color(1.0, 0.975, 0.94) },
+    uNightColor:  { value: new THREE.Color(0.07, 0.10, 0.17) }
   },
   vertexShader: `
-    varying vec2 vUv;
-    varying vec3 vNormalW;
-    varying vec3 vWorldPos;
+    attribute float aSize;
+    attribute float aPhase;
+    uniform vec3 sunDirection;
+    uniform float uTime;
+    uniform float uSizeScale;
+    varying float vLit;
+    varying float vEdge;
+
     void main() {
-      vUv = uv;
-      vec4 wp = modelMatrix * vec4(position, 1.0);
-      vWorldPos = wp.xyz;
-      vNormalW = normalize(mat3(modelMatrix) * normal);
-      gl_Position = projectionMatrix * viewMatrix * wp;
+      vec3 n = normalize(position);
+
+      // 沿"东向"极轻微地漂：云像在缓慢流动
+      vec3 tDir = normalize(cross(vec3(0.0, 1.0, 0.0), n) + vec3(1e-4));
+      vec3 p = position + tDir * sin(uTime * 0.22 + aPhase) * 0.008;
+
+      vec4 wp = modelMatrix * vec4(p, 1.0);
+      vec4 mv = viewMatrix * wp;
+      gl_Position = projectionMatrix * mv;
+
+      // 世界单位换成像素：越远越小，自然有纵深
+      gl_PointSize = aSize * uSizeScale / max(-mv.z, 0.001);
+
+      vec3 nW = normalize(mat3(modelMatrix) * n);
+      vec3 V = normalize(cameraPosition - wp.xyz);
+
+      float ndl = dot(nW, normalize(sunDirection));
+      vLit = smoothstep(-0.12, 0.22, ndl);   // 跟地面用同一条晨昏线
+
+      // 越靠近球的轮廓越淡，避免边缘出现一圈"点"
+      vEdge = smoothstep(0.02, 0.42, dot(nW, V));
     }
   `,
   fragmentShader: `
-    uniform sampler2D cloudTexture;
-    uniform vec3 sunDirection;
     uniform float uCloud;
-    varying vec2 vUv;
-    varying vec3 vNormalW;
-    varying vec3 vWorldPos;
+    uniform vec3 uDayColor;
+    uniform vec3 uNightColor;
+    varying float vLit;
+    varying float vEdge;
 
     vec3 linearToSRGB(vec3 c) {
       return mix(1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, 12.92 * c, step(c, vec3(0.0031308)));
     }
 
     void main() {
-      // 五点模糊：把云边抹开，这是"朦胧"的关键
-      vec2 d = vec2(1.0 / 512.0, 1.0 / 256.0) * 3.0;
-      float a = texture2D(cloudTexture, vUv).r * 2.0
-              + texture2D(cloudTexture, vUv + vec2(d.x, 0.0)).r
-              + texture2D(cloudTexture, vUv - vec2(d.x, 0.0)).r
-              + texture2D(cloudTexture, vUv + vec2(0.0, d.y)).r
-              + texture2D(cloudTexture, vUv - vec2(0.0, d.y)).r;
-      a /= 6.0;
+      // 圆形柔光斑：中心不是实心，边缘完全化开
+      vec2 q = gl_PointCoord - 0.5;
+      float r = length(q) * 2.0;
+      if (r > 1.0) discard;
 
-      float alpha = smoothstep(0.03, 0.52, a) * uCloud;
-      if (alpha < 0.003) discard;
+      float soft = smoothstep(1.0, 0.0, r);
+      soft *= soft;
 
-      vec3 N = normalize(vNormalW);
-      vec3 V = normalize(cameraPosition - vWorldPos);
-      vec3 sunDir = normalize(sunDirection);
+      float alpha = soft * vEdge * uCloud * (0.028 + vLit * 0.080);
+      if (alpha < 0.002) discard;
 
-      float ndl = dot(N, sunDir);
-      float lit = smoothstep(-0.30, 0.45, ndl);   // 包裹式光照，晨昏线不硬切
-
-      vec3 col = mix(vec3(0.27, 0.34, 0.49), vec3(1.0, 0.975, 0.94), lit);
-
-      // 边缘散射：云壳轮廓亮一圈，像被大气托住
-      float fres = pow(1.0 - max(dot(N, V), 0.0), 2.2);
-      col += vec3(0.40, 0.52, 0.72) * fres * (0.35 + lit * 0.65);
-
-      // 晨昏线附近的暖色辉光（黄昏的云最好看）
-      float w = (ndl - 0.03) / 0.20;
-      col += vec3(0.60, 0.36, 0.16) * exp(-w * w) * 0.55;
-
-      // 夜里云很淡，不挡住城市灯光；边缘更透，接缝更柔
-      alpha *= mix(0.16, 1.0, lit);
-      alpha *= mix(1.0, 0.72, fres);
-
-      gl_FragColor = vec4(linearToSRGB(col), alpha * 0.92);
+      vec3 col = mix(uNightColor, uDayColor, vLit);
+      gl_FragColor = vec4(linearToSRGB(col), alpha);
     }
   `,
   transparent: true,
-  depthWrite: false
+  depthWrite: false,
+  blending: THREE.NormalBlending
 });
 
-// 半径 1.08：比默认地形最高点（约 1.052）还高一截，山不会把云戳穿
-const cloud = new THREE.Mesh(new THREE.SphereGeometry(1.08, 128, 96), cloudMat);
-cloud.scale.setScalar(EARTH_SCALE);
-cloud.renderOrder = 2;
-scene.add(cloud);
+const cloudGroup = new THREE.Group();
+const cloudPoints = new THREE.Points(makeCloudParticles(CLOUD_COUNT), cloudMat);
+cloudPoints.frustumCulled = false;
+cloudGroup.add(cloudPoints);
+cloudGroup.scale.setScalar(EARTH_SCALE);
+cloudGroup.renderOrder = 2;
+scene.add(cloudGroup);
+
+// 世界单位 → 像素的换算系数，窗口变化时要跟着更新
+function updateCloudSizeScale() {
+  const fovRad = camera.fov * Math.PI / 180;
+  const pxPerUnit = (innerHeight * 0.5) / Math.tan(fovRad / 2);
+  // 乘 EARTH_SCALE：粒子尺寸是世界单位，整组缩放后实际大小要一起缩
+  cloudMat.uniforms.uSizeScale.value = pxPerUnit * renderer.getPixelRatio() * EARTH_SCALE;
+}
+updateCloudSizeScale();
 
 // ---------- 星空 ----------
 function createStars() {
@@ -482,6 +520,123 @@ function createStars() {
   return new THREE.Points(geo, mat);
 }
 scene.add(createStars());
+
+// ---------- 流星：一条会自己走、自己淡出的光带 ----------
+const METEOR_POOL = 4;
+
+const meteorMat = new THREE.ShaderMaterial({
+  uniforms: { uOpacity: { value: 0 } },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform float uOpacity;
+    varying vec2 vUv;
+
+    vec3 linearToSRGB(vec3 c) {
+      return mix(1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, 12.92 * c, step(c, vec3(0.0031308)));
+    }
+
+    void main() {
+      float across = 1.0 - abs(vUv.y - 0.5) * 2.0;   // 横截面收成一条细线
+      across = clamp(across, 0.0, 1.0);
+      across *= across;
+
+      float along = pow(vUv.x, 2.4);                 // 尾巴往后渐隐
+      float head = exp(-(1.0 - vUv.x) * 24.0);       // 头部一点高亮
+
+      float a = (along * 0.85 + head) * across * uOpacity;
+      if (a < 0.004) discard;
+
+      vec3 col = vec3(0.80, 0.90, 1.0) * (0.55 + head * 1.6);
+      gl_FragColor = vec4(linearToSRGB(col), a);
+    }
+  `,
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending
+});
+
+const meteorGeo = new THREE.PlaneGeometry(1, 1);
+const meteors = [];
+for (let i = 0; i < METEOR_POOL; i++) {
+  const mesh = new THREE.Mesh(meteorGeo, meteorMat.clone());   // 各用各的透明度
+  mesh.visible = false;
+  mesh.frustumCulled = false;
+  mesh.renderOrder = 3;
+  scene.add(mesh);
+  meteors.push({
+    mesh, active: false, t: 0, dur: 1,
+    start: new THREE.Vector3(), dir: new THREE.Vector3(), len: 3
+  });
+}
+
+let meteorTimer = 1.6;   // 第一颗很快就来
+
+function spawnMeteor() {
+  const m = meteors.find((x) => !x.active);
+  if (!m) return;
+
+  m.active = true;
+  m.t = 0;
+  m.dur = 0.75 + Math.random() * 0.75;
+  m.len = 2.4 + Math.random() * 3.2;
+
+  // 起点：远处随机方位
+  const z = Math.random() * 2 - 1;
+  const rr = Math.sqrt(Math.max(0, 1 - z * z));
+  const phi = Math.random() * Math.PI * 2;
+  const dist = 20 + Math.random() * 10;
+  m.start.set(rr * Math.cos(phi) * dist, z * dist, rr * Math.sin(phi) * dist);
+
+  // 方向：沿球面的随机切向，所以看起来是"划过"而不是"冲过来"
+  const n = m.start.clone().normalize();
+  const t1 = new THREE.Vector3().crossVectors(n, new THREE.Vector3(0, 1, 0));
+  if (t1.lengthSq() < 1e-6) t1.set(1, 0, 0);
+  t1.normalize();
+  const t2 = new THREE.Vector3().crossVectors(n, t1).normalize();
+  const ang = Math.random() * Math.PI * 2;
+  m.dir.copy(t1).multiplyScalar(Math.cos(ang)).addScaledVector(t2, Math.sin(ang)).normalize();
+
+  m.mesh.visible = true;
+}
+
+const _dirCam = new THREE.Vector3();
+
+function updateMeteors(dt) {
+  meteorTimer -= dt;
+  if (meteorTimer <= 0) {
+    spawnMeteor();
+    meteorTimer = 2.2 + Math.random() * 6.5;   // 隔一阵来一颗
+  }
+
+  camera.updateMatrixWorld();
+  camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+
+  for (const m of meteors) {
+    if (!m.active) continue;
+
+    m.t += dt;
+    const k = m.t / m.dur;
+    if (k >= 1) { m.active = false; m.mesh.visible = false; continue; }
+
+    m.mesh.position.copy(m.start).addScaledVector(m.dir, k * m.len * 1.7);
+
+    // 永远正对镜头，再在屏幕平面里转到运动方向
+    m.mesh.quaternion.copy(camera.quaternion);
+    _dirCam.copy(m.dir).transformDirection(camera.matrixWorldInverse);
+    m.mesh.rotateZ(Math.atan2(_dirCam.y, _dirCam.x));
+
+    m.mesh.scale.set(m.len, m.len * 0.05, 1);
+
+    // 头尾各留一点淡入淡出，不会突然出现/消失
+    m.mesh.material.uniforms.uOpacity.value = Math.min(1, k * 8) * Math.min(1, (1 - k) * 3.0);
+  }
+}
 
 // ---------- 交互控制 ----------
 const pauseBtn = document.getElementById('pauseBtn');
@@ -541,9 +696,11 @@ function animate() {
   const dt = clock.getDelta();
   if (!paused) {
     earth.rotation.y += BASE_SPEED * speedMul * dt;
-    cloud.rotation.y += BASE_SPEED * speedMul * 1.35 * dt;   // 云飘得比地面快一点
+    cloudGroup.rotation.y += BASE_SPEED * speedMul * 1.35 * dt;   // 云飘得比地面快一点
+    cloudMat.uniforms.uTime.value += dt;                          // 粒子自己也在微微流动
   }
   controls.update();
+  updateMeteors(dt);
   renderer.render(scene, camera);
 }
 animate();
@@ -553,6 +710,7 @@ addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
+  updateCloudSizeScale();
 });
 </script>
 </body>
