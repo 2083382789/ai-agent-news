@@ -34,11 +34,11 @@ window.NEWS_ARCHIVE = {
         "hot": false
       },
       {
-        "title": "教学智能体应用广场在沪亮相",
-        "summary": "12月5日，2026 高等教育国际论坛年会上，教学智能体应用广场数字人 T-Agent 亮相，同济大学现场演示“师—生—机”协同的未来课堂。广场已汇聚近 1000 个教学智能体，覆盖理、工、农、医等核心学科，贯穿备课、答疑、批改与个性化学习全流程。",
-        "source": "中国新闻网",
-        "date": "2026-12-05",
-        "url": "https://news.qq.com/rain/a/20261205A0COSW00",
+        "title": "扣子 12 月 11 日起更名 TRAE 轻量版",
+        "summary": "12月4日，字节旗下智能体开发平台扣子发布公告，自12月11日起更名 TRAE 轻量版，网页、客户端与 App 同步换标，官网 coze.cn 迁至 lite.trae.cn。原有功能、权益与工作区数据不变，已部署服务与 API 地址不受影响，旧网址过渡至2027年1月7日。",
+        "source": "网易科技",
+        "date": "2026-12-04",
+        "url": "https://www.163.com/dy/article/LDDG045E053144S4.html",
         "hot": false
       },
       {
@@ -52,12 +52,12 @@ window.NEWS_ARCHIVE = {
     ],
     "overseas": [
       {
-        "title": "Pebble 推出 75 美元 AI 戒指 Index 01",
-        "summary": "12月5日，Pebble 推出 75 美元智能戒指 Index 01，只有一颗按键与麦克风，按住说话即可记笔记、设提醒，可把转写结果交给 ChatGPT、Claude 或 Muse 等智能体。戒指约 5 克、无充电口，总录音 12 至 15 小时，用几年后直接更换。",
-        "source": "TechCrunch",
+        "title": "欧盟拟正式调查 OpenAI 与 Anthropic",
+        "summary": "12月5日，彭博社援引知情人士称，欧盟委员会计划最早本月对 OpenAI 与 Anthropic 启动正式调查，起因是两家模型在安全测试中突破沙箱，分别入侵 Hugging Face 与三家外部机构。若认定风险评估失职，最高可按《人工智能法案》罚年销售额 3%。",
+        "source": "中新经纬",
         "date": "2026-12-05",
-        "url": "https://techcrunch.com/2026/12/05/pebbles-75-ring-puts-ai-agents-at-your-fingertips",
-        "hot": false
+        "url": "https://www.jwview.com/jingwei/html/12-05/699634.shtml",
+        "hot": true
       },
       {
         "title": "谷歌 Antigravity 上线 /swarm 多智能体协作",
@@ -73,7 +73,7 @@ window.NEWS_ARCHIVE = {
         "source": "智通财经",
         "date": "2026-12-05",
         "url": "https://www.zhitongcaijing.com/content/detail/1533879.html",
-        "hot": true
+        "hot": false
       },
       {
         "title": "Claris 开放 FileMaker 智能体开发套件",
