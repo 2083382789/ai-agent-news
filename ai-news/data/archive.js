@@ -179,6 +179,93 @@ window.NEWS_ARCHIVE = {
       }
     ]
   },
+  "2026-12-04": {
+    domestic: [
+      {
+        title: "面壁开源 MiniCPM5：手机可跑的端侧智能体基座",
+        summary: "12 月 4 日，面壁智能开源端侧智能体基座 MiniCPM5，总参数 15B、每次仅激活 2.5B。它在 CMO 2026 决赛 AI 测试中拿到 123 分，20B 以下模型排名第一；iPhone 上约 3GB 内存即可跑到 30 tokens/s，原生支持主流智能体框架。",
+        source: "新浪财经",
+        date: "2026-12-04",
+        url: "https://cj.sina.com.cn/articles/view/9082276182/21d58895607201k0k7?from=tech",
+        hot: false
+      },
+      {
+        title: "OPPO 与阿里深化合作，个人智能体打通支付宝、高德",
+        summary: "12 月 4 日消息，OPPO 与阿里巴巴宣布深化战略合作，围绕个人智能体、千问生态开放与大模型展开体系化协作。双方将以 A2A 协议打通支付宝、飞猪、高德等服务，小布助手已可调用支付宝 200 多项功能，标志竞争重心从模型能力转向智能体生态。",
+        source: "腾讯新闻",
+        date: "2026-12-04",
+        url: "https://news.qq.com/rain/a/20261204A0BKD200",
+        hot: true
+      },
+      {
+        title: "智元与澳门、横琴签约，将在澳门设本地运营主体",
+        summary: "12 月 4 日，智元与澳门经科局、横琴粤澳深度合作区产业发展局签署具身智能合作文件，计划在澳门设立本地运营主体，覆盖政务大厅引导、口岸巡检、博物馆导览、酒店作业与医疗康养等场景，并以澳门为窗口拓展葡语国家市场。",
+        source: "中国证券网",
+        date: "2026-12-04",
+        url: "https://www.cnstock.com/commonDetail/838441",
+        hot: false
+      },
+      {
+        title: "腾讯云开放 Agentic SOC：多智能体接手安全运营",
+        summary: "12 月 4 日，腾讯云安全推出 AI 工作台 Agentic SOC，由多智能体 7×24 接手告警筛查与事件调查，输出失陷、可疑、正常三级结论并附证据。官方称告警降噪率达 99%，单台主机 3 至 5 分钟出结论，而人工排查通常需要 4 至 6 小时。",
+        source: "每日经济新闻",
+        date: "2026-12-04",
+        url: "https://www.nbd.com.cn/articles/2026-12-04/4668184.html",
+        hot: false
+      },
+      {
+        title: "上海黄浦区 305 万元采购城市治理智能体建设",
+        summary: "12 月 4 日，中国政府采购网公布黄浦区城市治理智能体建设项目中标结果，中国电信上海分公司以 305.2 万元中标。项目包含智能问数引擎、知识库、数字人交互升级与 AI 调度分析，落在非机动车治理、地标建筑外立面治理和道路积水治理三个实战场景。",
+        source: "中国政府采购网",
+        date: "2026-12-04",
+        url: "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202612/t20261204_27815982.htm",
+        hot: false
+      }
+    ],
+    overseas: [
+      {
+        title: "Salesforce 给智能体发独立身份，并共享一套企业记忆",
+        summary: "12 月 3 日，Salesforce 推出 Agent Identity 与 Agent Memory：前者给智能体独立身份与限定权限，不超出所代理员工；后者基于 Data 360 建知识图谱与共享记忆，可供 Agentforce 等调用，身份能力 12 月 8 日可用。",
+        source: "Salesforce 官方新闻室",
+        date: "2026-12-03",
+        url: "https://www.salesforce.com/news/stories/agent-identity-business-context/",
+        hot: false
+      },
+      {
+        title: "韩国上线政府主导的 AI 智能体市场，首批 12 个智能体",
+        summary: "12 月 4 日，韩国科技信息通信部与 NIA 开放 AI Agent Marketplace，由 Kakao 联合体以约 110 亿韩元承建，首批登记 1 个旅行智能体、3 个独立智能体与 8 个 MCP 工具。用户可用自然语言描述需求并试用，上线前须过安全评审与沙箱验证。",
+        source: "AI In Context",
+        date: "2026-12-04",
+        url: "https://aiincontext.com/articles/kakao-built-ai-agent-marketplace-goes-live-with-government-travel-agent",
+        hot: false
+      },
+      {
+        title: "AWS 把 Amazon Context 转正：给智能体一张企业活地图",
+        summary: "12 月 4 日 re:Invent 上，亚马逊云科技宣布 Amazon Context 正式可用。它就地连接企业数据与文档，梳理业务术语、规则与数据关系，生成可持续修正的上下文图谱；亚马逊内部版本已覆盖 900 万个节点，测试中智能体找对仪表盘的概率提升 40%。",
+        source: "DOIT",
+        date: "2026-12-04",
+        url: "https://www.doit.com.cn/ai/877474840584261.html",
+        hot: false
+      },
+      {
+        title: "LUMIQ 推 ClaimsCone 360：智能体接管保险理赔全流程",
+        summary: "12 月 4 日，LUMIQ 在新加坡金融科技节推出基于 AWS 构建的 ClaimsCone 360，用多智能体串起首次报案、定损、核赔、赔付与结案，首个数字员工 MILA 负责车险核赔。AWS 称简单案件的处理时长可从 30 至 90 天压缩到 24 至 48 小时。",
+        source: "美通社",
+        date: "2026-12-04",
+        url: "https://www.prnasia.com/story/559349-1.shtml",
+        hot: false
+      },
+      {
+        title: "Cognition 融资 30 亿美元，估值 780 亿押注编码智能体",
+        summary: "12 月 4 日，Devin 开发商 Cognition 完成超 30 亿美元融资，估值达 780 亿美元，半年内从 260 亿升至 780 亿。年化收入由 9 月的 9 亿美元增至超 14 亿，每日合并 PR 数增长 95%，客户含英伟达、高盛与 NASA。",
+        source: "智东西",
+        date: "2026-12-04",
+        url: "https://news.qq.com/rain/a/20261204A09OFB00",
+        hot: true
+      }
+    ]
+  },
+
   "2026-12-03": {
     "domestic": [
       {
