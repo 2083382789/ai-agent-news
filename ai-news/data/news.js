@@ -1,94 +1,94 @@
 window.NEWS_DATA = {
-  updatedAt: "2026-12-08T16:40:00+08:00",
+  updatedAt: "2026-12-09T12:22:00+08:00",
   domestic: [
     {
-      title: "生成式 AI 用户破 7 亿，办公智能体月访问超两千万",
-      summary: "12月7日人民日报披露，截至今年上半年我国生成式人工智能用户规模突破7亿人、普及率超50%，人工智能原生办公智能体月访问量超2000万次，日均词元调用量达数百万亿次。重点行业整体渗透率突破80%，20个行业已建1000多个应用场景，竞争重心正从发模型转向规模落地。",
-      source: "人民日报",
-      date: "2026-12-07",
-      url: "http://cn.chinadaily.com.cn/a/202612/07/WS6b1613f5e4b0e14252fcf8b1.html",
+      title: "WorkBuddy 接入苹果办公三件套，Mac 上可直接改稿",
+      summary: "12月8日腾讯 WorkBuddy 宣布成为国内首个接入苹果 Keynote、Pages、Numbers 的办公智能体。借助苹果提供的 MCP，用户在 Mac 授权后可直接读取并编辑已打开的文稿，对话中的修改实时回显在原应用窗口。办公智能体正从聊天框走进原生生产力工具。",
+      source: "中新经纬",
+      date: "2026-12-08",
+      url: "https://www.jwview.com/jingwei/html/12-08/699936.shtml",
       hot: true
     },
     {
-      title: "大厂扎堆「小字辈」助手，个人智能体转向主动代办",
-      summary: "12月7日报道，阿里千问Go、腾讯小微、蚂蚁灵光2.0、字节小豆密集上线，个人智能体的能力重心从写文案、作图转向连续处理日常事务、跨应用操作与长期偏好记忆。小豆邀请码在二手平台被炒到数百元，业内提示隐私授权边界与商业模式仍待厘清。",
+      title: "蚂蚁整合灵光与阿宝团队，集中投入个人智能体",
+      summary: "12月8日据科创板日报，蚂蚁集团把灵光与阿宝两支产研团队合并为新的灵光团队，由蔡伟负责，集中投入个人智能体。灵光2.0上线两周托管事务超300万项、执行任务超1100万次、用户破2000万。大厂竞争正从问答体验转向长期代办的服务入口。",
       source: "腾讯新闻",
-      date: "2026-12-07",
-      url: "https://news.qq.com/rain/a/20261207A0BAQF00",
-      hot: false
-    },
-    {
-      title: "智能体纳入安全评估备案，新规划明确保护义务",
-      summary: "12月7日中国青年网刊文解读《国家信息化「十五五」规划》：规划要求优化生成式人工智能备案机制，建立重点领域应用安全风险评估制度，完善智能体、端侧大模型、拟人化互动服务等新形态的评估备案，并提示智能体自动化攻击带来的攻防失衡风险。",
-      source: "中国青年网",
-      date: "2026-12-07",
-      url: "https://fazhi.youth.cn/xwk/202612/t20261207_17002725.html",
-      hot: false
-    },
-    {
-      title: "小米开源 DayoTag，把个人智能体做成随身挂件",
-      summary: "12月8日，小米在极客大会展示开源项目 DayoTag：一枚可穿戴挂件记录日常经历，为电脑上的个人智能体提供理解用户的上下文，用户可自行导出记录并决定哪些内容授权读取。项目开放电路原理图、物料清单、外壳模型、固件与配套 App，支持 3D 打印改装。",
-      source: "IT之家",
       date: "2026-12-08",
-      url: "https://www.ithome.com/1/038/437.htm",
+      url: "https://news.qq.com/rain/a/20261208A0CMNH00",
       hot: false
     },
     {
-      title: "中国电信 285B 星辰模型发布，主打长程智能体",
-      summary: "12月7日消息，中国电信星辰 Xing4.1-Preview 正式发布：MoE 架构总参数 2850 亿、激活 170 亿，原生支持百万级上下文，用 8192 张昇腾 910C 与 MindSpore 训练，实现芯片、框架、训练全栈国产化，主打代码与长程智能体任务，权重已开源。",
+      title: "千寻智能开源 Spirit v1.8，500 小时数据胜过上代",
+      summary: "12月8日千寻智能面向全球开源具身基础模型 Spirit v1.8，同步开放模型权重、推理代码与微调工具。其缩放斜率提升约25%，500小时数据预训练的动作误差已低于上代用5000小时的版本；在66个未见情境、970次真机测试中零样本成功率40.4%。",
+      source: "澎湃新闻",
+      date: "2026-12-08",
+      url: "https://www.thepaper.cn/newsDetail_forward_34651781",
+      hot: false
+    },
+    {
+      title: "合肥出台智能体专项措施，科研场景与词元模式并重",
+      summary: "12月8日科技日报报道，合肥四部门印发《加快智能体引领高质量发展的若干措施》，自10月13日起实施、有效期一年，突出科研智能体与大科学装置加智能体，并以词元商业模式供给原料、以安全治理兜底。地方政策正从补贴算力转向培育场景。",
+      source: "科技日报",
+      date: "2026-12-08",
+      url: "https://m.thepaper.cn/newsDetail_forward_34651225",
+      hot: false
+    },
+    {
+      title: "蚂蚁数科建「智能体超级工厂」，批量生产 AI 员工",
+      summary: "12月8日报道，蚂蚁数科以「智能体超级工厂」为两轮充电、宠物医疗等客户定制 AI 员工，把模型能力、企业知识与业务系统连起来，让客服、巡检、工单等岗位的智能体可批量生产、评测与迭代。企业缺的不是大模型，而是把模型接进流程的工程体系。",
+      source: "新浪财经",
+      date: "2026-12-08",
+      url: "https://finance.sina.com.cn/wm/2026-12-08/doc-inkcmqtf3083769.shtml",
+      hot: false
+    },
+    {
+      title: "梅花创投：八成受访者称 AI 提效，仅 6% 企业利润见效",
+      summary: "12月8日凤凰网 AI 产业沙龙上，梅花创投杨颜媛引用麦肯锡2026年调研：80%受访者称 AI 提升了个人效率，但 AI 对 EBIT 贡献达5%的组织仅约6%。她认为缺口在于 FDE 等复合人才不足，Agent 不缺场景与付费方，缺的是把模糊需求讲清楚的能力。",
       source: "腾讯新闻",
-      date: "2026-12-07",
-      url: "https://news.qq.com/rain/a/20261207A097NK00",
-      hot: false
-    },
-    {
-      title: "洞隐发布运输仓储等四大供应链 AI Agent",
-      summary: "12月8日，洞隐科技发布运输、仓储、货代、航运四大场景 AI Agent 矩阵，基于统一的 DI.AI 基座，用业务本体统一跨系统语义、MCP 连接器对接 ERP 与 TMS，可在不换系统、不改操作习惯的前提下嵌入现有流程，低置信度单据连同证据链转人工判定。",
-      source: "中华网",
-      date: "2026-12-08",
-      url: "https://hn.china.com/gundong/2026-12/08/content_12202626050.html",
+      date: "2026-12-09",
+      url: "https://news.qq.com/rain/a/20261209A04JR500",
       hot: false
     }
   ],
   overseas: [
     {
-      title: "四巨头组建智能体互操作联盟，技能可跨平台带走",
-      summary: "12月7日，英伟达、微软、OpenAI 与 Notion 发公开信组建 Interoperable Context 联盟，承诺扩大对 MCP、AGENTS.md、Agent Skills 等标准的支持，让知识库、技能、插件可跨智能体复用，对话历史与记忆仍留在各平台，未给时间表。",
-      source: "环球网",
-      date: "2026-12-08",
-      url: "https://3w.huanqiu.com/a/c36dc8/4ULQad4Zrkx",
+      title: "GitHub Copilot Fusion 全量开放，按轮次调度模型登顶",
+      summary: "12月7日 GitHub 宣布 Copilot Fusion 向所有套餐开放，按每轮任务动态选择模型、工作流与推理强度，分三档强度。它在 Artificial Analysis 编码智能体指数 v2.1 以60分居17款之首，单任务成本4.13美元，约为对照方案三分之一。",
+      source: "GitHub Blog",
+      date: "2026-12-07",
+      url: "https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
       hot: true
     },
     {
-      title: "Meta 个人智能体 Muse 进欧盟，数据不进广告系统",
-      summary: "12月7日 Meta 在欧盟上线个人智能体 Muse，18 岁以上用户可通过 iOS、安卓与网页使用，能代订旅行、发邮件、购物并协商退款。每名用户分配独立虚拟机，凭证与个人数据不与广告系统共享，发消息、付款须本人批准，未来数月将接入 AI 眼镜。",
+      title: "Canva 发布 AI 助手 Cora，称 AI 成本降九成",
+      summary: "12月8日 Canva 上线统一 AI 助手 Cora，可跨工具生成海报、网站、表格与演示文稿，替代此前十余个专用智能体，公司称 AI 运行成本因此下降约90%。这发生在裁员22%、下调增速之后，是设计软件在通用聊天机器人与成本压力下的自救。",
+      source: "TechCrunch",
+      date: "2026-12-08",
+      url: "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+      hot: false
+    },
+    {
+      title: "Concept 获 1800 万美元种子轮，教智能体当「好同事」",
+      summary: "12月8日 AI 初创 Concept 结束隐身，获 a16z 领投1800万美元种子轮。产品 Operator 不主打开箱即用，而要求像新员工一样入职：给使命、岗位说明、工具权限与首周目标。它押注企业智能体失败的根因是缺少组织对齐与沟通能力，而非模型不够聪明。",
+      source: "TechCrunch",
+      date: "2026-12-08",
+      url: "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+      hot: false
+    },
+    {
+      title: "Anthropic 修订政策，禁止用 Claude 研发密码破解",
+      summary: "当地时间12月8日 Anthropic 更新使用政策，禁止用户借 Claude 开发或改进密码破解方法、求解主流加密赖以安全的数学问题，覆盖现行与后量子算法，连网络安全验证计划用户也不豁免。公司称受影响会话不足0.006%，但承认部分数学研究可能被误拦。",
       source: "腾讯新闻",
-      date: "2026-12-08",
-      url: "https://news.qq.com/rain/a/20261208A0A7BE00",
+      date: "2026-12-09",
+      url: "https://news.qq.com/rain/a/20261209A03S7000",
       hot: false
     },
     {
-      title: "GitHub Copilot Fusion 开放，编码智能体指数登顶",
-      summary: "12月8日，GitHub 将 Copilot Fusion 从预览转为全套餐可用，按轮次动态选模型、工作流与推理强度，分 Standard、High、Max 三档。官方称其在 Artificial Analysis 编码智能体指数中居 17 个智能体首位，单任务 4.13 美元。",
-      source: "腾讯新闻",
+      title: "英伟达 NeurIPS 亮 150 项成果，智能体模型开源破 4 万下载",
+      summary: "12月8日，英伟达在 NeurIPS 2026 集中发布开放模型与工具，首次演示智能体模型 Nemotron-Labs-Sigma，以分段式生成每次输出超16个词元、加速工具调用；80亿参数版已在 Hugging Face 开源、两周下载超4万次，Cascade 获最佳论文奖。",
+      source: "IT之家",
       date: "2026-12-08",
-      url: "https://news.qq.com/rain/a/20261208A0832W00",
-      hot: false
-    },
-    {
-      title: "UiPath 把智能体栈搬进自托管，面向受监管行业",
-      summary: "12月8日 UiPath 发布 Automation Suite 2.2610，首次把智能体工具链覆盖全部自托管部署，新增对话式智能体与桌面代理 Delegate，支持 FIPS 140-2 与主权云区域。身份、权限与审计在智能体、机器人与员工之间共用一套模型，面向政府金融保险。",
-      source: "AI In Context",
-      date: "2026-12-08",
-      url: "https://aiincontext.com/articles/uipath-brings-its-agentic-ai-stack-to-self-hosted-deployments",
-      hot: false
-    },
-    {
-      title: "韩软发布 Agentic OS 测试版，不换系统接智能体",
-      summary: "12月8日韩国 Hancom 发布企业智能体平台 Agentic OS 测试版，可接入群组软件、电子审批、ERP 与内部数据库而不替换原系统。员工在 Agent Studio 用一句话即可创建智能体，审批、发邮件等不可逆操作须人工确认，动作全程留审计，支持 SaaS 与本地部署。",
-      source: "朝鲜日报",
-      date: "2026-12-08",
-      url: "https://www.chosun.com/english/industry-en/2026/12/08/ERM7BBRMRVB7PEG4Z7KMCHTDEI",
+      url: "https://news.qq.com/rain/a/20261208A04P9D00",
       hot: false
     }
   ]
