@@ -1,94 +1,94 @@
 window.NEWS_DATA = {
-  updatedAt: "2026-12-09T12:22:00+08:00",
+  updatedAt: "2026-12-10T21:09:00+08:00",
   domestic: [
     {
-      title: "WorkBuddy 接入苹果办公三件套，Mac 上可直接改稿",
-      summary: "12月8日腾讯 WorkBuddy 宣布成为国内首个接入苹果 Keynote、Pages、Numbers 的办公智能体。借助苹果提供的 MCP，用户在 Mac 授权后可直接读取并编辑已打开的文稿，对话中的修改实时回显在原应用窗口。办公智能体正从聊天框走进原生生产力工具。",
-      source: "中新经纬",
-      date: "2026-12-08",
-      url: "https://www.jwview.com/jingwei/html/12-08/699936.shtml",
+      title: "阿里巴巴成立企业AI事业部，整合四条企业级产品线",
+      summary: "12月9日阿里在ATH事业群下新设企业AI事业部，把千问办公、钉钉、Qoder、瓴羊及企业级软件产品并入同一组织，由陈宇森统筹。官方称大模型在编程与智能体能力上的突破正让软件边界加速消融，企业工作流将被多智能体协同重构，此举意在形成面向企业的统一出口。",
+      source: "上海证券报",
+      date: "2026-12-09",
+      url: "https://www.cnstock.com/commonDetail/840314",
       hot: true
     },
     {
-      title: "蚂蚁整合灵光与阿宝团队，集中投入个人智能体",
-      summary: "12月8日据科创板日报，蚂蚁集团把灵光与阿宝两支产研团队合并为新的灵光团队，由蔡伟负责，集中投入个人智能体。灵光2.0上线两周托管事务超300万项、执行任务超1100万次、用户破2000万。大厂竞争正从问答体验转向长期代办的服务入口。",
-      source: "腾讯新闻",
-      date: "2026-12-08",
-      url: "https://news.qq.com/rain/a/20261208A0CMNH00",
+      title: "百度智能云发布企业智能体五级模型，搭子客户季增六倍",
+      summary: "12月10日百度智能云超级智能体大会广州站，沈抖发布企业智能体落地五级能力模型，从L1个人辅助到L5持续进化，认为决定产业智能体上限的是智能云。百度搭子同步升级企业看板与Agent API，企业客户数单季环比增6倍、覆盖70多个行业，100项长程任务平均用时不到10分钟。",
+      source: "中国日报网",
+      date: "2026-12-10",
+      url: "https://gd.chinadaily.com.cn/a/202612/10/WS6b1a6c4be4b0e14252fd0b17.html",
       hot: false
     },
     {
-      title: "千寻智能开源 Spirit v1.8，500 小时数据胜过上代",
-      summary: "12月8日千寻智能面向全球开源具身基础模型 Spirit v1.8，同步开放模型权重、推理代码与微调工具。其缩放斜率提升约25%，500小时数据预训练的动作误差已低于上代用5000小时的版本；在66个未见情境、970次真机测试中零样本成功率40.4%。",
-      source: "澎湃新闻",
-      date: "2026-12-08",
-      url: "https://www.thepaper.cn/newsDetail_forward_34651781",
+      title: "网易LobsterAI 3.0换国产引擎，运行提速六成",
+      summary: "12月10日网易有道LobsterAI发布3.0，核心引擎从OpenClaw换成DeepSeek Harness，成为国内首款基于该引擎的办公智能体，运行提速64%、任务交付率升10.7%、Token消耗降21.8%，并同步上线iOS与安卓App，可手机远程派活，仍保持全开源。",
+      source: "界面新闻",
+      date: "2026-12-10",
+      url: "https://www.jiemian.com/article/15431855.html",
       hot: false
     },
     {
-      title: "合肥出台智能体专项措施，科研场景与词元模式并重",
-      summary: "12月8日科技日报报道，合肥四部门印发《加快智能体引领高质量发展的若干措施》，自10月13日起实施、有效期一年，突出科研智能体与大科学装置加智能体，并以词元商业模式供给原料、以安全治理兜底。地方政策正从补贴算力转向培育场景。",
-      source: "科技日报",
-      date: "2026-12-08",
-      url: "https://m.thepaper.cn/newsDetail_forward_34651225",
+      title: "AI办公智能体月活1.93亿，三个月增长八成",
+      summary: "12月10日中国新闻网援引QuestMobile报告，2026年10月国内AI效率办公赛道月活达1.93亿，较7月增长84.4%，千问办公、WorkBuddy、豆包工作居前三；20款主流桌面端办公智能体9月月访问量已超3亿次。报告认为增速不是流量红利，而是真实办公需求被批量验证。",
+      source: "中国新闻网",
+      date: "2026-12-10",
+      url: "https://www.chinanews.com.cn/cj/2026/12-10/10745924.shtml",
       hot: false
     },
     {
-      title: "蚂蚁数科建「智能体超级工厂」，批量生产 AI 员工",
-      summary: "12月8日报道，蚂蚁数科以「智能体超级工厂」为两轮充电、宠物医疗等客户定制 AI 员工，把模型能力、企业知识与业务系统连起来，让客服、巡检、工单等岗位的智能体可批量生产、评测与迭代。企业缺的不是大模型，而是把模型接进流程的工程体系。",
-      source: "新浪财经",
-      date: "2026-12-08",
-      url: "https://finance.sina.com.cn/wm/2026-12-08/doc-inkcmqtf3083769.shtml",
+      title: "银河通用发布具身智能体平台，工业作业破百万小时",
+      summary: "12月9日银河通用全球生态大会发布AstraBrain Agent及开发平台银河七巧Kitt，开发者可用自然语言完成任务设计、仿真验证与真机部署；同时披露工业机器人累计全自主作业100万小时、落地500个场景、稳定交付率99%，并首次揭晓全尺寸人形机器人。",
+      source: "上海证券报",
+      date: "2026-12-09",
+      url: "https://www.cnstock.com/commonDetail/840805",
       hot: false
     },
     {
-      title: "梅花创投：八成受访者称 AI 提效，仅 6% 企业利润见效",
-      summary: "12月8日凤凰网 AI 产业沙龙上，梅花创投杨颜媛引用麦肯锡2026年调研：80%受访者称 AI 提升了个人效率，但 AI 对 EBIT 贡献达5%的组织仅约6%。她认为缺口在于 FDE 等复合人才不足，Agent 不缺场景与付费方，缺的是把模糊需求讲清楚的能力。",
+      title: "武汉安全论坛：智能体攻击面覆盖运行多个环节",
+      summary: "12月9日第三届网络安全创新论坛在武汉举行，人工智能安全论坛发布风险事件库与治理案例。国家互联网应急中心叶飞给出智能体风险图谱：从参数注入、间接提示注入，到目标劫持、记忆投毒、越权滥用，攻击面覆盖运行多个环节，已汇聚风险事件上千件，系统安全类占六成多。",
       source: "腾讯新闻",
       date: "2026-12-09",
-      url: "https://news.qq.com/rain/a/20261209A04JR500",
+      url: "https://news.qq.com/rain/a/20261210A06WLI00",
       hot: false
     }
   ],
   overseas: [
     {
-      title: "GitHub Copilot Fusion 全量开放，按轮次调度模型登顶",
-      summary: "12月7日 GitHub 宣布 Copilot Fusion 向所有套餐开放，按每轮任务动态选择模型、工作流与推理强度，分三档强度。它在 Artificial Analysis 编码智能体指数 v2.1 以60分居17款之首，单任务成本4.13美元，约为对照方案三分之一。",
-      source: "GitHub Blog",
-      date: "2026-12-07",
-      url: "https://github.blog/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      title: "谷歌Gemini智能体全球开放，Minis有独立企业邮箱",
+      summary: "12月9日谷歌面向全球企业分批开放Gemini智能体，并推出可定制AI同事Minis，团队版拥有独立企业邮箱、日历与Workspace账号，可被拉进群聊、接收邮件，默认无权访问私人文件，敏感操作需人工批准。企业管理员还可选用Claude，OpenAI模型下周起预览接入。",
+      source: "新浪财经",
+      date: "2026-12-09",
+      url: "https://finance.sina.cn/stock/jdts/2026-12-10/detail-inkcqznp6061998.d.html",
       hot: true
     },
     {
-      title: "Canva 发布 AI 助手 Cora，称 AI 成本降九成",
-      summary: "12月8日 Canva 上线统一 AI 助手 Cora，可跨工具生成海报、网站、表格与演示文稿，替代此前十余个专用智能体，公司称 AI 运行成本因此下降约90%。这发生在裁员22%、下调增速之后，是设计软件在通用聊天机器人与成本压力下的自救。",
-      source: "TechCrunch",
-      date: "2026-12-08",
-      url: "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+      title: "ServiceNow开源Craft协议，29家伙伴试点",
+      summary: "12月9日ServiceNow以Apache 2.0开源Craft Sharing Protocol 0.19版，把人与智能体协作中的经验存成可版本化、需人工审批的craft，供同事与其他智能体复用，可与MCP、A2A并存。埃森哲、德勤、IBM等29家伙伴参与试点。",
+      source: "ServiceNow",
+      date: "2026-12-09",
+      url: "https://investor.servicenow.com/news/news-details/2026/ServiceNow-releases-open-source-Craft-Sharing-Protocol-that-enables-enterprises-to-get-smarter-as-their-people-and-AI-agents-solve-problems/default.aspx",
       hot: false
     },
     {
-      title: "Concept 获 1800 万美元种子轮，教智能体当「好同事」",
-      summary: "12月8日 AI 初创 Concept 结束隐身，获 a16z 领投1800万美元种子轮。产品 Operator 不主打开箱即用，而要求像新员工一样入职：给使命、岗位说明、工具权限与首周目标。它押注企业智能体失败的根因是缺少组织对齐与沟通能力，而非模型不够聪明。",
-      source: "TechCrunch",
-      date: "2026-12-08",
-      url: "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
-      hot: false
-    },
-    {
-      title: "Anthropic 修订政策，禁止用 Claude 研发密码破解",
-      summary: "当地时间12月8日 Anthropic 更新使用政策，禁止用户借 Claude 开发或改进密码破解方法、求解主流加密赖以安全的数学问题，覆盖现行与后量子算法，连网络安全验证计划用户也不豁免。公司称受影响会话不足0.006%，但承认部分数学研究可能被误拦。",
+      title: "Anthropic等推WAG标准，给智能体发独立工牌",
+      summary: "12月9日Anthropic宣布支持基于OAuth的开放标准Workload Authorization Grant，让每个智能体持独立短期凭证访问企业系统，无需共享API密钥，撤销单个部署也不影响他人。标准由Anthropic、Okta、OpenAI等起草并提交IETF。",
       source: "腾讯新闻",
       date: "2026-12-09",
-      url: "https://news.qq.com/rain/a/20261209A03S7000",
+      url: "https://news.qq.com/rain/a/20261209A02EMA00",
       hot: false
     },
     {
-      title: "英伟达 NeurIPS 亮 150 项成果，智能体模型开源破 4 万下载",
-      summary: "12月8日，英伟达在 NeurIPS 2026 集中发布开放模型与工具，首次演示智能体模型 Nemotron-Labs-Sigma，以分段式生成每次输出超16个词元、加速工具调用；80亿参数版已在 Hugging Face 开源、两周下载超4万次，Cascade 获最佳论文奖。",
-      source: "IT之家",
-      date: "2026-12-08",
-      url: "https://news.qq.com/rain/a/20261208A04P9D00",
+      title: "Grab用考试式评测，分析智能体正确率升至91.4%",
+      summary: "12月9日Grab工程团队披露，其为履约分析智能体建立由分析师出题的评测集：119道题首考仅答对18题、正确率15.1%，四个月后升到91.4%。做法是每题写清来源与判定契约、失败按责任路由给具体负责人、任何改动需分析师审批，防止智能体把答案背下来。",
+      source: "Grab Engineering",
+      date: "2026-12-09",
+      url: "https://engineering.grab.com/part-1-grading-an-analytics-agent",
+      hot: false
+    },
+    {
+      title: "白宫开圆桌谈前沿AI风险，微软呼吁明年立法",
+      summary: "当地时间12月9日，特朗普设立的超级智能工作组在白宫召集摩根大通、高盛、IBM等高管，讨论前沿模型加剧网络攻击的风险与关键基础设施防护。同周微软总裁史密斯发文警告AI正滑出掌控，呼吁国会在2027年上半年立法，赋予监管机构制定AI安全标准的权力。",
+      source: "第一财经",
+      date: "2026-12-09",
+      url: "https://news.qq.com/rain/a/20261209A0EHZ500",
       hot: false
     }
   ]
