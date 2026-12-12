@@ -1,94 +1,94 @@
 window.NEWS_DATA = {
-  updatedAt: "2026-12-11T12:12:18+08:00",
+  updatedAt: "2026-12-12T08:48:00+08:00",
   domestic: [
     {
-      title: "七项智能体国标落地，互联互通有了统一规范",
-      summary: "随着《智能体规范应用与创新发展实施意见》实施，GB/Z 185—2026《人工智能 智能体互联》系列七项国家标准全面落地，覆盖总体架构、身份管理、能力描述、协同交互与工具调用。标准为每款智能体分配全局唯一身份码，建立注册到注销全生命周期管理，把可信身份与权限管控内嵌到底层。",
-      source: "新浪财经",
-      date: "2026-12-10",
-      url: "https://finance.sina.com.cn/roll/2026-12-10/doc-inkcqvet3789537.shtml",
+      title: "百度智能云发布企业智能体五级能力模型",
+      summary: "12月10日百度智能云超级智能体大会，沈抖发布企业智能体落地五级能力模型，从L1个人辅助到L5持续进化，明确企业把任务交给智能体的逐级路径。百度搭子依托Harness引擎调度专业智能体与工具，百项任务评测平均单任务不到10分钟，已在光大永明人寿、中信建投等采购项目中中标。",
+      source: "深圳新闻网",
+      date: "2026-12-11",
+      url: "https://www.sznews.com/news/content/mb/2026-12/11/content_32234357.htm",
       hot: true
     },
     {
-      title: "千问办公上线餐饮版，一个Agent管多门店生意",
-      summary: "12月10日千问办公发布餐饮版，用单个Agent打通淘宝闪购、客如云等经营平台与SaaS，商家一句话即可调数据、做分析、出方案，首批八大专家套件覆盖经营分析、外卖、团购与选址。50家直营店的WIKIburger称，单店分析从大半天压缩到10至20分钟，督导管理半径翻倍到20家店。",
-      source: "环球网",
-      date: "2026-12-10",
-      url: "https://3w.huanqiu.com/a/c36dc8/4UMut4I51AA",
-      hot: false
-    },
-    {
-      title: "蚂蚁数科升级星澜计划，开放智能体工厂能力",
-      summary: "12月10日蚂蚁数科在生态伙伴大会宣布星澜计划2.0，开放智能体工厂平台能力与前沿部署工程师方法论，并投入亿级资源包。该计划一年内已有百余家伙伴、近1000个联合AI项目，覆盖38个行业；智能体工厂把项目上线周期从按月压缩到小时级，林洋智维的7个电力交易智能体让人效提升5倍以上。",
+      title: "腾讯云联合英特尔发智能体执行底座白皮书",
+      summary: "12月11日腾讯云与英特尔联合发布技术白皮书，围绕智能体规模化执行的沙箱需求，展示Cube Sandbox与至强6+处理器的软硬件协同优化。实测在200毫秒平均创建时延下，单机可并发创建约350个沙箱，密度为其他测试平台的1.46倍，快照恢复约48毫秒，单机在线实例超2900个。",
       source: "腾讯新闻",
-      date: "2026-12-10",
-      url: "https://news.qq.com/rain/a/20261210A0F6MV00",
+      date: "2026-12-11",
+      url: "https://news.qq.com/rain/a/20261211A0CFIY00",
       hot: false
     },
     {
-      title: "蚂蚁数科发零售版OS，调度多个智能体协同",
-      summary: "12月10日蚂蚁数科发布Agentar零售版OS，可连接企业ERP、POS、CRM与电子价签，把门店、库存、销售波动转成智能体读得懂的零售语言，再调度巡检、补货、营销等智能体协同执行。调研显示76%零售企业已部署AI，但88%认为难以直接带动营收，症结正是系统割裂、协同成本高。",
-      source: "扬子晚报网",
-      date: "2026-12-10",
-      url: "https://www.yzwb.net/news/ch/202612/t20261210_421026.html",
-      hot: false
-    },
-    {
-      title: "首份智能体安全评测白皮书发布，含8600用例",
-      summary: "12月10日天津大学自然语言处理实验室、红星传媒与元回科技联合发布《智能体安全评测白皮书》，把评测对象从模型能力扩展到智能体产品与执行环节，覆盖指令、工具使用、执行权限与数据四类风险，从公开基准选取约8600个测试单元，并强调不能只看任务是否完成，还要看智能体是如何完成的。",
+      title: "小红书开源多智能体推理调优系统",
+      summary: "12月11日小红书大模型基建部开源RedRSI-Serve，一套面向生产级推理的自进化多智能体自动调优系统。它让多个智能体分工试错、自动验收调优方案，在昇腾NPU与多种GPU框架实测中零崩溃，相同时间内引擎加速比提升1.5至3.9倍，单次优化验证耗时压缩近九成。",
       source: "腾讯新闻",
-      date: "2026-12-10",
-      url: "https://news.qq.com/rain/a/20261210A0FZ5J00",
+      date: "2026-12-11",
+      url: "https://news.qq.com/rain/a/20261211A0ERFW00",
       hot: false
     },
     {
-      title: "芯片设计Agent集群公司LongCore获天使轮",
-      summary: "12月10日消息，上海龙恪恪信息科技（LongCore AI）完成天使轮融资，梅花创投领投，资金投向芯片设计类Agent与NPU/GPU IP研发。公司围绕架构、前端、后端、模拟四方向建Agent集群，共用任务编排与工程记录，已适配主流EDA工具，并交付IoT与车规级项目各一个。",
-      source: "投资界",
-      date: "2026-12-10",
-      url: "https://news.qq.com/rain/a/20261210A0AU8N00",
+      title: "宇树开源机器人技能库，接入Agent即可干活",
+      summary: "12月11日宇树科技开源Unitree RobotSkills技能框架，每个技能由SKILL.md与代码工具组成，接入Codex等Agent后，机器人无需采集数据、无需训练模型即可完成绘画、下棋、整理桌面等任务。现含10个技能、8类任务，支持R1-D、G1-D等多款机型。",
+      source: "腾讯新闻",
+      date: "2026-12-11",
+      url: "https://news.qq.com/rain/a/20261211A0F1FM00",
+      hot: false
+    },
+    {
+      title: "香港发布全球政企智能体实测报告",
+      summary: "12月11日香港人工智能与机器人学会、香港理工大学等机构联合发布基于RSI的政企在线AI问答实测报告，覆盖27个国家和地区、8大行业共103个政企智能体。结果显示常规事实准确率仅42.9%，资讯时效通过率27.6%，金融保险类时效通过率仅5.4%，多数专用智能体表现不及通用AI。",
+      source: "香港商报",
+      date: "2026-12-11",
+      url: "https://www.hkcd.com.hk/hkcdweb/content/2026/12/11/content_8790151.html",
+      hot: false
+    },
+    {
+      title: "商场智能体已落地31城近百家商场",
+      summary: "12月12日消息，北京海淀企业爱笔智能的空间智能方案加速落地，其购物中心智能体蜜宝已入驻全国31座城市的近百家商场，提供智能问答、店铺推荐、室内导航与找车位服务，累计服务近百万人次。该公司AI信控大模型落地路口后，早高峰平均车速提升46%、晚高峰提升94%。",
+      source: "云南网",
+      date: "2026-12-12",
+      url: "https://society.yunnan.cn/system/2026/12/12/034217119.shtml",
       hot: false
     }
   ],
   overseas: [
     {
-      title: "Claude Duet结束预览，向150多国开放",
-      summary: "12月10日Anthropic宣布主动式智能体Claude Duet结束研究预览，向全球150多国开放，Pro、Max与Team订阅用户可直接使用，欧洲经济区与英国暂不在列。它常驻云端电脑与浏览器，关机后仍持续工作，正式版审批请求减少三分之一，付款等高风险动作仍需人工确认。",
+      title: "GPT-6.3 Astra发布，可自主工作超过一天",
+      summary: "12月12日凌晨OpenAI发布旗舰模型GPT-6.3 Astra，首次原生理解声音与视频，并推出持续模式，可在Codex与API中围绕同一目标自主工作超过一天。Terminal-Bench 4.1得分67.3%，单任务成本4.40美元，约为对手三分之一。",
       source: "腾讯新闻",
-      date: "2026-12-11",
-      url: "https://news.qq.com/rain/a/20261211A04NV600",
+      date: "2026-12-12",
+      url: "https://news.qq.com/rain/a/20261212A0401700",
       hot: true
     },
     {
-      title: "智能体治理公司Runlayer融资9000万美元",
-      summary: "12月11日消息，智能体安全公司Runlayer完成9000万美元B轮，估值8.5亿美元、约为6月的三倍，Iconiq领投，微软CEO纳德拉与苏莱曼以个人身份入股。平台基于MCP给每个智能体分配独立身份、限制权限并留痕，已治理超万亿次AI事件，客户含AppLovin与Hertz。",
+      title: "谷歌开放Gemini 4额度给第三方智能体",
+      summary: "12月11日谷歌启动30天试点，Google AI Ultra个人订阅用户可直接在OpenClaw、OpenCode、Amp等第三方编程工具与智能体中调用Gemini 4系列模型，无需配置密钥。额度独立、不占用原有用量，试点至2027年1月9日，此前非官方接入曾被封号。",
       source: "腾讯新闻",
       date: "2026-12-11",
-      url: "https://news.qq.com/rain/a/20261211A06KAZ00",
+      url: "https://news.qq.com/rain/a/20261211A04P2X00",
       hot: false
     },
     {
-      title: "Concept发布企业智能体Operator，融资1800万",
-      summary: "12月10日旧金山AI公司Concept结束隐身，发布企业智能体Operator并完成a16z领投的1800万美元种子轮。Operator效仿新员工入职，企业给岗位JD并授权Slack、邮件，它自主挖掘有价值的事；Mecka用它一天找出闲置GPU并关停，Backblaze已接入。",
+      title: "OpenAI与马自达用16个智能体改车",
+      summary: "12月11日消息，OpenAI公布与马自达的工程实验：16个智能体分4组、各设领队，通过共享消息板交换方案，以2017款CX-5为基准并行跑气动仿真，整车仿真风阻降低约9.3%；另一项吸能盒设计在峰值力不变的情况下吸能接近两倍。成果均停留在仿真阶段，尚未实车验证。",
+      source: "腾讯新闻",
+      date: "2026-12-11",
+      url: "https://news.qq.com/rain/a/20261211A0FK2D00",
+      hot: false
+    },
+    {
+      title: "英国调查Meta是否屏蔽竞品智能体",
+      summary: "12月10日消息，英国竞争与市场管理局对Meta启动调查，审查其在11月底于英国上线自家智能体Muse后，是否撤销竞品AI助手的接入权限、滥用市场支配地位。CMA倾向在调查期间采取临时措施强制开放接入；Meta称WhatsApp并非必要入口，干预没有必要。",
       source: "腾讯新闻",
       date: "2026-12-10",
-      url: "https://news.qq.com/rain/a/20261210A06AZ700",
+      url: "https://news.qq.com/rain/a/20261210A064CQ00",
       hot: false
     },
     {
-      title: "Palantir联手Thinking Machines，用决策轨迹训模型",
-      summary: "12月10日Palantir在AIPCon宣布与Thinking Machines Lab合作，把Inkling开放权重模型与Tinker微调平台接入AIP。Ontology记录决策轨迹，可在Foundry整理成训练集、微调后部署，权重与数据归客户所有，首个场景是防山火断电决策。",
-      source: "证券之星",
-      date: "2026-12-10",
-      url: "https://stock.stockstar.com/IG2026121000038747.shtml",
-      hot: false
-    },
-    {
-      title: "Anthropic异步工具调用转正，智能体不再空等",
-      summary: "12月9日Anthropic宣布异步工具调用在Messages API正式可用，Claude Managed Agents仍在公测。应用可先回一条running状态结果，让Claude在测试运行期间转做别的事，结果稍后补发；可逐次决定哪些结果延后，需Opus 4.8及以上模型。",
-      source: "Anthropic",
-      date: "2026-12-09",
-      url: "https://claude.com/resources/articles/async-tools",
+      title: "Grok Bot支持指向屏幕提问",
+      summary: "12月12日凌晨Grok Bot上线指向屏幕提问能力，用户可在Slack线程、表格单元格或日历某天上直接选中内容发问，不必复制粘贴或切到聊天窗口，Mac、Windows、Linux桌面版同步支持。官方以Point and bot概括这一交互，具体可识别范围与支持版本尚未公布。",
+      source: "华军软件园",
+      date: "2026-12-12",
+      url: "https://www.onlinedown.net/article/10050642.htm",
       hot: false
     }
   ]

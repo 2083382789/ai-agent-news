@@ -60,6 +60,8 @@
     cursor: pointer; pointer-events: auto;
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.65); }
   .marker.is-active .name { color: #ffd79a; }
+  /* 城市密集区把名字挪到点上方，免得和邻居的字叠在一起 */
+  .marker.name-up .name { top: auto; bottom: 7px; }
 
   /* ---- 城市信息卡 ---- */
   .city-card { position: absolute; right: 24px; top: 22px; width: 216px;
@@ -385,7 +387,39 @@ const CITIES = [
   { name: '纽约', lat: 40.7128, lon: -74.0060, tz: -5,
     desc: '西五区 · 哈德逊河口，美国东岸最大的都市圈。' },
   { name: '伦敦', lat: 51.5074, lon: -0.1278, tz: 0,
-    desc: '零时区 · 泰晤士河畔，本初子午线的起点。' }
+    desc: '零时区 · 泰晤士河畔，本初子午线的起点。' },
+
+  // —— 东亚 / 东南亚 ——
+  { name: '上海', lat: 31.2304, lon: 121.4737, tz: 8, above: true,
+    desc: '东八区 · 长江入海口，中国最大的港口与金融中心。' },
+  { name: '东京', lat: 35.6895, lon: 139.6917, tz: 9,
+    desc: '东九区 · 关东平原，太平洋西岸人口最密的都市圈。' },
+  { name: '新加坡', lat: 1.3521, lon: 103.8198, tz: 8, above: true,
+    desc: '东八区 · 赤道以北 137 公里，马六甲海峡的咽喉。' },
+
+  // —— 南亚 / 中东 ——
+  { name: '孟买', lat: 19.0760, lon: 72.8777, tz: 5.5,
+    desc: 'UTC+5:30 · 阿拉伯海东岸，印度的经济与电影之都。' },
+  { name: '迪拜', lat: 25.2048, lon: 55.2708, tz: 4, above: true,
+    desc: '东四区 · 波斯湾南岸，沙漠里长出来的贸易枢纽。' },
+
+  // —— 欧洲 / 非洲 ——
+  { name: '巴黎', lat: 48.8566, lon: 2.3522, tz: 1, above: true,
+    desc: '东一区 · 塞纳河畔，西欧的艺术与时尚中心。' },
+  { name: '莫斯科', lat: 55.7558, lon: 37.6173, tz: 3,
+    desc: '东三区 · 东欧平原中部，横跨欧亚的交通心脏。' },
+  { name: '开罗', lat: 30.0444, lon: 31.2357, tz: 2,
+    desc: '东二区 · 尼罗河三角洲顶点，非洲最大的城市之一。' },
+  { name: '开普敦', lat: -33.9249, lon: 18.4241, tz: 2, above: true,
+    desc: '东二区 · 好望角以北，桌山脚下的两大洋交汇处。' },
+
+  // —— 美洲 / 大洋洲 ——
+  { name: '洛杉矶', lat: 34.0522, lon: -118.2437, tz: -8,
+    desc: '西八区 · 太平洋东岸，美国西部的娱乐与航天重镇。' },
+  { name: '里约热内卢', lat: -22.9068, lon: -43.1729, tz: -3, above: true,
+    desc: '西三区 · 瓜纳巴拉湾，南半球最著名的海岸线之一。' },
+  { name: '悉尼', lat: -33.8688, lon: 151.2093, tz: 10,
+    desc: '东十区 · 杰克逊港，南太平洋最大的港口城市。' }
 ];
 
 // 经纬度 → 球面坐标（对应 three 的 SphereGeometry UV：u=0.5 是经度 0，落在 +X 轴）
@@ -418,6 +452,7 @@ function localTimeText(tz) {
 const markerList = CITIES.map((city) => {
   const el = document.createElement('div');
   el.className = 'marker';
+  if (city.above) el.classList.add('name-up');   // 名字在上方，错开邻居
   el.innerHTML = '<span class="dot"></span><span class="name">' + city.name + '</span>';
 
   const anchor = new THREE.Object3D();
@@ -439,13 +474,22 @@ const markerList = CITIES.map((city) => {
 let activeCity = null;
 let clockTimer = null;
 
+// UTC 偏移写成 +8 / +5:30 / -3 这种样式
+function utcLabel(tz) {
+  const sign = tz < 0 ? '-' : '+';
+  const abs = Math.abs(tz);
+  const h = Math.floor(abs);
+  const m = Math.round((abs - h) * 60);
+  return 'UTC' + sign + h + (m ? ':' + String(m).padStart(2, '0') : '');
+}
+
 function openCity(city) {
   activeCity = city;
   cityNameEl.textContent = city.name;
   cityMetaEl.textContent =
     (city.lat >= 0 ? city.lat.toFixed(2) + '°N' : Math.abs(city.lat).toFixed(2) + '°S') + '  ·  ' +
     (city.lon >= 0 ? city.lon.toFixed(2) + '°E' : Math.abs(city.lon).toFixed(2) + '°W') +
-    '  ·  UTC' + (city.tz >= 0 ? '+' + city.tz : city.tz);
+    '  ·  ' + utcLabel(city.tz);
   cityDescEl.textContent = city.desc || '';
   cityClockEl.textContent = localTimeText(city.tz);
   cityCard.classList.add('show');
