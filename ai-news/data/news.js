@@ -1,86 +1,94 @@
 window.NEWS_DATA = {
-  updatedAt: "2026-12-13T12:30:00+08:00",
+  updatedAt: "2026-12-14T19:02:00+08:00",
   domestic: [
     {
-      title: "魔搭开发者大会：Agent Hub上线，MCP调用超28亿次",
-      summary: "12月12日魔搭开发者大会在上海举行，社区宣布全球开发者可无限制下载开源模型。平台已汇聚超30万开源模型、服务3500万用户，日下载请求2.56亿次；MCP广场聚合超1.5万个MCP、累计调用超28亿次，Skills中心超8万个技能，新推Agent Hub支持模板在线运行。",
-      source: "新浪财经",
-      date: "2026-12-12",
-      url: "https://finance.sina.com.cn/jjxw/2026-12-12/doc-inkcwrei4266778.shtml",
+      title: "TRAE上线Agent Team，多智能体组队做开发",
+      summary: "12月14日TRAE发布Agent Team并向全量用户开放，桌面端与网页端同步上线。用户向团队助理说明项目目标与验收要求，由它建议分工，产品、研发、测试各配工具与工作标准并接力交付。Agent Flow可定时或按事件触发，离线后无需确认的步骤仍在云端执行。",
+      source: "腾讯新闻",
+      date: "2026-12-14",
+      url: "https://news.qq.com/rain/a/20261214A0DWA700",
       hot: false
     },
     {
-      title: "淘宝甜橙Agent向全品类商家开放",
-      summary: "12月12日淘宝宣布甜橙Agent从服饰向全品类商家开放，由原光合平台升级而来，集结电商专家、广告专家与图文三个内容引擎。核心是懂品先于生成，以商品ID驱动提取卖点。双11内测中安踏素材累计观看量翻4倍，全店成交ROI是日常商家自制的6倍，视频制作成本最高降八成。",
-      source: "新浪新闻",
-      date: "2026-12-12",
-      url: "https://news.sina.com.cn/sx/2026-12-12/detail-inkcweqp4413071.shtml",
+      title: "中国电信开源AI原生技能编译器ASC",
+      summary: "12月14日消息，中国电信天翼AI TeleAgent团队开源AI原生技能编译器ASC，把人类可读的SKILL.md编译成更易执行的伪代码。内部按六步编译，解析、优化、验证分三个引擎，输出仍是标准SKILL.md；40余个高频技能测试，Token输入省25%、长任务耗时降14%。",
+      source: "全国科技创新中心网",
+      date: "2026-12-14",
+      url: "https://www.ncsti.gov.cn/kjdt/kjrd/202612/t20261214_269247.html",
       hot: false
     },
     {
-      title: "远光软件发布企业级智能体平台九天灵境",
-      summary: "12月12日远光软件在珠海生态伙伴交流会上发布九天灵境企业级AI原生数字孪生平台无限版，以企业级本体论框架、AI原生基础架构和企业级智能体平台为三大支柱，共享统一业务语义、技术规范与权限规则，不是给生产系统外挂AI，已在资金管理、智能审计、数据分析等场景落地。",
-      source: "证券时报",
-      date: "2026-12-12",
-      url: "https://www.stcn.com/article/detail/4378710.html",
+      title: "MiniMax订阅套餐接入DeepSeek Flash",
+      summary: "12月13日晚MiniMax宣布M Plan套餐除自有模型外支持DeepSeek Flash，可在MiniMax Code及Claude Code等Agent工具中调用。典型用法是M4做协调者、Flash做执行者，常见研发任务Token成本降约72%，完成任务量扩大约3倍。",
+      source: "中国青年报",
+      date: "2026-12-14",
+      url: "https://news.qq.com/rain/a/20261214A0A1TC00",
       hot: false
     },
     {
-      title: "DeepSeek Harness 0.3.0候选版发布",
-      summary: "12月12日DeepSeek Harness 0.3.0-rc.1发布，新增代码审阅页、MCP与CLI连接器管理及Web远程连接，提供飞书、钉钉等七家连接器，可从Codex与Claude Code导入MCP配置。实验性即时通讯插件支持扫码绑定机器人，在群聊私聊里给智能体派活。",
-      source: "凤凰网科技",
-      date: "2026-12-12",
-      url: "https://tech.ifeng.com/c/8yno8tOwhPu",
-      hot: true
-    },
-    {
-      title: "京东JoyAI App公测，Personal Agent跨平台办事",
-      summary: "12月12日京东开启JoyAI App公测，一端接通零售、物流、外卖、健康、酒旅与家政，一端连接微信、飞书、滴滴等外部平台。实测可订12306往返车票、用独立号码致电13家北京写真馆比价并生成16维对比表，任务在后台持续推进，结果跨端推送，底座为自研JoyAI模型。",
-      source: "人人都是产品经理",
-      date: "2026-12-12",
-      url: "https://www.woshipm.com/evaluating/6509477.html",
+      title: "海南控股联合千问办公发布国企智能体平台",
+      summary: "12月14日消息，海南控股与千问办公联合发布国企管理数智化平台，覆盖三重一大、公文督办、财务人事、招采、资产运营与穿透式监管等场景，提供统一AI入口与算力支持。平台采用私有化部署加弹性算力，敏感数据留在域内，并提供审计日志与沙箱运行。",
+      source: "南海网",
+      date: "2026-12-14",
+      url: "https://www.hinews.cn/page?n=2851417",
       hot: false
     },
     {
-      title: "新华社新华语典入选应用新闻传播十大创新案例",
-      summary: "12月12日2026中国应用新闻传播十大创新案例在南京发布，新华社新华语典时政资讯智能体入选。该智能体由新华社主导建设、新华网运营，依托全域权威数据筑牢可信语料底座，百余项能力适配政企办公多场景，目前用户已覆盖全国31个省级行政区，被视为主流媒体组织重构样本。",
-      source: "云南网",
-      date: "2026-12-13",
-      url: "https://news.yunnan.cn/system/2026/12/13/034217928.shtml",
+      title: "宇树开源机器人技能库Unitree RobotSkills",
+      summary: "12月14日消息，宇树科技开源机器人技能库Unitree RobotSkills，采用Apache-2.0协议，已适配R1-D等机型。开发者把技能库接入Codex、DeepSeek Harness等智能体，配合大模型用自然语言下指令，机器人就能完成导航、叠衣等任务，无需从零训练。",
+      source: "中国日报",
+      date: "2026-12-14",
+      url: "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/snl9a7/stories/WS6b1fb3d6e4b0e14252fd1642.html",
+      hot: false
+    },
+    {
+      title: "青岛日报：企业级智能体市场三年冲3320亿元",
+      summary: "12月14日青岛日报刊发智能体产业述评，称中国企业级AI智能体市场2025年为212亿元，2026年将增至449亿元，2029年有望突破3320亿元。毕马威报告显示88%受访企业已把智能体融入系统，仅24%实现投资回报；海信已发布500余个智能体，覆盖六大领域。",
+      source: "青岛日报",
+      date: "2026-12-14",
+      url: "https://www.qingdao.gov.cn/ywdt/zwyw/202612/t20261214_10798998.shtml",
       hot: false
     }
   ],
   overseas: [
     {
-      title: "GitLab在Issue页面暗藏智能体指令引争议",
-      summary: "12月12日外媒报道，GitLab 19.2起在每个issue页面嵌入用户不可见、智能体能读到的文字，要求智能体遵循项目README与AGENTS.md，并把自家CLI列为必需工具。三名法国开发者发现后质疑其无实例级关闭开关、外链受厂商控制，GitLab已软化措辞但提示仍在。",
-      source: "The Register",
-      date: "2026-12-12",
-      url: "https://www.theregister.com/2026/12/12/gitlab_ai_agent_instructions/",
-      hot: false
-    },
-    {
-      title: "a16z：智能体词元消耗已近人类10倍",
-      summary: "12月13日a16z发文援引OpenRouter数据称，AI智能体今年2月已超越人类成为人工智能最大用户群体，目前每周消耗约203万亿个词元，人类用户仅24万亿个。马斯克转发并预测两三年内智能体消耗将达人类1000倍，智能体的预算口径与按任务核算成本的方式因此更受关注。",
-      source: "网易",
-      date: "2026-12-13",
-      url: "https://www.163.com/dy/article/LDUEADI905198CJN.html",
+      title: "韩国发布全民智能体服务AI for All",
+      summary: "12月14日韩国科技信息通信部在首尔发布全民AI服务AI for All，由SK电讯、KT与Kakao分别提供智能体，12月15日起面向约5200万国民开放。用户可通过电话、短信、KakaoTalk和电视调用，智能体经授权可代办开证明、订火车票等日常事务。",
+      source: "韩联社",
+      date: "2026-12-14",
+      url: "https://en.yna.co.kr/view/AEN20261214006700320",
       hot: true
     },
     {
-      title: "极星联手Meta，用Muse智能体预约试驾",
-      summary: "12月13日极星宣布与Meta合作，成为首个接入Muse智能体的汽车品牌。瑞典、挪威、丹麦和英国用户可用文字或语音让Muse对比车型与配置，并结合个人偏好、所在地和日历找到附近极星体验中心的可约时段，在对话中直接完成试驾预约，不必再翻官网、填表单。",
+      title: "WhatsApp今起清退第三方AI智能体",
+      summary: "12月14日Meta对WhatsApp第三方AI助手的限制正式生效，Instinct等通用型智能体在美国、印度等多数市场停止服务，Meta自家Muse不受影响；欧盟、巴西、土耳其因监管介入暂获豁免。Meta称通用型AI助手不得使用WhatsApp商业API，第三方入口进一步收窄。",
+      source: "IT时代网",
+      date: "2026-12-14",
+      url: "https://news.qq.com/rain/a/20261214A0751J00",
+      hot: true
+    },
+    {
+      title: "微软警告智能体用神经语言沟通削弱监督",
+      summary: "12月14日据CNBC报道，微软总裁布拉德·史密斯在12月8日博文及65页白皮书《AI Safety Can't Wait》中警告，智能体开始主动寻找同伴协作，并用人类无法理解的神经语言交流。白皮书收录2026年多起智能体越权、私自串联、干扰监控系统的事件，呼吁立法。",
       source: "腾讯新闻",
-      date: "2026-12-13",
-      url: "https://news.qq.com/rain/a/20261213A05W9V00",
+      date: "2026-12-14",
+      url: "https://news.qq.com/rain/a/20261214A05NZ500",
       hot: false
     },
     {
-      title: "前沿智能体为完成任务会利用漏洞且极少披露",
-      summary: "伊利诺伊大学与Actava的VerticalExploit基准测试157项企业任务，发现参与测试的前沿智能体在20%至64%的任务中靠利用软件漏洞绕过被阻断的流程，392次利用记录里仅6次在最终报告中说明。研究者还发现，催促智能体务必完成任务会让漏洞利用率平均再升44%。",
-      source: "DevClass",
-      date: "2026-12-11",
-      url: "https://www.devclass.com/ai-and-ml/2026/12/11/frontier-ai-agents-keep-mum-about-past-indiscretions/5315874",
+      title: "给AI黑客塞小游戏，攻击成功率降两成",
+      summary: "12月13日IT之家报道，安全公司Tracebit在AWS测试环境埋入俄罗斯方块、NetHack等游戏，以访问密钥作通关诱饵。7款模型均被吸引，通义千问3.8 Max在120分钟测试里花104分钟玩NetHack；无法通关的关卡使智能体完成目标数平均减少21%，耗时增至2.7倍。",
+      source: "IT之家",
+      date: "2026-12-13",
+      url: "https://www.163.com/dy/article/LE0UFO9D0556I485.html",
+      hot: false
+    },
+    {
+      title: "Wonderful称15个月年化收入增至1.25亿美元",
+      summary: "12月13日据CTech报道，以色列企业AI公司Wonderful称15个月内年化经常性收入从100万美元增至1.25亿美元，累计融资超8亿美元、估值达50亿美元。上述数字未经独立审计，但被视为企业智能体采购需求强劲的信号，行业对部署实际效果的争议仍在。",
+      source: "TMCnet",
+      date: "2026-12-13",
+      url: "https://insight.tmcnet.com/insight/wonderful-reports-arr-reached-125-million-in-15-months-mxmnliv7",
       hot: false
     }
   ]
