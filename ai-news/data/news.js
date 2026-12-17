@@ -1,94 +1,86 @@
 window.NEWS_DATA = {
-  updatedAt: "2026-12-16T12:50:11+08:00",
+  updatedAt: "2026-12-17T19:06:06+08:00",
   domestic: [
     {
-      title: "火山引擎发布Managed Agents，豆包工作日活破1200万",
-      summary: "12月16日火山引擎Force原动力大会在上海举行，发布Managed Agents等产品。豆包工作上线4个月日活破1200万，与飞书企业客户ARR合计超65亿元；豆包大模型日均Token调用量达400万亿，AI同事已进入2000多家企业，字节大模型业务ARR超500亿元。",
-      source: "腾讯新闻",
-      date: "2026-12-16",
-      url: "https://news.qq.com/rain/a/20261216A08Z5I00",
+      title: "火山引擎发布知识引擎veKnow，披露多行业Agent落地数据",
+      summary: "12月17日火山引擎在Force大会期间举办Agent论坛，发布知识引擎veKnow，把企业分散的文档、数据库与聊天记录编译为Agent执行依据。会上披露，泰国Dairy Queen上线后外卖取消损失降低45.5%，四川航空客服日均接通量提升约2.5倍。",
+      source: "新华网",
+      date: "2026-12-17",
+      url: "https://www.news.cn/tech/20261217/f1347286b24543b5bf271d72255bc8f4/c.html",
       hot: true
     },
     {
-      title: "百度文心智能体平台宣布12月31日停运",
-      summary: "12月16日消息，百度文心智能体平台发布停服公告，将于2026年12月31日0点停止运营，届时用户创建的智能体、插件、工作流与知识库均无法使用，需提前备份迁移，账户收益也需尽快提现。该平台今年8月31日已关闭智能体与工作流创建入口。",
-      source: "IT之家",
-      date: "2026-12-16",
-      url: "https://www.ithome.com/1/042/616.htm",
+      title: "无问芯穹发起EvoInf开源社区，开源三大Agent项目",
+      summary: "12月17日无问芯穹发起开源社区EvoInf，首批开源EvoKernel、EvoInfer、EvoEngine三个基础设施优化Agent项目，并完成昇腾、沐曦、海光、摩尔线程四大国产芯片平台Day0适配，在GLM-5.3-Flash单并发场景实现2.2至4.2倍端到端加速。",
+      source: "央广网",
+      date: "2026-12-17",
+      url: "https://www.cnr.cn/tech/techgd/20261217/t20261217_527907579.shtml",
       hot: false
     },
     {
-      title: "华为云联合Soul、元汐发布AI硬件与智能体方案",
-      summary: "12月15日，华为云、Soul与元汐联合发布多场景交互AI硬件解决方案，首款终端为AI陪伴硬件元力星星。方案由华为云提供昇腾算力与企业级智能体平台智果AgentArts，Soul提供实时双工语音引擎，面向文娱、消费、文旅与汽车行业输出智能体能力。",
-      source: "经济参考网",
-      date: "2026-12-15",
-      url: "https://www.jjckb.cn/20261215/474acdd451aa428bb6f4f24ffab0a004/c.html",
+      title: "芯原股份推出DSP代码智能体ZSPAgent",
+      summary: "12月17日芯原股份发布ZSPAgent，面向第五代ZSP DSP IP，把大语言模型与DSP架构知识库结合，可根据自然语言指令或参考C函数自动生成并优化DSP代码，再经编译与逐位一致性验证。该工具不绑定特定模型，可部署在客户自有设施，降低DSP开发门槛并提升代码性能。",
+      source: "证券时报网",
+      date: "2026-12-17",
+      url: "https://www.stcn.com/article/detail/4384620.html",
       hot: false
     },
     {
-      title: "360推出企业级主权AI操作系统，统一管理智能体",
-      summary: "12月15日360集团推出企业级主权AI操作系统，把算力、模型、智能体、知识与安全治理纳入统一体系，支持企业自主部署并按自身规则运行。系统已在医疗、交通、制造、政务等七大行业落地，某三甲医院医保AI工作台违规识别准确率达95%，审核效率提升至10倍。",
+      title: "阿里Qoder入选Forrester智能体开发平台领导者",
+      summary: "12月17日Forrester发布智能体开发平台报告，阿里Qoder入选领导者阵营，为唯一中国厂商。Qoder覆盖主应用、IDE与CLI等形态，统一使用Qoder Harness与Agent SDK内核；本月初上线的Bot功能可让用户零门槛配置全天候自主协作的AI团队。",
       source: "腾讯新闻",
-      date: "2026-12-15",
-      url: "https://news.qq.com/rain/a/20261215A0EG9C00",
+      date: "2026-12-17",
+      url: "https://news.qq.com/rain/a/20261217A08UD600",
       hot: false
     },
     {
-      title: "星曜同谐完成数亿元融资，押注人本交互基座模型",
-      summary: "12月15日，北京星曜同谐宣布连续完成天使轮与天使+轮数亿元融资，蓝驰创投、顺为资本参与，蚂蚁集团领投天使+轮。资金将用于人本交互基座模型与人本数据引擎研发，目标是让个人智能体长期理解用户状态与潜在需求，实现在跨终端、跨场景中复用。",
-      source: "新京报",
-      date: "2026-12-15",
-      url: "https://www.bjnews.com.cn/detail/1797334937129184.html",
-      hot: false
-    },
-    {
-      title: "蚂蚁灵光入选QuestMobile个人智能体代表案例",
-      summary: "12月15日QuestMobile发布年度报告，把个人智能体列为AI应用演进核心方向，蚂蚁灵光App入选国内代表案例。报告称灵光周活用户已突破560万，跻身AI原生App前十；灵光2.0上线两周累计托管事务超300万项、执行任务超1100万次，用户规模突破2000万。",
-      source: "腾讯新闻",
-      date: "2026-12-15",
-      url: "https://news.qq.com/rain/a/20261215A0DVE300",
+      title: "腾讯Chatterfly上线iOS版，语音指令可跨应用执行",
+      summary: "12月17日腾讯AI语音助手Chatterfly上线iOS版，无需邀请码即可下载。产品接入微信、QQ、企业微信、腾讯文档、QQ邮箱等应用，能识别口语意图并生成规范文本，也支持用语音发起联网搜索、内容创作与信息摘要，结果直接回填当前输入框，内置多类办公写作Skill。",
+      source: "中关村在线",
+      date: "2026-12-17",
+      url: "https://ai.zol.com.cn/1285/12852042.html",
       hot: false
     }
   ],
   overseas: [
     {
-      title: "Anthropic内部同时运行4.3万个智能体，约为员工8倍",
-      summary: "12月15日Anthropic发布内部报告称，截至10月公司约5300名员工对应约4.3万个Claude智能体同时运行，复杂开放任务处理比例从3月的5%升至41%。10月内部超99%的信息由智能体收发，主代码库超90%合并变更由智能体编写，团队协作成为效率提升关键。",
-      source: "腾讯新闻",
-      date: "2026-12-16",
-      url: "https://news.qq.com/rain/a/20261216A06SIV00",
+      title: "谷歌发布网络安全模型Gemini Titanium，仅向审核伙伴开放",
+      summary: "12月17日谷歌发布网络安全模型Gemini Titanium，用于漏洞发现、渗透测试与恶意软件逆向。Chrome团队用CodeMender在Chromium发现140个未知漏洞；48小时测试中研究人员发现超100个零日漏洞。仅通过Fairwind Beacon向审核伙伴开放。",
+      source: "中新经纬",
+      date: "2026-12-17",
+      url: "https://www.jwview.com/jingwei/html/12-17/701024.shtml",
       hot: true
     },
     {
-      title: "谷歌发布Gemini 4科研成果，Antigravity加速发现",
-      summary: "谷歌DeepMind 12月15日公布Gemini 4科研应用成果，研究人员借智能体平台Antigravity调用模型，在量子物理证明、蛋白质结构预测、酶设计与开源仿真软件优化上取得进展。酶设计中约三分之一改造版本固碳速度快于天然酶，最高快1.37倍。",
+      title: "Anthropic联手Arm推进物理AI硬件标准MHS",
+      summary: "12月16日Anthropic与Arm、HHMI珍利亚园区扩大模型硬件标准MHS，让AI智能体经统一接口安全操控传感器、机器人等设备。英飞凌、恩智浦推进芯片兼容，优傲机器人演示用智能体编写机器人程序，AWS将在Strands Agents中原生支持，甲骨文加入预览，标准计划开源。",
+      source: "中国财经报网",
+      date: "2026-12-17",
+      url: "https://www.cfen.com.cn/cjkx/202612/t20261217_920570.html",
+      hot: false
+    },
+    {
+      title: "Databricks融资40亿美元，推出Unity Ontology",
+      summary: "12月16日Databricks完成40亿美元融资，估值2360亿美元，年化营收超80亿美元、同比增长超70%。资金投向自主智能体Genie与开放上下文层Unity Ontology，后者让不同平台智能体通过统一MCP理解企业数据与业务定义，并随Unity Catalog开源。",
+      source: "东方财富网",
+      date: "2026-12-17",
+      url: "https://finance.eastmoney.com/a/202612173957835881.html",
+      hot: false
+    },
+    {
+      title: "智能体安全公司Cyera融资10亿美元，估值200亿",
+      summary: "12月16日智能体安全公司Cyera完成10亿美元融资，估值达200亿美元，较6月120亿美元增长约67%，Cyberstarts领投，高盛、Accel、红杉、黑石参投。Omni平台实时判断是否允许智能体对特定数据执行操作，Agent Guardian提供活动可见性与运行时控制。",
       source: "腾讯新闻",
-      date: "2026-12-16",
-      url: "https://news.qq.com/rain/a/20261216A0567G00",
+      date: "2026-12-17",
+      url: "https://news.qq.com/rain/a/20261217A09I0700",
       hot: false
     },
     {
-      title: "OpenAI提议设美国联邦AI监管机构，为最强模型设上限",
-      summary: "12月15日OpenAI提议美国设立专门联邦AI监管机构，为最强AI系统划定能力上限并设安全检查点，开发者通过审查才能推进下一阶段研发，机构有权检查研发过程并叫停未达标项目。公司同时提议设配套国际机构推动共同安全标准，具体权责仍待政府确定。",
-      source: "IT之家",
-      date: "2026-12-16",
-      url: "https://www.ithome.com/1/042/531.htm",
-      hot: false
-    },
-    {
-      title: "Sakana AI开源编程智能体Sakana Code",
-      summary: "12月15日Sakana AI开源编程智能体Sakana Code，核心引擎与命令行工具以Apache 2.0协议在GitHub公开，同时发布编排模型Fugu Max v2并设为默认。控制循环、工具集与提示词均可替换，官方称搭配该模型在五项基准平均解决率达75.4%。",
-      source: "TPS Report",
-      date: "2026-12-15",
-      url: "https://tpsreport.news/news/sakana-code-open-source-agent-harness-fugu-max-v2",
-      hot: false
-    },
-    {
-      title: "英伟达开源首款决策模型Nemotron 3.5 Decision",
-      summary: "12月15日英伟达发布首款开放权重决策模型Nemotron 3.5 Decision，参数80亿，支持免费下载与自有数据后训练。它直接输出各选项概率而非逐字生成，用于智能体动作前安全检查、任务路由与工单分拣，单次决策中位延迟约18毫秒，SAP、ServiceNow等已采用。",
-      source: "IT之家",
-      date: "2026-12-16",
-      url: "https://m.ithome.com/html/1042532.htm",
+      title: "美国四州总检察长起诉OpenAI等，要求暂停模型开发",
+      summary: "12月16日美国罗德岛、肯塔基、新墨西哥和新罕布什尔四州总检察长起诉OpenAI、Anthropic、谷歌、Meta、SpaceX等企业，指控其在缺乏安全保障下开发高风险AI，构成异常危险活动。诉方不索赔金钱，请求法院发布禁令，在独立监督确认安全前暂停新模型训练与发布。",
+      source: "中国网财经",
+      date: "2026-12-17",
+      url: "https://finance.china.com.cn/industry/company/20261217/6330468.shtml",
       hot: false
     }
   ]
