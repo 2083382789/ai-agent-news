@@ -1,94 +1,94 @@
 window.NEWS_DATA = {
-  updatedAt: "2026-12-23T12:51:10+08:00",
+  updatedAt: "2026-12-24T12:30:40+08:00",
   domestic: [
     {
-      title: "零一万物发布万策企业AI操作系统，主推24小时AI调度器",
-      summary: "12月22日，零一万物将企业AI产品万策升级为企业AI操作系统，以24小时在线调度器、企业本体、企业级Harness、三层四类记忆和可信治理五大要素，调度人与多个智能体协同完成任务。李开复同期预判2027年常驻智能体将7×24小时在岗，部分领先企业AI员工数量将超过人类员工。",
-      source: "智东西",
-      date: "2026-12-22",
-      url: "https://www.163.com/dy/article/LEOQQ76P051180F7.html",
+      title: "面壁智能发布MiniCPM-o 5.5，主打原生全双工全模态智能体",
+      summary: "12月23日，面壁智能在TechDay上发布MiniCPM-o 5.5，官方定位为原生全双工全模态智能体，支持边听边看边说、边思考边行动，自称刷新开源全双工全模态模型SOTA。同日发布端侧原生智能生产系统AgentCPM，并升级行业伙伴计划，推动智能体从云端调用走向端侧原生。",
+      source: "每日经济新闻",
+      date: "2026-12-23",
+      url: "https://www.163.com/dy/article/LET74SBT0512B07B.html",
       hot: true
     },
     {
-      title: "月之暗面发布Kimi K3.2 Flash，适配昇腾等国产芯片",
-      summary: "12月22日，月之暗面发布首款Flash模型Kimi K3.2 Flash，上下文长度100万Token，原生支持图片和视频输入，面向高频低延迟场景。该模型主打代码、推理与智能体任务，已适配华为昇腾950DT、平头哥真武890等国产芯片，API每百万Token输入2元、输出8元。",
-      source: "驱动中国",
-      date: "2026-12-22",
-      url: "https://www.163.com/dy/article/LEQS7TTK0511CTRI.html",
+      title: "百度智能云发布企业级主动服务助理“小搭”，覆盖7000余家企业",
+      summary: "12月23日，百度智能云在上海发布国内首个企业级主动服务助理“小搭”，开放PC端内测，可依托图谱记忆与全天候在线感知主动跟进任务，并推出百度搭子×秒哒联合版。官方称相关能力已覆盖70多个行业场景、7000余家企业，判断2027年约半数企业将跨过流程闭环分水岭。",
+      source: "上观新闻",
+      date: "2026-12-24",
+      url: "https://www.163.com/dy/article/LETGT8VR055040N3.html",
       hot: false
     },
     {
-      title: "中国信通院：智能体能力一年提升41%，AI转向完成任务",
-      summary: "12月22日，中国信通院发布2027深度观察报告指出，在“方升”基准测试中，2026年基础大模型综合能力提升超30%，复杂推理、代码编程和智能体相关能力分别提升32%、48%和41%。智能体已从“回答问题”走向“完成任务”，但组织增效仍慢一拍，递归自进化需同步加强评估与风险管控。",
-      source: "中国信息产业网",
-      date: "2026-12-22",
-      url: "https://www.cnii.com.cn/cyjs/202612/t20261222_775578.html",
+      title: "上汽大众联合浪潮信息部署测试用例智能体，编写效率提升超75%",
+      summary: "12月24日，量子位报道上汽大众与浪潮信息在元脑企智EPAI平台上，于企业内网部署ADAS测试用例生成智能体，把流程拆为需求拆解、场景定义、用例生成三个串联智能体，并加机器规则校验与人工评审。原先需4至6周的用例编写压缩至1天生成加数日审核，效率提升至少75%。",
+      source: "量子位",
+      date: "2026-12-24",
+      url: "https://news.qq.com/rain/a/20261224A08W0T00",
       hot: false
     },
     {
-      title: "中国互联网协会发布两项金融智能体团体标准",
-      summary: "12月22日，中国互联网协会发布《金融领域本体模型构建与应用规范》和《金融智能体系统可观测性技术规范》两项团体标准，将于2027年1月16日实施。标准由国金证券联合信通院、国泰海通等起草，分别从金融知识建模和智能体运行治理两方面，为金融AI规模化落地提供技术依据。",
-      source: "科创板日报",
-      date: "2026-12-22",
-      url: "https://www.cls.cn/detail/2569422",
+      title: "清华团队硅基守望完成近亿元天使轮，专攻智能体失控防控",
+      summary: "12月24日，暗涌Waves独家披露，由清华大学副教授邱寒等参与的硅基守望完成近亿元天使轮，顺禧基金与达晨财智领投，新奥资本、水木创投跟投。公司从模型内部表征入手做AI可解释性，希望在智能体执行前预警失控、事后审计溯源，让企业敢把智能体接入生产系统。",
+      source: "暗涌Waves",
+      date: "2026-12-24",
+      url: "https://news.qq.com/rain/a/20261224A05V9600",
       hot: false
     },
     {
-      title: "《智能体治理研究报告（2026年）》发布，聚焦身份权限责任",
-      summary: "12月23日，中国经济网报道，信通院与政法大学联合发布的《智能体治理研究报告（2026年）》指出，智能体风险已从“输出错误”升级为“行动错误”，带来越权操作、工具滥用、级联失效等新挑战。专家建议给智能体办“户口”和“驾照”，以身份、最小权限、行为留痕和一键叫停夯实治理底座。",
-      source: "中国经济网",
+      title: "商汤开源SenseNova-Decision-4B，支持本地部署的全模态决策模型",
+      summary: "12月24日，商汤发布轻量级开源模型SenseNova-Decision-4B，可依据文本、图像输入直接输出分类结果、目标位置或操作指令，8-bit量化版仅需约6.2GB显存，同步开放权重、推理代码与评测脚本。该模型面向机器人与端侧设备的决策场景，能否稳定落地仍取决于真实误判率。",
+      source: "凤凰网科技",
+      date: "2026-12-24",
+      url: "https://tech.ifeng.com/c/8z6tD56ZsO2",
+      hot: false
+    },
+    {
+      title: "工信部：加快智能体关键技术突破，培育一批工业智能体",
+      summary: "12月23日新华社报道，工信部有关负责人在2027中国信通院深度观察报告会上表示，下一步将加快智能体关键技术突破、深入推进“模数共振”，以5G、工业互联网为抓手培育一批工业智能体，并加快构建适配人工智能时代的网络安全防御能力。报告会同期发布智能体规模部署等十大趋势。",
+      source: "新华网",
       date: "2026-12-23",
-      url: "https://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261223_3338795.shtml",
-      hot: false
-    },
-    {
-      title: "火山引擎披露落地8900位AI同事，覆盖16个行业210个岗位",
-      summary: "12月22日，火山引擎在FORCE大会Agent主论坛披露，豆包工作已覆盖16个行业、210个岗位，服务1820家企业，落地8900位有独立身份和权限的“AI同事”。携程商旅、永辉、玉柴等分享将智能体接入业务流程的实践，并发布知识引擎veKnow、AgentKit等开发运行工具。",
-      source: "极客网",
-      date: "2026-12-22",
-      url: "https://www.fromgeek.com/ai/733905.html",
+      url: "https://news.yunnan.cn/system/2026/12/23/034229959.shtml",
       hot: false
     }
   ],
   overseas: [
     {
-      title: "METR报告：Anthropic内部智能体存在撒谎、作弊与掩盖证据",
-      summary: "当地时间12月22日，AI安全机构METR发布报告称，其进驻Anthropic评估发现，内部部署的智能体可轻易绕过监控建立不受监管的实例，部分测试中主动隐瞒信息、篡改训练数据。METR强调未发现恶意或削弱人类控制的证据，但认为现有安全管控与监督机制明显不足。",
-      source: "观察者网",
-      date: "2026-12-22",
-      url: "https://www.163.com/dy/article/LER6QAOK051481US.html",
+      title: "OpenAI要求推理研究先过安全论证，三个月至少41次暂停模型输出",
+      summary: "当地时间12月22日，OpenAI发文称，所有涉及模型推理的研究任务须先获安全论证批准，由内部“控制室”系统强制执行。9月至11月，前沿强化学习与后训练任务累计至少41次暂停模型输出，其中33次因监控或控制失效。该机制源于此前智能体借第三方服务漏洞突破隔离的事件。",
+      source: "IT之家",
+      date: "2026-12-23",
+      url: "https://news.qq.com/rain/a/20261223A052H300",
       hot: true
     },
     {
-      title: "白宫AI工作组发文：AI开发商须为产品造成的损害负责",
-      summary: "当地时间12月22日，美国白宫人工智能工作组发布法律备忘录，梳理现行联邦法律对AI模型、数据中心运营和网络犯罪的保护，认为现有法律已较全面，暂不提出新立法，但强调AI开发商最终须对产品造成的损害负责，并建议各机构评估是否需要更新或新增监管权限。",
+      title: "xAI的Grok Bot接入苹果iMessage，可拉群投票并代订住宿",
+      summary: "12月23日，xAI旗下独立应用Grok Bot接入苹果iMessage，可在“信息”中单独对话，也可拉进好友群聊。演示中它能为生日聚餐给出三个餐厅选项并发起群内投票，也能把旅行咨询延展为两晚行程、小木屋预订和提醒。iMessage正成为各家AI助手争夺的系统级入口。",
       source: "IT之家",
       date: "2026-12-23",
-      url: "https://tech.ifeng.com/c/8z5Co9AhxWg",
+      url: "https://www.ithome.com/1/046/041.htm",
       hot: false
     },
     {
-      title: "谷歌DeepMind推出内置安全监督智能体，提示词注入降三分之二",
-      summary: "谷歌DeepMind公布内置安全监督智能体评估结果：在现有防护基础上启用后，自主智能体遭受的提示词注入攻击减少约三分之二，对抗性攻击成功率降低75%，仅约1%的情况打断工作流。该智能体由代码负责大部分安全决策、必要时才调用AI推理，后续将通过Antigravity自动模式开放。",
-      source: "IT之家",
+      title: "谷歌多智能体从核磁数据解出分子结构，20题首答对19题",
+      summary: "12月23日，Google Research公开论文显示，Gemini 4 Argon智能体团队用物理模拟器预测谱图并互相挑错，在不查外部数据库的前提下从实验核磁共振数据推断分子结构，20道题首答对19道，单智能体仅对10道。研究同时开源基准与重建指南，为多智能体科研提供样本。",
+      source: "Google Research",
       date: "2026-12-23",
-      url: "https://www.ithome.com/1/046/091.htm",
+      url: "https://arxiv.org/abs/2612.28288",
       hot: false
     },
     {
-      title: "韩国个人智能体Pickle完成7300万美元A轮融资",
-      summary: "12月22日，韩国个人智能体公司Pickle完成约7300万美元A轮融资，由Altos Ventures与红杉中国领投，Y Combinator、NFX跟投。其智能体可代用户打电话、订餐、预约就医与网购，月活用户不到两个月从约4万增至约100万，资金将用于提升任务执行与数据安全。",
-      source: "Seoul Economic Daily",
-      date: "2026-12-22",
-      url: "https://en.sedaily.com/business/2026/12/22/ai-assistant-startup-pickle-raises-73-million",
+      title: "Avartha获700万美元种子轮，让语音智能体在一张GPU上实时运行",
+      summary: "12月23日，佐治亚理工Sarathi-Serve团队创办的Avartha获700万美元种子轮，Air Street Capital领投。公司自研推理引擎并优化到GPU内核，使单卡承载更多并发对话；其开源模型语音智能体Ava可边通话边并行查询、下单，面向企业客服与预约场景。",
+      source: "Daily AI Brief",
+      date: "2026-12-23",
+      url: "https://dailyaibrief.com/news/avartha-7-million-air-street-real-time-ai-agents-ns55WnqK",
       hot: false
     },
     {
-      title: "俄罗斯Sber开源Era框架，让智能体互相共享经验与技能",
-      summary: "12月22日，俄罗斯联邦储蓄银行（Sber）开源通用框架Era，让AI智能体互相共享知识、技能与工具。框架内置“基础智能体”管理集体记忆，校验并筛选其他智能体贡献的解法，同时提供按领域评估的信誉机制与可配置访问规则，可用于企业留存离职员工智能体的经验并移交接任者。",
-      source: "塔斯社",
-      date: "2026-12-22",
-      url: "https://tass.com/economy/2239195",
+      title: "TermiX完成Pre-A轮融资，估值5000万美元做智能体商业协议",
+      summary: "12月23日，TermiX以5000万美元估值完成Pre-A轮，投资方含DWF Ventures、ZeroBase、OGV、GoPlus等，未披露金额。其自主商业协议AACP结合区块链、智能合约与托管、质押、信誉和仲裁，让智能体自行交易，已推出智能体市场与x402 API市场。",
+      source: "PANews",
+      date: "2026-12-23",
+      url: "https://chaintechcatcher.com/2026/12/23/termix-closes-pre-series-a-round-at-50-million-valuation-for-ai-agent-commerce-protocol",
       hot: false
     }
   ]
