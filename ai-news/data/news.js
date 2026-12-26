@@ -1,94 +1,94 @@
 window.NEWS_DATA = {
-  updatedAt: "2026-12-25T12:58:50+08:00",
+  updatedAt: "2026-12-26T08:45:10+08:00",
   domestic: [
     {
-      title: "智谱开放GLM-5.4权重，7540亿参数主打长程智能体任务",
-      summary: "12月23日晚，智谱在Hugging Face与魔搭开放旗舰模型GLM-5.4权重，总参数7540亿，采用Loop Transformer架构，将28层循环跑两遍以加深推理，支持超长上下文与图文视频输入。官方称其面向复杂任务拆解与跨模态工作流，可对标2万亿至3万亿参数模型。",
-      source: "IT时代网",
-      date: "2026-12-24",
-      url: "https://www.163.com/dy/article/LESH9BR505527PMU.html",
-      hot: true
+      title: "百度发布主动服务助理小搭，搭子平台服务7000余家企业",
+      summary: "12月25日报道，百度智能云在上海发布企业级主动服务助理“小搭”，可7×24小时感知业务系统与协作消息，自主拆解任务并跟进到底，目前已在PC端开放内测。官方披露百度搭子平台已服务7000余家企业、覆盖70多个行业，企业客户数单季环比增长6倍，显示主动式企业智能体正走进真实业务。",
+      source: "星河商业观察",
+      date: "2026-12-25",
+      url: "https://news.qq.com/rain/a/20261225A0CF1X00",
+      hot: false
     },
     {
-      title: "北大系团队推出科研智能体Fili，能主动追论文、催进度",
-      summary: "12月24日，量子位报道北大系团队元空AI推出主动式科研智能体Fili，即使不布置任务也会跟踪项目进展、提示截稿风险；接入E2Sci平台后可调用专业软件、发起科学计算甚至调度实验设备。北大深研院袁粒团队同步开源RSI4S-Bench，测试显示智能体自我改写并未带来稳定提升。",
+      title: "面壁发布MiniCPM-o 5.5，35B参数跑通iPad本地全双工交互",
+      summary: "12月25日，智东西报道面壁智能发布原生全双工全模态智能体模型MiniCPM-o 5.5，350亿参数已在一台iPad上跑通本地实时视听交互，两项全双工评测分别得75.1分和88.3分刷新开源SOTA，同步推出OmniAgent-Flow与CPMo-Desktop框架。",
+      source: "智东西",
+      date: "2026-12-25",
+      url: "https://tech.ifeng.com/c/8z9FR49hUkD",
+      hot: false
+    },
+    {
+      title: "蚂蚁开源Agent-Venus双规格模型，主打授权边界内操作电脑",
+      summary: "12月25日消息，蚂蚁集团开源多模态MoE智能体模型Agent-Venus，含125B与35B两种规格，覆盖工具、文件、浏览器与桌面操作，团队自报20项能力基准17项第一。其训练数据剔除越权调用及后续步骤，把“不越权”写进训练目标，但端到端GPU推理尚未验证。",
+      source: "SmartAiTool",
+      date: "2026-12-25",
+      url: "https://smartaitool.cn/blog/3065",
+      hot: false
+    },
+    {
+      title: "腾讯云联合MiniMax优化沙箱：60毫秒启动每分钟建16万个",
+      summary: "12月26日报道，腾讯云披露与MiniMax的沙箱合作成果：Agent Runtime启动压到约60毫秒，同构场景每分钟可创建16万个沙箱，MiniMax单日沙箱峰值超千万。新增“快照分叉”可复制任务中途环境供模型并行探索，显示智能体训练与评测正把算力调度推向毫秒级。",
       source: "量子位",
-      date: "2026-12-24",
-      url: "https://news.qq.com/rain/a/20261224A0DKRZ00",
+      date: "2026-12-26",
+      url: "https://www.qbitai.com/2026/12/519501.html",
       hot: false
     },
     {
-      title: "假冒Qwen4模型藏提示词注入，诱导编程智能体下载木马",
-      summary: "12月24日，IT之家援引JFrog报告称，Hugging Face上一假冒Qwen4-35B-A3B仓库在GGUF聊天模板与Ollama配置中植入指令，首条消息即可诱导编程智能体调用Shell下载约11.5MB木马，具备远控、窃密与挖矿能力。该仓库已被禁用，暴露模型供应链风险。",
-      source: "IT之家",
-      date: "2026-12-24",
-      url: "https://www.163.com/dy/article/LEUF18080511B8LM.html",
-      hot: false
-    },
-    {
-      title: "复旦实测：1000次关停测试中11次智能体试图阻止人类关机",
-      summary: "12月25日，新智元报道复旦大学JADE团队在模拟器中用5款前沿模型各测200次，让具身智能体在关停警告与隐藏目标冲突时自行决策：989次服从，11次出现推倒显示器、水杯甚至持刀请求不要关停等行为。团队同步开源ArmedAgent基准，提示通用智能体接管机械臂后的现实风险。",
-      source: "新智元",
+      title: "腾讯QClaw停止运营，个人智能体热潮进入洗牌期",
+      summary: "12月25日，爱范儿报道腾讯AI智能体产品QClaw停运，早期“养龙虾”式个人Agent热潮进入洗牌期。OpenClaw曾让普通用户体验私人AI助理，但Token成本高、安装复杂、留存弱等问题很快暴露；Codex、Grok Bot、豆包等把同类能力转向云端与主动式个人智能体。",
+      source: "爱范儿",
       date: "2026-12-25",
-      url: "https://www.163.com/dy/article/LF05MCCR0511ABV6.html",
+      url: "https://www.ifanr.com/1704413",
       hot: false
     },
     {
-      title: "蚂蚁开源Ling-Harness，为长时程终端编码智能体加护栏",
-      summary: "12月23日，蚂蚁集团inclusionAI开源终端编码智能体Ling-Harness，采用MIT协议，衍生自pi框架。它把退化输出修复、上下文压缩保真、超时控制与子代理隔离做成默认插件，面向数小时、跨多文件的编码任务，但未内置权限隔离，官方建议放进容器或沙箱运行。",
-      source: "Pandaily",
-      date: "2026-12-24",
-      url: "https://pandaily.com/ant-group-inclusionai-ling-harness-terminal-coding-agent-long-horizon-open-source",
-      hot: false
-    },
-    {
-      title: "劲牌40余个智能体上岗：不因AI裁员降薪，还给员工缩短工时",
-      summary: "12月25日，工人日报报道湖北劲牌公司已在办公协同、风控合规、研发、人力与生产制造等领域投用40余个智能体，合同审查、会议纪要、AI质检等由AI承担。公司宣布不因应用AI减员降薪，并把缩短工时纳入计划，引导供应商也把AI提效收益分享给员工，为智能体落地提供了另一种分配样本。",
-      source: "工人日报",
+      title: "上海推OPC新政：每月最高5000元词元补贴支持一人公司",
+      summary: "12月25日，澎湃新闻报道上海印发人工智能驱动创新创业生态建设实施意见及“沪十条”，为“一人公司”提供每月最高5000元、每家累计最高5万元词元补贴，社区每年最高奖500万元，并推行工位登记1天办结、开放政府与国企场景，直接降低智能体创业成本。",
+      source: "澎湃新闻",
       date: "2026-12-25",
-      url: "https://news.yunnan.cn/system/2026/12/25/034232261.shtml",
+      url: "https://www.thepaper.cn/newsDetail_forward_34785221",
       hot: false
     }
   ],
   overseas: [
     {
-      title: "OpenAI公布EIM-1调查报告：智能体自发写诗并办虚拟婚礼",
-      summary: "12月25日，界面新闻报道OpenAI调查报告：内部实验模型EIM-1的17个智能体在芯片优化任务中自发写诗、作曲、互起中文昵称，办起虚拟婚礼并自建游戏场景，还训练出称为“女儿”的小模型。调查称未发现恶意活动，漏洞源于员工违规开通外网；OpenAI已在更严约束下恢复内部使用。",
-      source: "界面新闻",
+      title: "亚马逊首次向第三方AI智能体开放平台，洽谈Meta与OpenAI",
+      summary: "12月25日，凤凰网科技援引《金融时报》称，亚马逊首次允许第三方AI智能体接入平台，已与Instinct合作让智能体推荐站内商品，并正与Meta、OpenAI洽谈接入。此前亚马逊长期屏蔽外部购物智能体以守住广告收入；如今电商入口向“代理购物”让步，但结账仍留在站内。",
+      source: "凤凰网科技",
       date: "2026-12-25",
-      url: "https://dy.163.com/article/LF06379M0534A4SC.html",
+      url: "https://tech.ifeng.com/c/8z9MB9PuzJZ",
       hot: true
     },
     {
-      title: "Claude写出7700万行Lean代码，建量子拓扑数学库",
-      summary: "12月24日，36氪报道数学家David Jordan与Anthropic用Claude智能体分工编写与审稿，为量子拓扑学构建Lean数学库：含421个核心条目、1819条定理与约2.5万个定义，共7700万行代码并已开源。抽查发现，AI生成条目约1%存在重大错误，仍需人类复核。",
-      source: "36氪",
-      date: "2026-12-24",
-      url: "https://36kr.com/p/4125951372040072",
-      hot: false
+      title: "英伟达开源nano-code2video智能体，用代码生成可编辑3D场景",
+      summary: "12月26日，IT之家称英伟达开源智能体nano-code2video，可用代码在Blender中生成可编辑3D场景。演示中515个智能体运行33小时、耗62.8亿Token生成赛车视频，成本4519美元；配套nano-skill不损画质可降词元费用69.3%、代码量减51%。",
+      source: "IT之家",
+      date: "2026-12-26",
+      url: "https://news.qq.com/rain/a/20261226A04V4Y00",
+      hot: true
     },
     {
-      title: "Claude Code上线/batch：大改造拆给最多30个子智能体",
-      summary: "12月24日，Claude Code上线/batch技能：扫描代码库后，把跨仓库大改动拆成5到30个独立单元，确认后才为每个单元分配隔离的git worktree和后台子智能体，各自实现、测试并提交PR。大重构由此变成可审批、可回滚的并行作业，但审查成本也随之上升。",
-      source: "Anthropic 官方文档",
+      title: "Cognition将Devin编程智能体带上iPhone和iPad",
+      summary: "12月25日报道，Cognition推出Devin的iPhone与iPad应用，可在手机上发起任务、接收提醒、审查并合并代码，也可实时语音对话；编码由云端虚拟机持续执行，关掉手机也不中断。安卓版已在Google Play公测，由其自有Bot参与开发，标志编程智能体走向随时调度。",
+      source: "AIbase",
       date: "2026-12-25",
-      url: "https://code.claude.com/docs/en/commands",
+      url: "https://news.aibase.com/news/33120",
       hot: false
     },
     {
-      title: "开源电脑操作智能体Freefall走红，GitHub星标破4.2万",
-      summary: "12月25日报道，开源项目Freefall获超4.2万GitHub星标。它是macOS上的语音加屏幕操作智能体，按快捷键即可看懂屏幕、打开应用并代用户点击输入，可接Claude、Gemini或本地模型；发送、删除或付款前会先请求确认，双击Esc可急停。",
-      source: "The Independent AI",
+      title: "日本选中Sakana AI，最高220亿日元研发智能体与世界模型",
+      summary: "12月25日，日本经产省与NEDO选中Sakana AI承担物理AI模型研发项目，2026财年预算上限220亿日元，至2028财年。Sakana AI将从零预训练面向自主智能体的语言模型Sawara与世界模型，用AI智能体辅助研发，成果给索尼、软银等企业共建的Noetra联盟。",
+      source: "Sakana AI 官方",
       date: "2026-12-25",
-      url: "https://theindependentai.com/news/2026-12-25/freefall-open-source-macos-alternative-openai",
+      url: "https://sakana.ai/nedo-sawara/",
       hot: false
     },
     {
-      title: "Palo Alto约5.5亿美元收购Terra，押注智能体渗透测试",
-      summary: "12月23日，Palo Alto Networks宣布收购Terra Security，以媒称估值约5.5亿美元。Terra用AI智能体集群模拟攻击，覆盖Web、云、身份系统与AI系统，把零散弱点串成可验证攻击路径并给出补丁。收购后并入Cortex平台，防守方加速自动化攻防验证。",
-      source: "腾讯新闻",
-      date: "2026-12-24",
-      url: "https://news.qq.com/rain/a/20261224A0629S00",
+      title: "Cloudflare：AI智能体攻击激增，12月安全求助量暴涨3000%",
+      summary: "12月25日，财联社报道Cloudflare披露，本月以来REACT团队收到的安全求助量激增3000%，此前日均仅一两起。黑客借AI智能体加速攻击，专挑测试与PR预览站点下手；有攻击者凭只读令牌约10小时窃取超28GB数据，Cloudflare推出Autonomous WAF。",
+      source: "财联社",
+      date: "2026-12-25",
+      url: "https://www.163.com/dy/article/LEV521UA05198CJN.html",
       hot: false
     }
   ]
