@@ -1,86 +1,94 @@
 window.NEWS_DATA = {
-  "updatedAt": "2026-12-28T07:30:01+08:00",
+  "updatedAt": "2026-12-29T07:30:02+08:00",
   "domestic": [
     {
-      "title": "多家支付机构银企直联端口遭AI入侵，单户被盗数百万",
-      "summary": "IT之家12月27日援引财新报道，多位支付行业人士称，50多家第三方支付机构的银企直连业务端口结算账户遭黑客借助AI工具入侵，个别企业账户资金被盗划数百万元，最近一波攻击发生在12月24日夜间。有机构回应称近期确实受到攻击。",
+      "title": "腾讯混元发布物理世界智能体 Hypa，可操控机器人",
+      "summary": "12月28日，腾讯混元公布物理世界智能体研究成果 Hypa（Hunyuan Physical Agent），探索将通用 AI 智能体从数字世界拓展至物理世界，并基于 Hy4 基座模型训练出面向机器人操作的 Hy4-Hypa 模型。",
       "source": "IT之家",
-      "date": "2026-12-27",
-      "url": "https://www.ithome.com/1/048/264.htm",
+      "date": "2026-12-28",
+      "url": "https://www.ithome.com/1/048/787.htm",
       "hot": true
     },
     {
-      "title": "智元机器人预告12月29日首发超拟人机器人NORA",
-      "summary": "IT之家12月27日消息，智元机器人当日发布预告，宣布将于12月29日14:30首发超拟人高阶智能机器人NORA，官方称其为“全球首个具身偶像”。从预告到首发仅隔两天，官方将“具身偶像”作为核心定位。",
+      "title": "Kimi K3.2 Flash 模型 API 上线，支持 5 档推理强度",
+      "summary": "12月28日，月之暗面宣布 Kimi K3.2 Flash 模型 API 正式上线 Kimi 开放平台，提供 5 档推理强度可选；该模型是月之暗面于 12 月 22 日推出的首个 Flash 模型。",
       "source": "IT之家",
-      "date": "2026-12-27",
-      "url": "https://www.ithome.com/1/048/237.htm",
+      "date": "2026-12-28",
+      "url": "https://www.ithome.com/1/048/778.htm",
       "hot": false
     },
     {
-      "title": "Claude Code之父：多Agent未涌现，好框架都在狂删Harness",
-      "summary": "量子位12月27日报道，Claude Code之父公开提出多项争议观点：多Agent并未出现所谓涌现效应，RAG检索不如直接把纯文本塞进上下文，好的Agent框架都在大幅删减Harness（脚手架），与当前主流框架堆叠组件的做法相反。",
+      "title": "MiniMax 公开 AI 管家 Bunny 架构，单窗口统筹 20 项任务",
+      "summary": "12月28日，据量子位报道，MiniMax 公开其 AI 管家产品 Bunny 的底层架构，可在同一个窗口中统筹 20 项并行任务，展示多任务并行调度的智能体系统设计思路。",
       "source": "量子位",
-      "date": "2026-12-27",
-      "url": "https://www.qbitai.com/2026/12/519770.html",
+      "date": "2026-12-28",
+      "url": "https://www.qbitai.com/2026/12/519897.html",
       "hot": false
     },
     {
-      "title": "OpenAI翁家翌用237行纯代码挑战神经网络",
-      "summary": "量子位12月27日报道，OpenAI研究员翁家翌提出一项仅237行纯代码的方案，被称“干翻”神经网络，颠覆了AI圈对神经网络的既有认知，该说法在技术社区引发讨论。",
-      "source": "量子位",
-      "date": "2026-12-27",
-      "url": "https://www.qbitai.com/2026/12/519778.html",
+      "title": "摩尔线程拟发布 MTT S6000 等新品，面向大模型训练推理",
+      "summary": "12月28日，摩尔线程公告称，拟在 12 月 29 日至 30 日于北京举行的 2026 MUSA 开发者大会上，发布应用于 AI 大模型训练、推理等场景的新产品，包括 MTT S6000 等多款新品。",
+      "source": "IT之家",
+      "date": "2026-12-28",
+      "url": "https://www.ithome.com/1/048/773.htm",
       "hot": false
     },
     {
-      "title": "对话北坡：2027年AI+芯片会像Vibe Coding一样爆发",
-      "summary": "量子位12月26日刊发与北坡的对话，对方判断2027年AI与芯片的结合会像Vibe Coding那样爆发。Vibe Coding指用自然语言驱动代码生成，这一比喻意味着软硬件协同的迭代速度将大幅加快。",
+      "title": "360 首次起底“打金”攻击，发布金融行业 AI 安全防护方案",
+      "summary": "12月28日，据量子位报道，360 首次起底“打金”类攻击手法，并发布金融行业专项 AI 安全防护方案，针对金融业务中 AI 应用面临的安全风险，提供相应的检测与防护能力。",
       "source": "量子位",
-      "date": "2026-12-26",
-      "url": "https://www.qbitai.com/2026/12/519644.html",
+      "date": "2026-12-28",
+      "url": "https://www.qbitai.com/2026/12/519893.html",
+      "hot": false
+    },
+    {
+      "title": "图灵量子发布 QuSlim 1.0，量子算法助降大模型推理成本",
+      "summary": "12月28日，图灵量子正式发布量子增强大模型压缩软件 QuSlim 1.0，将量子优化与量子机器学习方法引入大模型压缩，通过模型结构优化、能力恢复与多卡推理优化，降低部署资源需求、提升现有 GPU 算力利用效率。",
+      "source": "IT之家",
+      "date": "2026-12-28",
+      "url": "https://www.ithome.com/1/048/766.htm",
       "hot": false
     }
   ],
   "overseas": [
     {
-      "title": "Mistral AI确认云设施遭网络攻击，Vibe沙盒环境被入侵",
-      "summary": "IT之家12月28日消息，外媒报道称法国AI公司Mistral AI已开始通知客户，其云设施遭到网络攻击，未经授权的第三方访问了旗下Vibe助手的多个工作环境，被盗数据可能包括源代码和机密文件。",
+      "title": "Codex Cloud 上线 iPhone 实时预览，手机可边聊边做 App",
+      "summary": "北京时间 12 月 29 日凌晨，OpenAI 宣布为 Codex Cloud 新增 iPhone 与 iPad 应用实时预览功能，用户只需一部手机即可在 ChatGPT 中用自然语言描述并开发 iOS 应用，边试用边迭代，无需借助电脑。",
       "source": "IT之家",
-      "date": "2026-12-28",
-      "url": "https://www.ithome.com/1/048/271.htm",
-      "hot": false
-    },
-    {
-      "title": "Anthropic推出Claude Opus 5.6与Sonnet 5.6",
-      "summary": "据Yahoo Finance 12月26日报道，Anthropic在2026年12月发布Claude Opus 5.6与Sonnet 5.6，扩展了编码、空间推理与视觉能力，面向企业与安全场景的升级引发关注。",
-      "source": "Yahoo Finance",
-      "date": "2026-12-26",
-      "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-ant-claude-upgrades-mean-130907493.html",
+      "date": "2026-12-29",
+      "url": "https://www.ithome.com/1/048/819.htm",
       "hot": true
     },
     {
-      "title": "Meta明年上半年推企业AI智能体Muse for Enterprise",
-      "summary": "DigitalToday 12月27日援引The Information报道，Meta首席产品官透露将于2027年上半年推出面向大企业的AI智能体产品Muse for Enterprise，标志Meta借智能体切入企业软件市场。",
+      "title": "谷歌给 Gemini 数学能力上锁，触碰三条红线直接拒答",
+      "summary": "12 月 28 日，量子位报道称，谷歌对 Gemini 的数学能力做出限制：当提问触碰三条红线时，模型会直接拒答，不再输出答案。此举显示大模型厂商正对高风险学科能力收紧滥用防护。",
+      "source": "量子位",
+      "date": "2026-12-28",
+      "url": "https://www.qbitai.com/2026/12/519945.html",
+      "hot": false
+    },
+    {
+      "title": "微软 CEO 纳德拉：AI 智能体应配“急停开关”",
+      "summary": "12 月 28 日，微软 CEO 萨提亚·纳德拉表示，每个 AI 智能体都应被当作“内部风险”对象来管理，并配备急停开关（kill switch），以便在智能体自主执行任务时可随时叫停；值得注意的是，微软已在对外销售这类管控能力。",
+      "source": "Yahoo Finance",
+      "date": "2026-12-28",
+      "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-ceo-satya-nadella-wants-132240346.html",
+      "hot": false
+    },
+    {
+      "title": "Meta 将于 2027 上半年推出企业级 AI 智能体 Muse",
+      "summary": "12 月 27 日，据 The Information 报道，Meta 计划在 2027 年上半年推出面向大型企业的 AI 智能体产品 Muse for Enterprise，借此进入企业级 AI 市场，意味着其 AI 智能体业务从消费场景向企业客户延伸。",
       "source": "DigitalToday",
       "date": "2026-12-27",
       "url": "https://www.digitaltoday.co.kr/en/view/144082/meta-to-expand-into-enterprise-with-ai-agents-to-launch-muse-for-enterprise-in-h1-2027",
       "hot": false
     },
     {
-      "title": "微软用AI智能体重建Windows照片等应用，人工仍把关",
-      "summary": "wersm 12月27日报道，微软称AI智能体已参与重建Windows“照片”应用，并正在协助OneDrive与SharePoint团队开发软件，但最终结果仍需人工审核。",
-      "source": "wersm",
-      "date": "2026-12-27",
-      "url": "https://wersm.com/microsoft-ai-agents-build-windows-software/",
-      "hot": false
-    },
-    {
-      "title": "OpenAI再称证明强BSD猜想，距弱形式证明仅6天",
-      "summary": "IT之家12月27日消息，继6天前提出BSD猜想弱形式的证明后，OpenAI于当地时间12月25日在其GitHub数学仓库推送新预印本论文与配套文件，宣称证明了强BSD猜想（含首项非零系数公式）及更广泛结果。",
-      "source": "IT之家",
-      "date": "2026-12-27",
-      "url": "https://www.ithome.com/1/048/260.htm",
+      "title": "Anthropic 从 Claude Desktop 移除隐蔽模块，回应争议",
+      "summary": "12 月 28 日，据 Gizmodo 报道，在遭遇用户反弹后，Anthropic 从其 Claude Desktop 应用中移除一个隐蔽模块；该模块会识别运行设备的某些特征，官方称目的是防止未授权使用。",
+      "source": "Gizmodo",
+      "date": "2026-12-28",
+      "url": "https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174",
       "hot": false
     }
   ]
