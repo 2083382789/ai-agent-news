@@ -1,94 +1,94 @@
 window.NEWS_DATA = {
-  "updatedAt": "2026-12-29T07:30:02+08:00",
+  "updatedAt": "2026-12-30T07:30:02+08:00",
   "domestic": [
     {
-      "title": "腾讯混元发布物理世界智能体 Hypa，可操控机器人",
-      "summary": "12月28日，腾讯混元公布物理世界智能体研究成果 Hypa（Hunyuan Physical Agent），探索将通用 AI 智能体从数字世界拓展至物理世界，并基于 Hy4 基座模型训练出面向机器人操作的 Hy4-Hypa 模型。",
+      "title": "腾讯上线个人 AI 助手“小元”，支持点外卖叫车",
+      "summary": "据 IT之家 12 月 29 日消息，腾讯元宝团队打造的个人 AI 助手“小元”已于 12 月 25 日上架苹果 App Store，支持 iPhone、iPad 免费下载；安卓版 12 月 29 日上架小米、华为、vivo 等应用商店，目前仍需邀请码。用户一句话即可点外卖、叫车、订餐厅。",
       "source": "IT之家",
-      "date": "2026-12-28",
-      "url": "https://www.ithome.com/1/048/787.htm",
+      "date": "2026-12-29",
+      "url": "https://www.ithome.com/1/049/362.htm",
       "hot": true
     },
     {
-      "title": "Kimi K3.2 Flash 模型 API 上线，支持 5 档推理强度",
-      "summary": "12月28日，月之暗面宣布 Kimi K3.2 Flash 模型 API 正式上线 Kimi 开放平台，提供 5 档推理强度可选；该模型是月之暗面于 12 月 22 日推出的首个 Flash 模型。",
-      "source": "IT之家",
-      "date": "2026-12-28",
-      "url": "https://www.ithome.com/1/048/778.htm",
-      "hot": false
-    },
-    {
-      "title": "MiniMax 公开 AI 管家 Bunny 架构，单窗口统筹 20 项任务",
-      "summary": "12月28日，据量子位报道，MiniMax 公开其 AI 管家产品 Bunny 的底层架构，可在同一个窗口中统筹 20 项并行任务，展示多任务并行调度的智能体系统设计思路。",
+      "title": "MiniMax 公开 AI 管家 Bunny 架构，可并行 20 项任务",
+      "summary": "量子位 12 月 28 日报道，MiniMax 公开其 AI 管家 Bunny 的底层架构，可在同一窗口统筹 20 项并行任务。将多任务调度收拢到统一入口，是通用型 Agent 管家形态的一次架构探索，也反映国内厂商在智能体调度与并发能力上的竞争。",
       "source": "量子位",
       "date": "2026-12-28",
       "url": "https://www.qbitai.com/2026/12/519897.html",
       "hot": false
     },
     {
-      "title": "摩尔线程拟发布 MTT S6000 等新品，面向大模型训练推理",
-      "summary": "12月28日，摩尔线程公告称，拟在 12 月 29 日至 30 日于北京举行的 2026 MUSA 开发者大会上，发布应用于 AI 大模型训练、推理等场景的新产品，包括 MTT S6000 等多款新品。",
+      "title": "华为 Mate X8 获鸿蒙升级，上线小艺伴随式 AI",
+      "summary": "IT之家 12 月 29 日消息，华为大折叠旗舰 Mate X8 开启 HarmonyOS 7.0.0.136 SP15 升级，包体约 8.11GB，新增小艺伴随式 AI 并提升相机成片回看体验。此前 MatePad Pro 13.2 等旧款平板也获 7.0.0.130 升级，带来 AI 快捷栏与小艺帮记跨端同步。",
       "source": "IT之家",
-      "date": "2026-12-28",
-      "url": "https://www.ithome.com/1/048/773.htm",
+      "date": "2026-12-29",
+      "url": "https://www.ithome.com/1/049/417.htm",
       "hot": false
     },
     {
-      "title": "360 首次起底“打金”攻击，发布金融行业 AI 安全防护方案",
-      "summary": "12月28日，据量子位报道，360 首次起底“打金”类攻击手法，并发布金融行业专项 AI 安全防护方案，针对金融业务中 AI 应用面临的安全风险，提供相应的检测与防护能力。",
-      "source": "量子位",
-      "date": "2026-12-28",
-      "url": "https://www.qbitai.com/2026/12/519893.html",
+      "title": "美 AI 访问受限，欧洲企业转向 Mistral 与中国开源模型",
+      "summary": "IT之家 12 月 29 日援引《商业内幕》报道，在美国政府今年夏天实施 AI 模型访问限制后，多家欧洲企业重新评估对美国闭源 AI 提供商的依赖，将工作流迁往法国 Mistral 以及中国开源模型，供应不确定性正推动企业多元化选型。",
+      "source": "IT之家",
+      "date": "2026-12-29",
+      "url": "https://www.ithome.com/1/049/389.htm",
       "hot": false
     },
     {
-      "title": "图灵量子发布 QuSlim 1.0，量子算法助降大模型推理成本",
-      "summary": "12月28日，图灵量子正式发布量子增强大模型压缩软件 QuSlim 1.0，将量子优化与量子机器学习方法引入大模型压缩，通过模型结构优化、能力恢复与多卡推理优化，降低部署资源需求、提升现有 GPU 算力利用效率。",
+      "title": "UP 主 5 天用 AI 做 103 分钟电影，两天内被下架",
+      "summary": "IT之家 12 月 29 日报道，UP 主“AIGC 焦千夜（Ezjie）”12 月 26 日在多个平台投稿完全由 AI 制作、时长 103 分钟的《鬼灭之刃》粉丝电影，耗时 5 天、播放量达数百万，但不到两天便因版权问题在 YouTube、X 被下架。",
       "source": "IT之家",
-      "date": "2026-12-28",
-      "url": "https://www.ithome.com/1/048/766.htm",
+      "date": "2026-12-29",
+      "url": "https://www.ithome.com/1/049/416.htm",
+      "hot": false
+    },
+    {
+      "title": "影驰同德 AI 工作站上市，13999 元起",
+      "summary": "IT之家 12 月 29 日消息，影驰（GALAX）宣布两款基于 AMD 锐龙 AI Max+ 395 处理器的同德（Palit）桌面 AI 工作站 XTR Station 395（PLUS）上市，13999 元起。本地大算力机型为端侧模型与 Agent 部署提供硬件选项，价格进一步下探。",
+      "source": "IT之家",
+      "date": "2026-12-29",
+      "url": "https://www.ithome.com/1/049/372.htm",
       "hot": false
     }
   ],
   "overseas": [
     {
-      "title": "Codex Cloud 上线 iPhone 实时预览，手机可边聊边做 App",
-      "summary": "北京时间 12 月 29 日凌晨，OpenAI 宣布为 Codex Cloud 新增 iPhone 与 iPad 应用实时预览功能，用户只需一部手机即可在 ChatGPT 中用自然语言描述并开发 iOS 应用，边试用边迭代，无需借助电脑。",
+      "title": "谷歌 Gemini 模型测试环境遭入侵，部分代码被窃",
+      "summary": "IT之家 12 月 29 日消息，谷歌发布安全公告称 12 月 24 日至 25 日遭遇网络入侵，一名攻击者利用涉及员工凭证的漏洞，未经授权访问托管 Gemini 模型的独立云端测试环境，Carbon、Hydrogen 等部分模型代码被窃取，公司正与执法部门合作调查。",
       "source": "IT之家",
       "date": "2026-12-29",
-      "url": "https://www.ithome.com/1/048/819.htm",
+      "url": "https://www.ithome.com/1/049/424.htm",
       "hot": true
     },
     {
-      "title": "谷歌给 Gemini 数学能力上锁，触碰三条红线直接拒答",
-      "summary": "12 月 28 日，量子位报道称，谷歌对 Gemini 的数学能力做出限制：当提问触碰三条红线时，模型会直接拒答，不再输出答案。此举显示大模型厂商正对高风险学科能力收紧滥用防护。",
+      "title": "AWS 与 OpenAI 推出托管 Agent 服务",
+      "summary": "据 PYMNTS 12 月 28 日报道，AWS 在周一博客中宣布推出 Amazon Bedrock Managed Agents for OpenAI（BMA）预览版，让企业在 AWS 上托管、运行基于 OpenAI 的 Agent。云厂商正把智能体运行环境做成面向企业的新入口。",
+      "source": "PYMNTS",
+      "date": "2026-12-28",
+      "url": "https://www.pymnts.com/news/artificial-intelligence/2026/aws-and-openai-launch-managed-agents-service/",
+      "hot": false
+    },
+    {
+      "title": "OpenAI 新功能支持用 iPhone 直接开发 App",
+      "summary": "量子位 12 月 29 日报道，OpenAI 推出新功能，可直接用 iPhone 开发 App，省去 Mac 环节。把编码型能力的入口搬到手机端，降低了开发门槛，也让“随时随地写应用”的移动端 Agent 工作流成为可能。",
       "source": "量子位",
-      "date": "2026-12-28",
-      "url": "https://www.qbitai.com/2026/12/519945.html",
+      "date": "2026-12-29",
+      "url": "https://www.qbitai.com/2026/12/520014.html",
       "hot": false
     },
     {
-      "title": "微软 CEO 纳德拉：AI 智能体应配“急停开关”",
-      "summary": "12 月 28 日，微软 CEO 萨提亚·纳德拉表示，每个 AI 智能体都应被当作“内部风险”对象来管理，并配备急停开关（kill switch），以便在智能体自主执行任务时可随时叫停；值得注意的是，微软已在对外销售这类管控能力。",
-      "source": "Yahoo Finance",
+      "title": "Anthropic 撤下 Claude 隐藏设备扫描，引隐私争议",
+      "summary": "据 Security Info Watch 12 月 28 日报道，Anthropic 在隐私争议中撤下 Claude 的隐藏设备扫描器；公司称未公开的数据收集用于识别欺诈账户，批评者质疑其访问范围与缺乏透明度。USA TODAY 29 日亦报道部分 Claude 用户设备数据在不知情下被收集。",
+      "source": "Security Info Watch",
       "date": "2026-12-28",
-      "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-ceo-satya-nadella-wants-132240346.html",
+      "url": "https://www.securityinfowatch.com/industry-news/news/55427537/anthropic-pulls-hidden-claude-device-scanner-amid-privacy-backlash",
       "hot": false
     },
     {
-      "title": "Meta 将于 2027 上半年推出企业级 AI 智能体 Muse",
-      "summary": "12 月 27 日，据 The Information 报道，Meta 计划在 2027 年上半年推出面向大型企业的 AI 智能体产品 Muse for Enterprise，借此进入企业级 AI 市场，意味着其 AI 智能体业务从消费场景向企业客户延伸。",
-      "source": "DigitalToday",
-      "date": "2026-12-27",
-      "url": "https://www.digitaltoday.co.kr/en/view/144082/meta-to-expand-into-enterprise-with-ai-agents-to-launch-muse-for-enterprise-in-h1-2027",
-      "hot": false
-    },
-    {
-      "title": "Anthropic 从 Claude Desktop 移除隐蔽模块，回应争议",
-      "summary": "12 月 28 日，据 Gizmodo 报道，在遭遇用户反弹后，Anthropic 从其 Claude Desktop 应用中移除一个隐蔽模块；该模块会识别运行设备的某些特征，官方称目的是防止未授权使用。",
-      "source": "Gizmodo",
-      "date": "2026-12-28",
-      "url": "https://gizmodo.com/anthropic-pulls-hidden-spyware-module-from-claude-desktop-after-backlash-2000857174",
+      "title": "马斯克确认 Grok 4.8 在特斯拉、SpaceX 测试",
+      "summary": "据 Benzinga on MSN 12 月 29 日报道，马斯克确认 Grok 4.8 正在特斯拉与 SpaceX 测试，其 AI 布局正从回答问题的聊天机器人转向能替人干活的 Agent，与近期智能体推进节奏同步。内部业务场景被当作新模型的试验场。",
+      "source": "Benzinga",
+      "date": "2026-12-29",
+      "url": "https://www.msn.com/en-us/technology/space-exploration/elon-musk-confirms-grok-4-8-testing-at-tesla-and-spacex-as-ai-agent-push-gathers-steam/ar-AA2kyo19",
       "hot": false
     }
   ]
