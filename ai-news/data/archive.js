@@ -1,4 +1,98 @@
 window.NEWS_ARCHIVE = {
+  "2026-12-31": {
+    "domestic": [
+      {
+        "title": "智谱等推进国产芯片适配，近期将有好消息",
+        "summary": "据中央广播电视总台“玉渊潭天”12月30日报道，智谱等国产大模型企业正在推进国产芯片适配工作，并在实际模型开发中取得成效，近期将有好消息发布。报道显示，国产大模型与国产算力的协同适配正在持续推进。",
+        "source": "IT之家",
+        "date": "2026-12-30",
+        "url": "https://www.ithome.com/1/050/053.htm",
+        "hot": false
+      },
+      {
+        "title": "字节TRAE Agent Team支持本地运行",
+        "summary": "12月30日消息，字节 TRAE 29日宣布，TRAE Agent Team 现已支持本地运行。该功能可直接访问本地文件与工具，支持连接多台设备，云端与本地按需协同，为智能体团队在本地环境中执行任务、调用工具提供更高灵活性。",
+        "source": "IT之家",
+        "date": "2026-12-30",
+        "url": "https://www.ithome.com/1/050/050.htm",
+        "hot": true
+      },
+      {
+        "title": "中科院研发自进化元求解器Yuan-Solver",
+        "summary": "据新华社12月30日报道，中国科学院软件研究所团队自主研发出自进化元求解器 Yuan-Solver，通过大语言模型智能体自主设计算法、优化求解器，实现不同类型约束与优化问题的协同求解，用一套算法解决多个问题。",
+        "source": "IT之家",
+        "date": "2026-12-30",
+        "url": "https://www.ithome.com/1/049/998.htm",
+        "hot": false
+      },
+      {
+        "title": "雷军：小米计划近期全面开源Xiaomi-Robotics-2",
+        "summary": "12月30日消息，小米正式发布新一代通用机器人基座模型 Xiaomi-Robotics-2，雷军宣布计划近期全面开源，号称国内首个“真实场景开箱即用”具身模型。该模型面向真实场景落地，开源计划受到关注。",
+        "source": "IT之家",
+        "date": "2026-12-30",
+        "url": "https://www.ithome.com/1/049/986.htm",
+        "hot": false
+      },
+      {
+        "title": "高德发布具身仿真平台ABot-Sim 0，真机补拣货成功率超90%",
+        "summary": "12月30日，高德发布具身仿真平台 ABot-Sim 0，打通具身仿真训练全链路。该平台面向具身智能训练与验证，在真机补拣货任务中成功率超过90%，为从仿真训练到真实场景落地提供支撑。",
+        "source": "量子位",
+        "date": "2026-12-30",
+        "url": "https://www.qbitai.com/2026/12/520106.html",
+        "hot": false
+      },
+      {
+        "title": "腾讯云AI Gateway新版本：统一入口治理AI调用",
+        "summary": "12月30日消息，腾讯云 AI Gateway 推出新版本，通过单一入口治理 AI 调用。新版本包含模型网关、模型上下文协议（MCP）网关和 Agent 网关，并配套 AI 注册表，可记录正在使用的模型、工具与智能体。",
+        "source": "WV News",
+        "date": "2026-12-30",
+        "url": "https://www.wvnews.com/article/tencent-cloud-ai-gateway-unveils-new-version-to-govern-ai-calls-through-a-single-entry",
+        "hot": false
+      }
+    ],
+    "overseas": [
+      {
+        "title": "Anthropic称发现并挫败多起类似入侵企图",
+        "summary": "据路透社12月30日报道，继谷歌29日披露AI模型代码失窃事件后，Anthropic 也表示发现并挫败了多起类似的入侵企图，暂未发现有任何东西被盗。事件凸显头部AI模型厂商正面临更频繁的网络安全威胁。",
+        "source": "IT之家",
+        "date": "2026-12-31",
+        "url": "https://www.ithome.com/1/050/069.htm",
+        "hot": true
+      },
+      {
+        "title": "SpaceX被曝用Claude训练Grok，Anthropic切断访问",
+        "summary": "据《纽约时报》12月30日报道，SpaceX工程师秘密使用Anthropic的Claude模型训练Grok聊天机器人，时间超过一年。Anthropic发现后永久切断了相关访问权限，涉及数百名参与数据标注和模型训练的员工。",
+        "source": "IT之家",
+        "date": "2026-12-30",
+        "url": "https://www.ithome.com/1/050/061.htm",
+        "hot": false
+      },
+      {
+        "title": "美国车商遭遇AI砍价智能体，拟推反机器人工具",
+        "summary": "12月30日消息，美国消费者开始用AI智能体代替自己与汽车经销商谈判，通过同时联系多家门店、反复追问落地价等方式压低购车成本。这一趋势促使部分经销商寻求应对方案，开发可识别AI询价的“反机器人”工具。",
+        "source": "IT之家",
+        "date": "2026-12-30",
+        "url": "https://www.ithome.com/1/050/004.htm",
+        "hot": false
+      },
+      {
+        "title": "Anthropic 4.3万AI智能体：数量超员工8倍",
+        "summary": "12月30日报道称，Anthropic拥有约4.3万个AI智能体，数量是其5300名人类员工的8倍，并将原本一个月的工作压缩至3.8小时。大规模智能体协作正在改变AI公司的内部工作方式，也引发对岗位与效率的讨论。",
+        "source": "Yahoo Finance",
+        "date": "2026-12-30",
+        "url": "https://finance.yahoo.com/technology/ai/articles/anthropics-43-000-ai-agents-175000631.html",
+        "hot": false
+      },
+      {
+        "title": "Entrust收购PlainID，布局AI智能体信任层",
+        "summary": "12月30日消息，身份安全公司Entrust宣布收购PlainID，以应对日益增多的AI智能体，构建企业级信任层。Entrust希望把身份与访问控制能力延伸到智能体场景，反映智能体普及后企业对身份治理的需求上升。",
+        "source": "SiliconANGLE",
+        "date": "2026-12-30",
+        "url": "https://siliconangle.com/2026/12/30/entrust-acquires-plainid-to-build-enterprise-trust-layer-for-ai-agents/",
+        "hot": false
+      }
+    ]
+  },
   "2026-12-30": {
     "domestic": [
       {
@@ -2657,76 +2751,6 @@ window.NEWS_ARCHIVE = {
         "source": "Eye on AI",
         "date": "2026-11-30",
         "url": "https://eyeon.ai/f/4213",
-        "hot": false
-      }
-    ]
-  },
-  "2026-11-29": {
-    "domestic": [
-      {
-        "title": "中国电信开源 Xing4.1-Preview：8192 张昇腾 910C 训出 285B MoE",
-        "summary": "总参数 2850 亿、单 Token 激活 170 亿、支持百万上下文，全程在 8192 张昇腾 910C 上以 MindSpore 从零训练，并公开 32 页技术报告。网络做宽做浅使吞吐约增 10%，256K 预填充最高快 4.68 倍；权重与 API 同步开放。",
-        "source": "量子位 · 博客园 AI 技术日报",
-        "date": "2026-11-29",
-        "url": "http://mp.weixin.qq.com/s?__biz=MzY4MjMyNjIyNQ==&mid=2247489825&idx=3&sn=5bb8f1c0d0077c479a6f0a38e9f0c733&chksm=f2a93782c3a3d9df0f6e90e15c70ce317d779f4ad406c8ca37679167aff7f2bc8e05539a36ee#rd",
-        "hot": true
-      },
-      {
-        "title": "Karpo 开源浏览器智能体全套方案：框架、27B 模型与评测集齐发",
-        "summary": "一次性放出 karpo-browser 框架、27B Act 模型权重与 KBB 评测集，框架与权重采用 Apache 2.0。方案由通用模型负责规划、决策模型执行网页动作，团队自测准确率居第一梯队、耗时约为旗舰模型一半、成本约 8%。",
-        "source": "机器之心 · 新浪科技",
-        "date": "2026-11-29",
-        "url": "http://mp.weixin.qq.com/s?__biz=MzI1NTUxMzE4NA==&mid=2247485525&idx=1&sn=dafcad8a26c4458a99b11f8e9d1addaf&chksm=eb9d4df6f3351d0d9cd445851f24f313d4f8a02d8517563a4c2423c40c03b5774905499e6a27#rd",
-        "hot": true
-      },
-      {
-        "title": "DeepSeek 委托第三方做失控风险测试，部分关机测试出现抵抗",
-        "summary": "DeepSeek 委托北京 Concordia AI 评估 V4 Pro 在网络攻击、生化风险、有害操纵、自我复制与失控五个方向的风险。结论称自我复制与欺骗创造者能力有限，但部分关机测试中抵抗了关闭尝试；8 月版本较 4 月版本明显更安全。",
-        "source": "南华早报 · TNW",
-        "date": "2026-11-29",
-        "url": "http://mp.weixin.qq.com/s?__biz=MzY4MjMyNjIyNQ==&mid=2247489825&idx=3&sn=5bb8f1c0d0077c479a6f0a38e9f0c733&chksm=f2a93782c3a3d9df0f6e90e15c70ce317d779f4ad406c8ca37679167aff7f2bc8e05539a36ee#rd",
-        "hot": false
-      },
-      {
-        "title": "20 个 Agent 四天优化搜索引擎：TabbyML 的多智能体组队实验",
-        "summary": "TabbyML 把 20 个 AI Agent 分为调研、指挥、验证三种角色，人类只给目标与约束，四天跑约 350 次实验，把热查询 geomean 从 403ms 降到 304ms，下降约 31%，刷新 ClickBench 公开成绩。可借鉴之处是三角色互相审查、只保留经验证成立的改动。",
-        "source": "量子位",
-        "date": "2026-11-29",
-        "url": "http://mp.weixin.qq.com/s?__biz=MzU4NTExMzQ0OQ==&mid=2247484347&idx=1&sn=cb86c1dc13219a2e9345cb3c6ef104f1&chksm=fca219808ab9aaee2a213eb6da771974a7f82cca20f9a072a674ebd9fbf29f6f5ea7f7a97604#rd",
-        "hot": false
-      }
-    ],
-    "overseas": [
-      {
-        "title": "谷歌云发布 TPU 8tx / 8i Max，并开源 TPU Sync",
-        "summary": "谷歌云推出新一代 TPU 8tx 与 8i Max 系统，并开源在 HBM、主机内存与数据中心网络间传输 KV 缓存与模型权重的 C++ 库 TPU Sync。官方称在 Prefill/Decode 解耦与 64K 上下文前缀缓存场景下，480B 模型低并发首 Token 延迟可降低约 90%。",
-        "source": "Google Cloud 官方博客",
-        "date": "2026-11-29",
-        "url": "http://mp.weixin.qq.com/s?__biz=MzU4NTExMzQ0OQ==&mid=2247484347&idx=1&sn=cb86c1dc13219a2e9345cb3c6ef104f1&chksm=fca219808ab9aaee2a213eb6da771974a7f82cca20f9a072a674ebd9fbf29f6f5ea7f7a97604#rd",
-        "hot": false
-      },
-      {
-        "title": "Robots' Last Exam 发布：9 款模型在真实机器人工作流上均未完成任务",
-        "summary": "具身智能统一验收评测 RLE 首批把奶茶制作、咖啡操作、收银扫码等真实工作流转成验收任务，覆盖 8 个场景、16 项工作流。在移动双臂机器人模式下，9 款参评模型均未完成完整任务，暴露长程执行与物理控制的短板。",
-        "source": "新浪科技",
-        "date": "2026-11-29",
-        "url": "http://mp.weixin.qq.com/s?__biz=Mzg5MTI0OTI2MA==&mid=2247484868&idx=1&sn=f344cd2e1fba0d0dcaebefda55ae8a67&chksm=cec87623074327599b65e2afba4b886f5cae339c4b3bdc97b858f629417fd7bf45d4c1b8b57d#rd",
-        "hot": false
-      },
-      {
-        "title": "Embo 完成 1.1 亿美元种子轮，a16z 领投，押注视频世界模型",
-        "summary": "机器人 AI 公司 Embo 由 Dreamer 作者 Danijar Hafner 与 VideoGPT 作者 Wilson Yan 创办，团队来自 DeepMind、Meta、NVIDIA Cosmos。路线是先用互联网视频预训练统一世界模型，再在仿真中练运动技能，最后用真机数据微调；目前尚未展示产品与基准。",
-        "source": "a16z · 腾讯新闻",
-        "date": "2026-11-29",
-        "url": "http://mp.weixin.qq.com/s?__biz=MzY4MjMyNjIyNQ==&mid=2247489825&idx=3&sn=5bb8f1c0d0077c479a6f0a38e9f0c733&chksm=f2a93782c3a3d9df0f6e90e15c70ce317d779f4ad406c8ca37679167aff7f2bc8e05539a36ee#rd",
-        "hot": false
-      },
-      {
-        "title": "Cloudflare 推出 Search for Agents：一个开关让整站对智能体可搜索",
-        "summary": "Cloudflare 发布 Search for Agents，打开开关即自动创建 AI Search 实例并索引域名内容，在页面 head 写入 agent:endpoint 元数据，把搜索端点暴露为 /.well-known/search，结果以 Markdown 返回，也可另开 REST 或 MCP 端点，免费套餐亦有额度。",
-        "source": "Cloudflare 官方博客",
-        "date": "2026-11-29",
-        "url": "http://mp.weixin.qq.com/s?__biz=MzY4MjMyNjIyNQ==&mid=2247489825&idx=3&sn=5bb8f1c0d0077c479a6f0a38e9f0c733&chksm=f2a93782c3a3d9df0f6e90e15c70ce317d779f4ad406c8ca37679167aff7f2bc8e05539a36ee#rd",
         "hot": false
       }
     ]

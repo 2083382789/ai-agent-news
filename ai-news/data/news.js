@@ -1,94 +1,94 @@
 window.NEWS_DATA = {
-  "updatedAt": "2026-12-30T07:30:02+08:00",
+  "updatedAt": "2026-12-31T07:30:02+08:00",
   "domestic": [
     {
-      "title": "腾讯上线个人 AI 助手“小元”，支持点外卖叫车",
-      "summary": "据 IT之家 12 月 29 日消息，腾讯元宝团队打造的个人 AI 助手“小元”已于 12 月 25 日上架苹果 App Store，支持 iPhone、iPad 免费下载；安卓版 12 月 29 日上架小米、华为、vivo 等应用商店，目前仍需邀请码。用户一句话即可点外卖、叫车、订餐厅。",
+      "title": "智谱等推进国产芯片适配，近期将有好消息",
+      "summary": "据中央广播电视总台“玉渊潭天”12月30日报道，智谱等国产大模型企业正在推进国产芯片适配工作，并在实际模型开发中取得成效，近期将有好消息发布。报道显示，国产大模型与国产算力的协同适配正在持续推进。",
       "source": "IT之家",
-      "date": "2026-12-29",
-      "url": "https://www.ithome.com/1/049/362.htm",
+      "date": "2026-12-30",
+      "url": "https://www.ithome.com/1/050/053.htm",
+      "hot": false
+    },
+    {
+      "title": "字节TRAE Agent Team支持本地运行",
+      "summary": "12月30日消息，字节 TRAE 29日宣布，TRAE Agent Team 现已支持本地运行。该功能可直接访问本地文件与工具，支持连接多台设备，云端与本地按需协同，为智能体团队在本地环境中执行任务、调用工具提供更高灵活性。",
+      "source": "IT之家",
+      "date": "2026-12-30",
+      "url": "https://www.ithome.com/1/050/050.htm",
       "hot": true
     },
     {
-      "title": "MiniMax 公开 AI 管家 Bunny 架构，可并行 20 项任务",
-      "summary": "量子位 12 月 28 日报道，MiniMax 公开其 AI 管家 Bunny 的底层架构，可在同一窗口统筹 20 项并行任务。将多任务调度收拢到统一入口，是通用型 Agent 管家形态的一次架构探索，也反映国内厂商在智能体调度与并发能力上的竞争。",
+      "title": "中科院研发自进化元求解器Yuan-Solver",
+      "summary": "据新华社12月30日报道，中国科学院软件研究所团队自主研发出自进化元求解器 Yuan-Solver，通过大语言模型智能体自主设计算法、优化求解器，实现不同类型约束与优化问题的协同求解，用一套算法解决多个问题。",
+      "source": "IT之家",
+      "date": "2026-12-30",
+      "url": "https://www.ithome.com/1/049/998.htm",
+      "hot": false
+    },
+    {
+      "title": "雷军：小米计划近期全面开源Xiaomi-Robotics-2",
+      "summary": "12月30日消息，小米正式发布新一代通用机器人基座模型 Xiaomi-Robotics-2，雷军宣布计划近期全面开源，号称国内首个“真实场景开箱即用”具身模型。该模型面向真实场景落地，开源计划受到关注。",
+      "source": "IT之家",
+      "date": "2026-12-30",
+      "url": "https://www.ithome.com/1/049/986.htm",
+      "hot": false
+    },
+    {
+      "title": "高德发布具身仿真平台ABot-Sim 0，真机补拣货成功率超90%",
+      "summary": "12月30日，高德发布具身仿真平台 ABot-Sim 0，打通具身仿真训练全链路。该平台面向具身智能训练与验证，在真机补拣货任务中成功率超过90%，为从仿真训练到真实场景落地提供支撑。",
       "source": "量子位",
-      "date": "2026-12-28",
-      "url": "https://www.qbitai.com/2026/12/519897.html",
+      "date": "2026-12-30",
+      "url": "https://www.qbitai.com/2026/12/520106.html",
       "hot": false
     },
     {
-      "title": "华为 Mate X8 获鸿蒙升级，上线小艺伴随式 AI",
-      "summary": "IT之家 12 月 29 日消息，华为大折叠旗舰 Mate X8 开启 HarmonyOS 7.0.0.136 SP15 升级，包体约 8.11GB，新增小艺伴随式 AI 并提升相机成片回看体验。此前 MatePad Pro 13.2 等旧款平板也获 7.0.0.130 升级，带来 AI 快捷栏与小艺帮记跨端同步。",
-      "source": "IT之家",
-      "date": "2026-12-29",
-      "url": "https://www.ithome.com/1/049/417.htm",
-      "hot": false
-    },
-    {
-      "title": "美 AI 访问受限，欧洲企业转向 Mistral 与中国开源模型",
-      "summary": "IT之家 12 月 29 日援引《商业内幕》报道，在美国政府今年夏天实施 AI 模型访问限制后，多家欧洲企业重新评估对美国闭源 AI 提供商的依赖，将工作流迁往法国 Mistral 以及中国开源模型，供应不确定性正推动企业多元化选型。",
-      "source": "IT之家",
-      "date": "2026-12-29",
-      "url": "https://www.ithome.com/1/049/389.htm",
-      "hot": false
-    },
-    {
-      "title": "UP 主 5 天用 AI 做 103 分钟电影，两天内被下架",
-      "summary": "IT之家 12 月 29 日报道，UP 主“AIGC 焦千夜（Ezjie）”12 月 26 日在多个平台投稿完全由 AI 制作、时长 103 分钟的《鬼灭之刃》粉丝电影，耗时 5 天、播放量达数百万，但不到两天便因版权问题在 YouTube、X 被下架。",
-      "source": "IT之家",
-      "date": "2026-12-29",
-      "url": "https://www.ithome.com/1/049/416.htm",
-      "hot": false
-    },
-    {
-      "title": "影驰同德 AI 工作站上市，13999 元起",
-      "summary": "IT之家 12 月 29 日消息，影驰（GALAX）宣布两款基于 AMD 锐龙 AI Max+ 395 处理器的同德（Palit）桌面 AI 工作站 XTR Station 395（PLUS）上市，13999 元起。本地大算力机型为端侧模型与 Agent 部署提供硬件选项，价格进一步下探。",
-      "source": "IT之家",
-      "date": "2026-12-29",
-      "url": "https://www.ithome.com/1/049/372.htm",
+      "title": "腾讯云AI Gateway新版本：统一入口治理AI调用",
+      "summary": "12月30日消息，腾讯云 AI Gateway 推出新版本，通过单一入口治理 AI 调用。新版本包含模型网关、模型上下文协议（MCP）网关和 Agent 网关，并配套 AI 注册表，可记录正在使用的模型、工具与智能体。",
+      "source": "WV News",
+      "date": "2026-12-30",
+      "url": "https://www.wvnews.com/article/tencent-cloud-ai-gateway-unveils-new-version-to-govern-ai-calls-through-a-single-entry",
       "hot": false
     }
   ],
   "overseas": [
     {
-      "title": "谷歌 Gemini 模型测试环境遭入侵，部分代码被窃",
-      "summary": "IT之家 12 月 29 日消息，谷歌发布安全公告称 12 月 24 日至 25 日遭遇网络入侵，一名攻击者利用涉及员工凭证的漏洞，未经授权访问托管 Gemini 模型的独立云端测试环境，Carbon、Hydrogen 等部分模型代码被窃取，公司正与执法部门合作调查。",
+      "title": "Anthropic称发现并挫败多起类似入侵企图",
+      "summary": "据路透社12月30日报道，继谷歌29日披露AI模型代码失窃事件后，Anthropic 也表示发现并挫败了多起类似的入侵企图，暂未发现有任何东西被盗。事件凸显头部AI模型厂商正面临更频繁的网络安全威胁。",
       "source": "IT之家",
-      "date": "2026-12-29",
-      "url": "https://www.ithome.com/1/049/424.htm",
+      "date": "2026-12-31",
+      "url": "https://www.ithome.com/1/050/069.htm",
       "hot": true
     },
     {
-      "title": "AWS 与 OpenAI 推出托管 Agent 服务",
-      "summary": "据 PYMNTS 12 月 28 日报道，AWS 在周一博客中宣布推出 Amazon Bedrock Managed Agents for OpenAI（BMA）预览版，让企业在 AWS 上托管、运行基于 OpenAI 的 Agent。云厂商正把智能体运行环境做成面向企业的新入口。",
-      "source": "PYMNTS",
-      "date": "2026-12-28",
-      "url": "https://www.pymnts.com/news/artificial-intelligence/2026/aws-and-openai-launch-managed-agents-service/",
+      "title": "SpaceX被曝用Claude训练Grok，Anthropic切断访问",
+      "summary": "据《纽约时报》12月30日报道，SpaceX工程师秘密使用Anthropic的Claude模型训练Grok聊天机器人，时间超过一年。Anthropic发现后永久切断了相关访问权限，涉及数百名参与数据标注和模型训练的员工。",
+      "source": "IT之家",
+      "date": "2026-12-30",
+      "url": "https://www.ithome.com/1/050/061.htm",
       "hot": false
     },
     {
-      "title": "OpenAI 新功能支持用 iPhone 直接开发 App",
-      "summary": "量子位 12 月 29 日报道，OpenAI 推出新功能，可直接用 iPhone 开发 App，省去 Mac 环节。把编码型能力的入口搬到手机端，降低了开发门槛，也让“随时随地写应用”的移动端 Agent 工作流成为可能。",
-      "source": "量子位",
-      "date": "2026-12-29",
-      "url": "https://www.qbitai.com/2026/12/520014.html",
+      "title": "美国车商遭遇AI砍价智能体，拟推反机器人工具",
+      "summary": "12月30日消息，美国消费者开始用AI智能体代替自己与汽车经销商谈判，通过同时联系多家门店、反复追问落地价等方式压低购车成本。这一趋势促使部分经销商寻求应对方案，开发可识别AI询价的“反机器人”工具。",
+      "source": "IT之家",
+      "date": "2026-12-30",
+      "url": "https://www.ithome.com/1/050/004.htm",
       "hot": false
     },
     {
-      "title": "Anthropic 撤下 Claude 隐藏设备扫描，引隐私争议",
-      "summary": "据 Security Info Watch 12 月 28 日报道，Anthropic 在隐私争议中撤下 Claude 的隐藏设备扫描器；公司称未公开的数据收集用于识别欺诈账户，批评者质疑其访问范围与缺乏透明度。USA TODAY 29 日亦报道部分 Claude 用户设备数据在不知情下被收集。",
-      "source": "Security Info Watch",
-      "date": "2026-12-28",
-      "url": "https://www.securityinfowatch.com/industry-news/news/55427537/anthropic-pulls-hidden-claude-device-scanner-amid-privacy-backlash",
+      "title": "Anthropic 4.3万AI智能体：数量超员工8倍",
+      "summary": "12月30日报道称，Anthropic拥有约4.3万个AI智能体，数量是其5300名人类员工的8倍，并将原本一个月的工作压缩至3.8小时。大规模智能体协作正在改变AI公司的内部工作方式，也引发对岗位与效率的讨论。",
+      "source": "Yahoo Finance",
+      "date": "2026-12-30",
+      "url": "https://finance.yahoo.com/technology/ai/articles/anthropics-43-000-ai-agents-175000631.html",
       "hot": false
     },
     {
-      "title": "马斯克确认 Grok 4.8 在特斯拉、SpaceX 测试",
-      "summary": "据 Benzinga on MSN 12 月 29 日报道，马斯克确认 Grok 4.8 正在特斯拉与 SpaceX 测试，其 AI 布局正从回答问题的聊天机器人转向能替人干活的 Agent，与近期智能体推进节奏同步。内部业务场景被当作新模型的试验场。",
-      "source": "Benzinga",
-      "date": "2026-12-29",
-      "url": "https://www.msn.com/en-us/technology/space-exploration/elon-musk-confirms-grok-4-8-testing-at-tesla-and-spacex-as-ai-agent-push-gathers-steam/ar-AA2kyo19",
+      "title": "Entrust收购PlainID，布局AI智能体信任层",
+      "summary": "12月30日消息，身份安全公司Entrust宣布收购PlainID，以应对日益增多的AI智能体，构建企业级信任层。Entrust希望把身份与访问控制能力延伸到智能体场景，反映智能体普及后企业对身份治理的需求上升。",
+      "source": "SiliconANGLE",
+      "date": "2026-12-30",
+      "url": "https://siliconangle.com/2026/12/30/entrust-acquires-plainid-to-build-enterprise-trust-layer-for-ai-agents/",
       "hot": false
     }
   ]
