@@ -1,4 +1,98 @@
 window.NEWS_ARCHIVE = {
+  "2027-01-02": {
+    "domestic": [
+      {
+        "title": "中国联通元景算力接入腾讯WorkBuddy，10元/月起",
+        "summary": "IT之家 1 月 1 日消息，中国联通宣布自 2027 年 1 月 1 日起，联通元景算力正式接入腾讯 WorkBuddy。用户可在 WorkBuddy 桌面端或手机端直接调用元景 MaaS 平台模型，词元包 10 元/月起，可选 DeepSeek-V4-Flash 等模型。",
+        "source": "IT之家",
+        "date": "2027-01-01",
+        "url": "https://www.ithome.com/1/050/822.htm",
+        "hot": true
+      },
+      {
+        "title": "中国移动拟采购1.1万张平头哥加速卡",
+        "summary": "IT之家 1 月 1 日消息，中国移动 2026 年 12 月 30 日发布 2027 至 2028 年人工智能服务器（类 CUDA 生态）集中采购资格预审公告，拟采购 1,375 台搭载平头哥 PPU 1.5 加速卡的 AI 服务器，对应加速卡总规模约 1.1 万张，资金自筹。",
+        "source": "IT之家",
+        "date": "2027-01-01",
+        "url": "https://www.ithome.com/1/050/796.htm",
+        "hot": false
+      },
+      {
+        "title": "百曜科技发布生命科学研发智能体Halo，国际双榜SOTA",
+        "summary": "量子位 12 月 31 日报道，百曜科技发布 RSI 生命科学研发智能体 Halo，并称在国际双榜取得 SOTA 成绩。报道重点为其在生命科学研发场景的智能体能力与榜单表现，目前披露信息以榜单成绩为主，更多技术细节有限。",
+        "source": "量子位",
+        "date": "2026-12-31",
+        "url": "https://www.qbitai.com/2026/12/520306.html",
+        "hot": false
+      },
+      {
+        "title": "流形空间获超3亿元A1轮融资，构建国产具身Astra",
+        "summary": "量子位 12 月 31 日报道，Manifold AI 流形空间宣布获得超 3 亿元人民币 A1 轮融资，将用于构建国产「具身 Astra」。该公司主攻具身智能方向，报道未披露本轮具体投资方与估值信息。",
+        "source": "量子位",
+        "date": "2026-12-31",
+        "url": "https://www.qbitai.com/2026/12/520317.html",
+        "hot": false
+      },
+      {
+        "title": "具身模型实现200+任务零样本泛化，效率达89倍",
+        "summary": "量子位 12 月 31 日报道，一款具身模型在 200 多个任务上实现零样本泛化，报道称其效率达 89 倍并与 GPT-Ada 对比。文章来源将其视为具身模型能力提升的信号，但模型名称、评测设置等具体细节未在该条信息中展开。",
+        "source": "量子位",
+        "date": "2026-12-31",
+        "url": "https://www.qbitai.com/2026/12/520277.html",
+        "hot": false
+      },
+      {
+        "title": "Bamboocloud获近3亿元D轮融资，聚焦AI Agent治理",
+        "summary": "Unite.AI 12 月 30 日报道，Bamboocloud 宣布完成近 3 亿元人民币 D 轮融资，新资金将投向 AI Agent 的身份与权限管控。该公司以 Agent 治理为核心业务，反映企业规模化部署智能体后对身份认证、授权与审计的需求上升。",
+        "source": "Unite.AI",
+        "date": "2026-12-30",
+        "url": "https://www.unite.ai/bamboocloud-raises-nearly-rmb-300m-series-d-for-ai-agent-governance/",
+        "hot": false
+      }
+    ],
+    "overseas": [
+      {
+        "title": "Anthropic内部4.3万个AI Agent，是员工数8倍",
+        "summary": "Yahoo Finance 12 月 30 日报道，Anthropic 内部运行的 AI Agent 约 4.3 万个，是其 5,300 名员工的 8 倍。报道称这些智能体可将一个月的工作量压缩至 3.8 小时，显示智能体已在企业内部工作流中规模化使用。",
+        "source": "Yahoo Finance",
+        "date": "2026-12-30",
+        "url": "https://finance.yahoo.com/technology/ai/articles/anthropics-43-000-ai-agents-175000631.html",
+        "hot": true
+      },
+      {
+        "title": "CNET：2026成AI Agent之年，产品与安全威胁并存",
+        "summary": "CNET 12 月 31 日刊文回顾称，2026 年由 AI Agent 产品定义：从 OpenClaw 到 Muse，一批新智能体产品密集落地，同时也引发新的网络安全威胁。文章认为产品普及与安全争议共同构成这一年 AI 行业主线，评价好坏参半。",
+        "source": "CNET",
+        "date": "2026-12-31",
+        "url": "https://www.cnet.com/tech/services-and-software/from-openclaw-to-muse-2026-was-the-year-of-the-ai-agent/",
+        "hot": false
+      },
+      {
+        "title": "Snap高管：工程师每天与自家AI Agent开站会",
+        "summary": "Insider 12 月 31 日报道，Snap 一位高级副总裁称，公司部分工程师上班第一件事是查看自家自主 AI Agent 通宵完成的工作，并与 Agent 开站会同步进展。报道将其视为智能体进入日常工程协作流程的一个例证。",
+        "source": "Insider on MSN",
+        "date": "2027-01-01",
+        "url": "https://www.msn.com/en-us/news/other/snap-svp-says-engineers-are-now-holding-standups-with-their-ai-agents/ar-AA2kIKXF",
+        "hot": false
+      },
+      {
+        "title": "白宫要造最安全SI模型，OpenAI等聘独立监管",
+        "summary": "IT之家 1 月 1 日援引 Semafor 报道，美国国家情报总监 Jay Clayton 称，OpenAI、Anthropic、Meta 及其他美国主要科技公司已聘请独立机构，对其 AI 安全性进行监管，背景是白宫提出打造「世界最安全 SI 模型」的目标。",
+        "source": "IT之家",
+        "date": "2027-01-01",
+        "url": "https://www.ithome.com/1/050/780.htm",
+        "hot": false
+      },
+      {
+        "title": "亚马逊接入购物Agent Instinct，仍封禁Meta Muse",
+        "summary": "Yahoo Finance 12 月 31 日报道，亚马逊与 AI 购物智能体初创公司 Instinct 达成合作，后者向用户发送链接、成交在亚马逊完成；而 Meta 的同类智能体 Muse 则被亚马逊屏蔽，显示平台对第三方购物 Agent 的谨慎开放。",
+        "source": "Yahoo Finance",
+        "date": "2026-12-31",
+        "url": "https://finance.yahoo.com/technology/ai/articles/amazon-partners-ai-shopping-agent-172000602.html",
+        "hot": false
+      }
+    ]
+  },
   "2027-01-01": {
     "domestic": [
       {
@@ -2665,100 +2759,6 @@ window.NEWS_ARCHIVE = {
         "source": "Business Wire",
         "date": "2026-12-01",
         "url": "https://finance.yahoo.com/technology/ai/articles/spectro-cloud-brings-governed-ai-110000031.html",
-        "hot": false
-      }
-    ]
-  },
-  "2026-12-01": {
-    "domestic": [
-      {
-        "title": "灵玑智能体操作系统 V1.0 发布，开源打通多智能体协同",
-        "summary": "12 月 1 日，2026 智能体操作系统大会在北京通明湖会展中心举行，通明湖中心正式发布开源智能体操作系统灵玑 OS V1.0。它提供五项能力：调用既有软件功能的技能、跨端知识共享复用、数据保护融入执行、算力调度优化与功能按需扩展，为多智能体协同和规模化部署补齐系统层支撑。",
-        "source": "人民网",
-        "date": "2026-12-01",
-        "url": "https://finance.people.com.cn/n1/2026/1201/c1004-40843933.html",
-        "hot": true
-      },
-      {
-        "title": "阶跃星辰发布 Step 5：智能指数 40，单任务 API 成本降 36%",
-        "summary": "12 月 1 日，阶跃星辰发布旗舰基座模型 Step 5，面向 AI 编程与专业知识工作等智能体场景。Artificial Analysis 综合智能指数 40 分，在参数低于万亿的模型中居首；完成整套评测的输出 Token 比预览版少约 38%，单任务加权平均 API 成本降低 36%，已在阶跃开放平台、阿里云百炼等渠道上线。",
-        "source": "环球网",
-        "date": "2026-12-01",
-        "url": "https://3w.huanqiu.com/a/c36dc8/4UFSKb2Eksq?agt=23",
-        "hot": false
-      },
-      {
-        "title": "毕马威：81% 中国受访企业已在 IT 职能部署智能体",
-        "summary": "经济参考报 12 月 1 日报道，毕马威 2026 年三季度亚太分析报告显示，81% 的中国受访企业已在技术或 IT 职能中部署智能体，全球样本为 69%；波士顿咨询调查中该比例从 13% 升至 30%。报道同时指出，AI 产出的知识产权归属与人机权责边界仍缺乏清晰规则。",
-        "source": "经济参考报",
-        "date": "2026-12-01",
-        "url": "https://news.yunnan.cn/system/2026/12/01/034207203.shtml",
-        "hot": false
-      },
-      {
-        "title": "字节「小豆」开启公测：个人智能体开始「带着记忆办事」",
-        "summary": "11 月 24 日，字节旗下个人智能体「小豆」开启邀请制公测，支持盯价、代打电话与电商交易，一码难求。与偏单次问答的豆包不同，小豆主打后台持续跟进：定期抓取信息、做条件判断，只在条件满足时交付结果。腾讯元宝随后启动「小元」体验官招募，个人智能体入口之争升温。",
-        "source": "钛媒体",
-        "date": "2026-11-30",
-        "url": "https://dy.163.com/article/LD02T78005118O92.html",
-        "hot": false
-      },
-      {
-        "title": "工业智能体走进车间：深圳龙岗发布「龙师傅」系列产品",
-        "summary": "11 月 27 日，广东省数字化学会联合华为云等在深圳龙岗发布「龙师傅」系列工业智能体，覆盖家电、汽车、新能源、装备制造四个行业的白车身建模、选型设计、仿真校核等环节。华为方面判断，竞争焦点已从单一模型转向千行百业的工业智能体，底座与开放社区才是落地关键。",
-        "source": "深圳新闻网",
-        "date": "2026-11-30",
-        "url": "https://www.sznews.com/news/content/mb/2026-11/30/content_32226450.htm",
-        "hot": false
-      },
-      {
-        "title": "智能体产品打起免费战：千问办公向电商从业者送会员",
-        "summary": "11 月 30 日，千问办公电商版宣布向淘宝、拼多多、京东、抖音等平台的电商从业者免费送一个月会员，含 2000 基础积分；此前腾讯 WorkBuddy、讯飞星辰也以免费额度拉新。行业白皮书显示，制造业已应用大模型及智能体的企业比例从 9.6% 升至 47.5%，厂商正用免费换入口与数据闭环。",
-        "source": "封面新闻",
-        "date": "2026-11-30",
-        "url": "https://cbgc.scol.com.cn/news/8186221",
-        "hot": false
-      }
-    ],
-    "overseas": [
-      {
-        "title": "Claude Projects 登陆 Team 与 Enterprise：一个对话拆成并行线程",
-        "summary": "11 月 30 日，Anthropic 把改版后的 Claude Projects 开放给 Team 与 Enterprise 计划。每个项目只有一个主对话「协调者」，把交办的事自动拆成多条线程并行执行，云端线程关机后继续跑，还能各自开 PR。Team 组织将在 12 月 9 日默认开启，管理员需在此前决定是否关闭。",
-        "source": "Anthropic 官方博客",
-        "date": "2026-11-30",
-        "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
-        "hot": true
-      },
-      {
-        "title": "AWS 发布 Quick 文档三件套：让智能体在文件里直接改稿",
-        "summary": "11 月 30 日 re:Invent 上，AWS 为 Quick 推出 Docs、Sheets、Slides 三款 AI 原生办公工具，智能体可留批注、做留痕编辑，并有独立光标显示它正在改哪里。Docs 12 月进入预览，Sheets 与 Slides 在 2027 年 1 月跟进。亚马逊称 Quick Docs 背后的技术每月已有超 15 万员工在用。",
-        "source": "TechRepublic",
-        "date": "2026-11-30",
-        "url": "https://www.techrepublic.com/article/news-aws-quick-docs-sheets-slides-preview",
-        "hot": false
-      },
-      {
-        "title": "Google 详解 Antigravity：单任务内换模型，多智能体并行改代码",
-        "summary": "11 月 30 日，Google 官方博客介绍 Antigravity 的三项智能体能力：Orchestrator 在同一任务内动态切换 Carbon 与 Hydrogen，先规划再执行；/swarm 让多个智能体在隔离工作区并行并互相验证；Remote Agents 在云端虚拟机跑长任务。Google 称 Terminal-Bench 4.0 上任务快 19%、额度省 24%。",
-        "source": "Google 官方博客",
-        "date": "2026-11-30",
-        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan",
-        "hot": false
-      },
-      {
-        "title": "OpenAI 关停 Agent Builder，可视化搭智能体路线收缩",
-        "summary": "11 月 30 日，OpenAI 按弃用计划关停 Agent Builder，同日 Evals 面板与接口转为只读，/v1/prompts 与可复用提示词对象一并下线。官方给出的替代路径是 Agents SDK 与 ChatGPT 工作区智能体，但迁移工具只导出代码，不保证行为一致。低代码画布让位于代码与企业空间两条路线。",
-        "source": "AI Market Watch",
-        "date": "2026-11-30",
-        "url": "https://www.ai-market-watch.com/news/openai-reportedly-ends-agent-builder-and-makes-evals-api-read-only-qdo476",
-        "hot": false
-      },
-      {
-        "title": "英伟达开源 Auto Ontology 走红：给智能体一张企业数据地图",
-        "summary": "英伟达 10 月在 GTC 柏林开源的 Auto Ontology 项目，到 11 月 29 日已获 17435 颗星。它从企业元数据生成本体，把表、字段与指标口径统一后，再通过 MCP、CLI 与 API 交给智能体，让自然语言问数返回可追溯的 SQL。官方提醒：摄取接口没有鉴权，必须部署在内网。",
-        "source": "GitHub · 英伟达官方仓库",
-        "date": "2026-11-30",
-        "url": "https://github.com/NVIDIA/auto-ontology",
         "hot": false
       }
     ]

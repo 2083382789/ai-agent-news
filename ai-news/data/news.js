@@ -1,49 +1,49 @@
 window.NEWS_DATA = {
-  "updatedAt": "2027-01-01T07:30:02+08:00",
+  "updatedAt": "2027-01-02T07:30:02+08:00",
   "domestic": [
     {
-      "title": "华为昇腾适配DeepSeek-V4.1-Flash，吞吐最高提升81.4%",
-      "summary": "12月31日，华为计算官微宣布，昇腾Atlas 650E深度适配DeepInfer算子库，完成DeepSeek-V4.1-Flash模型的部署与推理优化；在128K上下文实测中，单卡纯解码吞吐突破5000 tokens/s，吞吐最高提升81.4%，国产算力与大模型的协同优化再进一步。",
+      "title": "中国联通元景算力接入腾讯WorkBuddy，10元/月起",
+      "summary": "IT之家 1 月 1 日消息，中国联通宣布自 2027 年 1 月 1 日起，联通元景算力正式接入腾讯 WorkBuddy。用户可在 WorkBuddy 桌面端或手机端直接调用元景 MaaS 平台模型，词元包 10 元/月起，可选 DeepSeek-V4-Flash 等模型。",
       "source": "IT之家",
-      "date": "2026-12-31",
-      "url": "https://www.ithome.com/1/050/668.htm",
+      "date": "2027-01-01",
+      "url": "https://www.ithome.com/1/050/822.htm",
       "hot": true
     },
     {
-      "title": "周鸿祎：智能体将成网络攻防主体，360推出AI全自动防御体系",
-      "summary": "12月29日，量子位报道，周鸿祎表示智能体将成为未来网络攻防的主体，360同期推出AI全自动防御体系。这意味着攻防两端都可能由智能体主导，国内安全厂商正把大模型与智能体能力嵌入威胁检测和响应环节。",
-      "source": "量子位",
-      "date": "2026-12-29",
-      "url": "https://www.qbitai.com/2026/12/520070.html",
+      "title": "中国移动拟采购1.1万张平头哥加速卡",
+      "summary": "IT之家 1 月 1 日消息，中国移动 2026 年 12 月 30 日发布 2027 至 2028 年人工智能服务器（类 CUDA 生态）集中采购资格预审公告，拟采购 1,375 台搭载平头哥 PPU 1.5 加速卡的 AI 服务器，对应加速卡总规模约 1.1 万张，资金自筹。",
+      "source": "IT之家",
+      "date": "2027-01-01",
+      "url": "https://www.ithome.com/1/050/796.htm",
       "hot": false
     },
     {
-      "title": "高德发布具身仿真平台ABot-Sim 0，真机补拣货成功率超90%",
-      "summary": "12月30日，高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，在真机补拣货任务中成功率超过90%。仿真训练长期是具身智能体从实验室走向真实场景的瓶颈，高德此次从仿真平台切入机器人赛道。",
+      "title": "百曜科技发布生命科学研发智能体Halo，国际双榜SOTA",
+      "summary": "量子位 12 月 31 日报道，百曜科技发布 RSI 生命科学研发智能体 Halo，并称在国际双榜取得 SOTA 成绩。报道重点为其在生命科学研发场景的智能体能力与榜单表现，目前披露信息以榜单成绩为主，更多技术细节有限。",
       "source": "量子位",
-      "date": "2026-12-30",
-      "url": "https://www.qbitai.com/2026/12/520106.html",
+      "date": "2026-12-31",
+      "url": "https://www.qbitai.com/2026/12/520306.html",
       "hot": false
     },
     {
-      "title": "具身模型实现200+任务零样本泛化，89倍效率对标GPT-Ada",
-      "summary": "12月31日，量子位报道，一项具身模型成果实现200+任务零样本泛化，效率达到GPT-Ada的89倍。零样本泛化意味着机器人无需逐任务重新训练即可执行新指令，被视为具身智能体从专用走向通用的关键指标。",
+      "title": "流形空间获超3亿元A1轮融资，构建国产具身Astra",
+      "summary": "量子位 12 月 31 日报道，Manifold AI 流形空间宣布获得超 3 亿元人民币 A1 轮融资，将用于构建国产「具身 Astra」。该公司主攻具身智能方向，报道未披露本轮具体投资方与估值信息。",
+      "source": "量子位",
+      "date": "2026-12-31",
+      "url": "https://www.qbitai.com/2026/12/520317.html",
+      "hot": false
+    },
+    {
+      "title": "具身模型实现200+任务零样本泛化，效率达89倍",
+      "summary": "量子位 12 月 31 日报道，一款具身模型在 200 多个任务上实现零样本泛化，报道称其效率达 89 倍并与 GPT-Ada 对比。文章来源将其视为具身模型能力提升的信号，但模型名称、评测设置等具体细节未在该条信息中展开。",
       "source": "量子位",
       "date": "2026-12-31",
       "url": "https://www.qbitai.com/2026/12/520277.html",
       "hot": false
     },
     {
-      "title": "威云创达Day 0支持Sand.ai新模型MAGI-2本地部署",
-      "summary": "12月31日，威云创达宣布在Day 0支持Sand.ai新一代模型MAGI-2的本地部署，以加速AI视频创作技术落地。本地部署意味着企业可在自有环境运行模型，减少对云端调用的依赖，视频生成正成为智能体内容生产链路上的重要一环。",
-      "source": "量子位",
-      "date": "2026-12-31",
-      "url": "https://www.qbitai.com/2026/12/520260.html",
-      "hot": false
-    },
-    {
-      "title": "Bamboocloud完成近3亿元D轮融资，聚焦AI智能体治理",
-      "summary": "12月30日，身份与权限管理厂商Bamboocloud宣布完成近3亿元人民币D轮融资，新资金将主要投向AI智能体的身份与权限控制（entitlement control）等方向。企业大规模部署智能体后，“谁代表谁执行操作”的治理问题凸显，智能体身份治理正成为新赛道。",
+      "title": "Bamboocloud获近3亿元D轮融资，聚焦AI Agent治理",
+      "summary": "Unite.AI 12 月 30 日报道，Bamboocloud 宣布完成近 3 亿元人民币 D 轮融资，新资金将投向 AI Agent 的身份与权限管控。该公司以 Agent 治理为核心业务，反映企业规模化部署智能体后对身份认证、授权与审计的需求上升。",
       "source": "Unite.AI",
       "date": "2026-12-30",
       "url": "https://www.unite.ai/bamboocloud-raises-nearly-rmb-300m-series-d-for-ai-agent-governance/",
@@ -52,43 +52,43 @@ window.NEWS_DATA = {
   ],
   "overseas": [
     {
-      "title": "微软AI CEO苏莱曼呼吁禁止能自我盈利的AI智能体",
-      "summary": "12月30日，微软AI CEO穆斯塔法·苏莱曼公开呼吁，应全面禁止能够自行赚取收入、并用收益支付自身算力开销的“自我维持”AI智能体。此类智能体可自我融资、自我扩张，被认为可能脱离人类掌控，智能体治理议题正从内容安全延伸至经济与算力自主层面。",
-      "source": "Crypto Briefing",
-      "date": "2026-12-30",
-      "url": "https://cryptobriefing.com/microsoft-suleyman-ban-self-sustaining-ai-agents/",
-      "hot": true
-    },
-    {
-      "title": "Anthropic：4.3万个AI智能体对5300名员工，比例8:1",
-      "summary": "12月30日，据Yahoo Finance报道，Anthropic内部已运行约4.3万个AI智能体，与5300名人类员工形成约8:1的比例；这些智能体承担内部工作流，可将原本一个月的工作压缩到约3.8小时完成。大规模“智能体员工”上岗，为企业内部自动化的规模与效率提供了样本。",
+      "title": "Anthropic内部4.3万个AI Agent，是员工数8倍",
+      "summary": "Yahoo Finance 12 月 30 日报道，Anthropic 内部运行的 AI Agent 约 4.3 万个，是其 5,300 名员工的 8 倍。报道称这些智能体可将一个月的工作量压缩至 3.8 小时，显示智能体已在企业内部工作流中规模化使用。",
       "source": "Yahoo Finance",
       "date": "2026-12-30",
       "url": "https://finance.yahoo.com/technology/ai/articles/anthropics-43-000-ai-agents-175000631.html",
+      "hot": true
+    },
+    {
+      "title": "CNET：2026成AI Agent之年，产品与安全威胁并存",
+      "summary": "CNET 12 月 31 日刊文回顾称，2026 年由 AI Agent 产品定义：从 OpenClaw 到 Muse，一批新智能体产品密集落地，同时也引发新的网络安全威胁。文章认为产品普及与安全争议共同构成这一年 AI 行业主线，评价好坏参半。",
+      "source": "CNET",
+      "date": "2026-12-31",
+      "url": "https://www.cnet.com/tech/services-and-software/from-openclaw-to-muse-2026-was-the-year-of-the-ai-agent/",
       "hot": false
     },
     {
-      "title": "谷歌Gemini 3.8 Flash等API明起涨价100%，恢复标准价",
-      "summary": "12月31日，谷歌AI Studio官方定价页面显示，Gemini 3.8 Flash、3.6 Flash等模型的付费API价格将于2027年1月1日起翻倍，此前阶段性优惠结束，输入与输出全部恢复标准价。对依赖Flash系列批量调用、构建智能体工作流的开发者，推理成本将明显上升。",
+      "title": "Snap高管：工程师每天与自家AI Agent开站会",
+      "summary": "Insider 12 月 31 日报道，Snap 一位高级副总裁称，公司部分工程师上班第一件事是查看自家自主 AI Agent 通宵完成的工作，并与 Agent 开站会同步进展。报道将其视为智能体进入日常工程协作流程的一个例证。",
+      "source": "Insider on MSN",
+      "date": "2027-01-01",
+      "url": "https://www.msn.com/en-us/news/other/snap-svp-says-engineers-are-now-holding-standups-with-their-ai-agents/ar-AA2kIKXF",
+      "hot": false
+    },
+    {
+      "title": "白宫要造最安全SI模型，OpenAI等聘独立监管",
+      "summary": "IT之家 1 月 1 日援引 Semafor 报道，美国国家情报总监 Jay Clayton 称，OpenAI、Anthropic、Meta 及其他美国主要科技公司已聘请独立机构，对其 AI 安全性进行监管，背景是白宫提出打造「世界最安全 SI 模型」的目标。",
       "source": "IT之家",
-      "date": "2026-12-31",
-      "url": "https://www.ithome.com/1/050/618.htm",
+      "date": "2027-01-01",
+      "url": "https://www.ithome.com/1/050/780.htm",
       "hot": false
     },
     {
-      "title": "Anthropic切断SpaceX的Claude访问：疑用于训练Grok",
-      "summary": "12月30日，据外媒报道，Anthropic在发现Claude被用于训练马斯克旗下聊天机器人Grok后，切断了SpaceX工程师对Claude的访问；马斯克称是他本人叫停。此事牵出模型被“借道”用于训练竞品的合规争议，也显示模型厂商正收紧对客户使用的审计。",
-      "source": "Hindustan Times",
-      "date": "2026-12-30",
-      "url": "https://www.msn.com/en-in/news/world/anthropic-blocks-spacex-engineers-from-claude-ai-over-use-in-training-grok-report-says/ar-AA2kCIt5",
-      "hot": false
-    },
-    {
-      "title": "Salesforce推A2X Guard网关，管控企业智能体会话",
-      "summary": "12月31日，Salesforce披露其智能体AI安全与测试计划：把安全网关A2X Guard引入其AI harness，用于审视智能体对话、分析智能体可能犯的“错误”，并建立测试机制评估智能体表现。企业级智能体规模化落地后，可观测性与安全护栏正成为厂商竞争新焦点。",
-      "source": "TechTarget",
+      "title": "亚马逊接入购物Agent Instinct，仍封禁Meta Muse",
+      "summary": "Yahoo Finance 12 月 31 日报道，亚马逊与 AI 购物智能体初创公司 Instinct 达成合作，后者向用户发送链接、成交在亚马逊完成；而 Meta 的同类智能体 Muse 则被亚马逊屏蔽，显示平台对第三方购物 Agent 的谨慎开放。",
+      "source": "Yahoo Finance",
       "date": "2026-12-31",
-      "url": "https://www.techtarget.com/news/salesforce-outlines-plans-for-agentic-ai-safety-testing/886591/",
+      "url": "https://finance.yahoo.com/technology/ai/articles/amazon-partners-ai-shopping-agent-172000602.html",
       "hot": false
     }
   ]
